@@ -59,13 +59,16 @@ describe("Experience", () => {
   it("describes the Engineering Manager role", () => {
     render(<Experience />);
     expect(
-      screen.getByText(
-        /player-coach leading frontend for onboarding and billing/i,
-      ),
+      screen.getByText(/player-coach leading a team of 4/i),
     ).toBeInTheDocument();
-    expect(screen.getByText(/team of 4/i)).toBeInTheDocument();
     expect(
-      screen.getByText(/18\.1k people in the 30 days ending Dec 17, 2026/i),
+      screen.getByText(/two associates, one mid-level, one senior/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/18\.2k entry-page users in the trailing 30 days/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/80\.5% reaching the review step/i),
     ).toBeInTheDocument();
   });
 

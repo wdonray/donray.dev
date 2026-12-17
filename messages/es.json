@@ -119,7 +119,7 @@
           "location": "Manhattan, Nueva York, Estados Unidos",
           "positions": [
             {
-              "description": "Jugador-entrenador liderando el frontend de onboarding y facturación (equipo de 4). La página de entrada del onboarding de miembros llegó a 18.1 mil personas en los 30 días que terminaron el 17 de diciembre de 2026.",
+              "description": "Jugador-entrenador que lidera un equipo de 4 personas (dos asociados, un nivel medio y un senior) dueño del frontend de onboarding y facturación. Hice crecer el equipo de 2 a 4 en seis meses, realizo reuniones semanales 1:1 y planes de desarrollo, y presenté una nominación de promoción en diciembre de 2026. El onboarding de miembros llegó a 18.2 mil usuarios en la página de entrada en los últimos 30 días (diciembre de 2026), con un 80.5% llegando al paso de revisión.",
               "current": true,
               "link": {
                 "href": "/principles",
@@ -129,7 +129,7 @@
               "title": "Gerente de ingeniería"
             },
             {
-              "description": "Operé como líder técnico y gerente de facto de dos ingenieros; ambos se transfirieron formalmente a mi equipo cuando fui promovido a Gerente de ingeniería.",
+              "description": "Líder técnico que mentoreó a un ingeniero asociado como gerente informal, definiendo y guiando más de 37 tickets en el año previo a la promoción. Construí la biblioteca compartida de configuración frontend, hoy presente en 38 repositorios internos, y la biblioteca de fetch tipado usada por otros 12 repositorios, y ayudé a aumentar la participación del tráfico de clientes de la nueva aplicación del 50.8% (diciembre de 2025) al 76.5% (marzo de 2026).",
               "period": "dic 2023 – jun 2026",
               "title": "Ingeniero de software senior"
             },
@@ -156,7 +156,7 @@
           "positions": [
             {
               "period": "jul 2023 – ago 2025",
-              "title": "Ingeniero frontend fundador"
+              "title": "Ingeniero frontend fundador (freelance)"
             }
           ],
           "skills": [
@@ -267,7 +267,7 @@
     "faq": {
       "items": [
         {
-          "answer": "Soy un Gerente de ingeniería jugador-entrenador que lidera un equipo de 4 personas. Soy dueño del frontend de todo lo relacionado con onboarding, de miembros y empresas, además de facturación. Defino la dirección técnica, reviso el código del equipo y sigo escribiendo código de producción yo mismo.",
+          "answer": "Soy un Gerente de ingeniería jugador-entrenador que lidera un equipo de 4 personas. Soy dueño del frontend de todo lo relacionado con onboarding, de miembros y empresas, además de facturación. Realizo reuniones semanales 1:1 y planes de desarrollo para el equipo. Defino la dirección técnica, reviso el código del equipo y sigo escribiendo código de producción yo mismo.",
           "question": "¿Qué haces en Justworks?"
         },
         {
