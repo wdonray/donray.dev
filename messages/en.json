@@ -119,7 +119,7 @@
           "location": "Manhattan, New York, United States",
           "positions": [
             {
-              "description": "Player-coach leading frontend for onboarding and billing (team of 4). Member onboarding entry page reached 18.1k people in the 30 days ending Dec 17, 2026.",
+              "description": "Player-coach leading a team of 4 (two associates, one mid-level, one senior) owning frontend for onboarding and billing. Grew the team from 2 to 4 in six months, run weekly 1:1s and development plans, and submitted a promotion nomination in December 2026. Member onboarding reached 18.2k entry-page users in the trailing 30 days (December 2026), with 80.5% reaching the review step.",
               "current": true,
               "link": {
                 "href": "/principles",
@@ -129,7 +129,7 @@
               "title": "Engineering Manager"
             },
             {
-              "description": "Operated as tech lead and de facto manager for two engineers; both formally transferred to my team when I was promoted to Engineering Manager.",
+              "description": "Tech lead who mentored an associate engineer as informal manager, scoping and guiding 37+ tickets in the year before promotion. Built the shared frontend config library now in 38 internal repositories and the typed fetch library used by 12 other repositories, and helped grow new-app customer traffic share from 50.8% (December 2025) to 76.5% (March 2026).",
               "period": "Dec 2023 – Jun 2026",
               "title": "Senior Software Engineer"
             },
@@ -156,7 +156,7 @@
           "positions": [
             {
               "period": "Jul 2023 – Aug 2025",
-              "title": "Founding Frontend Engineer"
+              "title": "Founding Frontend Engineer (freelance)"
             }
           ],
           "skills": [
@@ -267,7 +267,7 @@
     "faq": {
       "items": [
         {
-          "answer": "I'm a player-coach Engineering Manager leading a team of 4. I own frontend for all things onboarding, member and company, plus billing. I set technical direction, review the team's code, and still write production code myself.",
+          "answer": "I'm a player-coach Engineering Manager leading a team of 4. I own frontend for all things onboarding, member and company, plus billing. I run weekly 1:1s and development plans for the team. I set technical direction, review the team's code, and still write production code myself.",
           "question": "What do you do at Justworks?"
         },
         {
