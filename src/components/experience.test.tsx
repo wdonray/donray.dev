@@ -98,6 +98,9 @@ describe("Experience", () => {
         screen.getByRole("heading", { name: "Gemvision Corporation" }),
       ).toBeInTheDocument();
     });
+    expect(screen.getByText("DevOps Engineer I")).toBeInTheDocument();
+    expect(screen.getByText("Jan 2020 – Apr 2020")).toBeInTheDocument();
+    expect(screen.getByText("Jun 2019 – Jan 2020")).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: /hide earlier experience/i }),
     ).toHaveAttribute("aria-expanded", "true");
