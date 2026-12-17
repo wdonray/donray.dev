@@ -119,7 +119,7 @@
           "location": "美国纽约曼哈顿",
           "positions": [
             {
-              "description": "作为 player-coach 带领前端团队负责用户引导和账单（3 人团队）。交付了成员引导流程，30 天内被 1,365 家公司的 6,800 多人使用。",
+              "description": "作为 player-coach 带领前端团队负责用户引导和账单（4 人团队）。截至 2026 年 12 月 17 日的 30 天内，成员引导入口页触达 1.81 万人。",
               "current": true,
               "link": {
                 "href": "/principles",
@@ -263,7 +263,7 @@
     "faq": {
       "items": [
         {
-          "answer": "我是 player-coach 型的工程经理，带领一个 3 人团队。我负责所有用户引导（成员端和公司端）以及账单的前端工作。我制定技术方向、评审团队代码，自己也写生产代码。",
+          "answer": "我是 player-coach 型的工程经理，带领一个 4 人团队。我负责所有用户引导（成员端和公司端）以及账单的前端工作。我制定技术方向、评审团队代码，自己也写生产代码。",
           "question": "你在 Justworks 做什么？"
         },
         {
@@ -290,7 +290,7 @@
       "contactViaEmail": "通过邮件联系",
       "greeting": "你好，我是 Donray",
       "headshotAlt": "Donray Williams",
-      "intro": "我在 Justworks 带领前端团队负责用户引导和账单，是一个 3 人团队的 player-coach，遵循我用 <years>{count}+ 年</years>打磨出的<principles>管理原则</principles>，把想法变成精致的产品。",
+      "intro": "我在 Justworks 带领前端团队负责用户引导和账单，是一个 4 人团队的 player-coach，遵循我用 <years>{count}+ 年</years>打磨出的<principles>管理原则</principles>，把想法变成精致的产品。",
       "role": "工程经理",
       "viewResume": "查看简历"
     },
@@ -411,7 +411,7 @@
   },
   "principles": {
     "description": "Donray Williams 的管理原则：作为 player-coach 带领团队时总结出的行事准则。",
-    "intro": "我是 Justworks 的工程经理。作为 player-coach 带领一个三人团队：我负责用户引导和账单的前端工作，自己写代码，也评审团队的代码。这些是我真正遵循的准则，每一条都是用教训换来的。",
+    "intro": "我是 Justworks 的工程经理。作为 player-coach 带领一个四人团队：我负责用户引导和账单的前端工作，自己写代码，也评审团队的代码。这些是我真正遵循的准则，每一条都是用教训换来的。",
     "items": [
       {
         "body": [
