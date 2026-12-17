@@ -13,6 +13,13 @@ describe("Hero", () => {
     ).toBeInTheDocument();
   });
 
+  it("states the player-coach scope and team size", () => {
+    render(<Hero />);
+    expect(
+      screen.getByText(/a player-coach for a team of 4/i),
+    ).toBeInTheDocument();
+  });
+
   it("shows years of experience since 2019", () => {
     render(<Hero />);
     const years = new Date().getFullYear() - 2019;

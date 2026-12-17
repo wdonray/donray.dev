@@ -119,7 +119,7 @@
           "location": "Manhattan, New York, United States",
           "positions": [
             {
-              "description": "Player-coach leading frontend for onboarding and billing (team of 3). Shipped the member onboarding flow used by 6,800+ people across 1,365 companies in 30 days.",
+              "description": "Player-coach leading frontend for onboarding and billing (team of 4). Shipped the member onboarding flow used by 6,800+ people across 1,365 companies in a 30-day window measured October 2026.",
               "current": true,
               "link": {
                 "href": "/principles",
@@ -263,7 +263,7 @@
     "faq": {
       "items": [
         {
-          "answer": "I'm a player-coach Engineering Manager leading a team of 3. I own frontend for all things onboarding, member and company, plus billing. I set technical direction, review the team's code, and still write production code myself.",
+          "answer": "I'm a player-coach Engineering Manager leading a team of 4. I own frontend for all things onboarding, member and company, plus billing. I set technical direction, review the team's code, and still write production code myself.",
           "question": "What do you do at Justworks?"
         },
         {
@@ -290,7 +290,7 @@
       "contactViaEmail": "Contact via email",
       "greeting": "Hi, I'm Donray",
       "headshotAlt": "Donray Williams",
-      "intro": "I lead frontend for onboarding and billing at Justworks, a player-coach for a team of 3 guided by <principles>principles</principles> I've refined over <years>{count}+ years</years> turning ideas into polished products.",
+      "intro": "I lead frontend for onboarding and billing at Justworks, a player-coach for a team of 4 guided by <principles>principles</principles> I've refined over <years>{count}+ years</years> turning ideas into polished products.",
       "role": "Engineering Manager",
       "viewResume": "View Resume"
     },

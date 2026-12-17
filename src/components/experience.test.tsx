@@ -64,6 +64,14 @@ describe("Experience", () => {
       ),
     ).toBeInTheDocument();
     expect(screen.getByText(/6,800\+ people/i)).toBeInTheDocument();
+    expect(screen.getByText(/team of 4/i)).toBeInTheDocument();
+  });
+
+  it("date-stamps the onboarding metric window", () => {
+    render(<Experience />);
+    expect(
+      screen.getByText(/30-day window measured October 2026/i),
+    ).toBeInTheDocument();
   });
 
   it("shows Leaflink starting April 2022", () => {
