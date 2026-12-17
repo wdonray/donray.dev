@@ -63,7 +63,10 @@ describe("Experience", () => {
         /player-coach leading frontend for onboarding and billing/i,
       ),
     ).toBeInTheDocument();
-    expect(screen.getByText(/6,800\+ people/i)).toBeInTheDocument();
+    expect(screen.getByText(/team of 4/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/18\.1k people in the 30 days ending Dec 17, 2026/i),
+    ).toBeInTheDocument();
   });
 
   it("shows Leaflink starting April 2022", () => {

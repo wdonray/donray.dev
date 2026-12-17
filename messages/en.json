@@ -119,7 +119,7 @@
           "location": "Manhattan, New York, United States",
           "positions": [
             {
-              "description": "Player-coach leading frontend for onboarding and billing (team of 3). Shipped the member onboarding flow used by 6,800+ people across 1,365 companies in 30 days.",
+              "description": "Player-coach leading frontend for onboarding and billing (team of 4). Member onboarding entry page reached 18.1k people in the 30 days ending Dec 17, 2026.",
               "current": true,
               "link": {
                 "href": "/principles",
@@ -263,7 +263,7 @@
     "faq": {
       "items": [
         {
-          "answer": "I'm a player-coach Engineering Manager leading a team of 3. I own frontend for all things onboarding, member and company, plus billing. I set technical direction, review the team's code, and still write production code myself.",
+          "answer": "I'm a player-coach Engineering Manager leading a team of 4. I own frontend for all things onboarding, member and company, plus billing. I set technical direction, review the team's code, and still write production code myself.",
           "question": "What do you do at Justworks?"
         },
         {
@@ -290,7 +290,7 @@
       "contactViaEmail": "Contact via email",
       "greeting": "Hi, I'm Donray",
       "headshotAlt": "Donray Williams",
-      "intro": "I lead frontend for onboarding and billing at Justworks, a player-coach for a team of 3 guided by <principles>principles</principles> I've refined over <years>{count}+ years</years> turning ideas into polished products.",
+      "intro": "I lead frontend for onboarding and billing at Justworks, a player-coach for a team of 4 guided by <principles>principles</principles> I've refined over <years>{count}+ years</years> turning ideas into polished products.",
       "role": "Engineering Manager",
       "viewResume": "View Resume"
     },
@@ -411,7 +411,7 @@
   },
   "principles": {
     "description": "Donray Williams' management principles: the rules he operates by as an engineering manager, earned from leading a team as a player-coach.",
-    "intro": "I'm an engineering manager at Justworks. I lead a team of three as a player-coach: I own frontend for onboarding and billing, I still write code, and I still review the team's code. These are the rules I actually operate by. Each one was earned the hard way.",
+    "intro": "I'm an engineering manager at Justworks. I lead a team of four as a player-coach: I own frontend for onboarding and billing, I still write code, and I still review the team's code. These are the rules I actually operate by. Each one was earned the hard way.",
     "items": [
       {
         "body": [

@@ -119,7 +119,7 @@
           "location": "Manhattan, New York, United States",
           "positions": [
             {
-              "description": "Player-coach na namumuno sa frontend para sa onboarding at billing (team ng 3). Nag-ship ng member onboarding flow na ginamit ng 6,800+ tao sa 1,365 kumpanya sa loob ng 30 araw.",
+              "description": "Player-coach na namumuno sa frontend para sa onboarding at billing (team ng 4). Umabot sa 18.1 libong tao ang entry page ng member onboarding sa loob ng 30 araw na nagtapos noong Disyembre 17, 2026.",
               "current": true,
               "link": {
                 "href": "/principles",
@@ -263,7 +263,7 @@
     "faq": {
       "items": [
         {
-          "answer": "Isa akong player-coach Engineering Manager na namumuno sa team ng 3. Ako ang may-ari ng frontend para sa lahat ng bagay tungkol sa onboarding, member at company, pati billing. Ako ang nagtatakda ng technical direction, nagre-review ng code ng team, at nagsusulat pa rin ng production code.",
+          "answer": "Isa akong player-coach Engineering Manager na namumuno sa team ng 4. Ako ang may-ari ng frontend para sa lahat ng bagay tungkol sa onboarding, member at company, pati billing. Ako ang nagtatakda ng technical direction, nagre-review ng code ng team, at nagsusulat pa rin ng production code.",
           "question": "Ano ang ginagawa mo sa Justworks?"
         },
         {
@@ -290,7 +290,7 @@
       "contactViaEmail": "Makipag-ugnayan sa pamamagitan ng email",
       "greeting": "Hi, ako si Donray",
       "headshotAlt": "Donray Williams",
-      "intro": "Pinamumunuan ko ang frontend para sa onboarding at billing sa Justworks, isang player-coach para sa team ng 3 na ginagabayan ng mga <principles>principles</principles> na pinino ko sa loob ng <years>{count}+ taon</years> ng paghubog ng mga ideya tungo sa pulidong produkto.",
+      "intro": "Pinamumunuan ko ang frontend para sa onboarding at billing sa Justworks, isang player-coach para sa team ng 4 na ginagabayan ng mga <principles>principles</principles> na pinino ko sa loob ng <years>{count}+ taon</years> ng paghubog ng mga ideya tungo sa pulidong produkto.",
       "role": "Engineering Manager",
       "viewResume": "Tingnan ang Resume"
     },
@@ -411,7 +411,7 @@
   },
   "principles": {
     "description": "Ang management principles ni Donray Williams: ang mga patakarang sinusunod niya bilang engineering manager, na pinanday mula sa pamumuno sa team bilang player-coach.",
-    "intro": "Isa akong engineering manager sa Justworks. Namumuno ako sa team ng tatlo bilang player-coach: ako ang may-ari ng frontend para sa onboarding at billing, nagsusulat pa rin ako ng code, at nagre-review pa rin ako ng code ng team. Ito ang mga patakarang talagang sinusunod ko. Bawat isa ay pinaghirapan kong matutunan.",
+    "intro": "Isa akong engineering manager sa Justworks. Namumuno ako sa team ng apat bilang player-coach: ako ang may-ari ng frontend para sa onboarding at billing, nagsusulat pa rin ako ng code, at nagre-review pa rin ako ng code ng team. Ito ang mga patakarang talagang sinusunod ko. Bawat isa ay pinaghirapan kong matutunan.",
     "items": [
       {
         "body": [
