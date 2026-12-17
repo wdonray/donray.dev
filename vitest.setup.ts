@@ -73,6 +73,7 @@ afterEach(() => {
 class MockIntersectionObserver implements IntersectionObserver {
   readonly root: Element | null = null;
   readonly rootMargin = "";
+  readonly scrollMargin = "";
   readonly thresholds: ReadonlyArray<number> = [];
 
   constructor(private callback: IntersectionObserverCallback) {}
