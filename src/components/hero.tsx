@@ -103,7 +103,7 @@ export default function Hero() {
           id="hero-image"
         >
           <Image
-            src="/headshot.webp"
+            src="/hero-father-son.webp"
             alt={t("headshotAlt")}
             fill
             className="object-cover rounded-full shadow-lg"
