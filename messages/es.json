@@ -92,7 +92,7 @@
           "title": "Mentoría frontend"
         },
         {
-          "description": "Charlas sobre flujos de onboarding, UX de facturación y liderar equipos frontend como jugador-entrenador.",
+          "description": "Charlas sobre liderar equipos frontend como jugador-entrenador.",
           "title": "Charlas en conferencias"
         },
         {
@@ -267,7 +267,7 @@
     "faq": {
       "items": [
         {
-          "answer": "Soy un Gerente de ingeniería jugador-entrenador que lidera un equipo de 4 personas. Soy dueño del frontend de todo lo relacionado con onboarding, de miembros y empresas, además de facturación. Realizo reuniones semanales 1:1 y planes de desarrollo para el equipo. Defino la dirección técnica, reviso el código del equipo y sigo escribiendo código de producción yo mismo.",
+          "answer": "Soy un Gerente de ingeniería jugador-entrenador que lidera un equipo de 4 personas. Realizo reuniones semanales 1:1 y planes de desarrollo para el equipo. Defino la dirección técnica, reviso el código del equipo y sigo escribiendo código de producción yo mismo.",
           "question": "¿Qué haces en Justworks?"
         },
         {

@@ -92,7 +92,7 @@
           "title": "Frontend mentorship"
         },
         {
-          "description": "Mga talk tungkol sa onboarding flows, billing UX, at pamumuno sa frontend teams bilang player-coach.",
+          "description": "Mga talk tungkol sa pamumuno sa frontend teams bilang player-coach.",
           "title": "Conference speaking"
         },
         {
@@ -267,7 +267,7 @@
     "faq": {
       "items": [
         {
-          "answer": "Isa akong player-coach Engineering Manager na namumuno sa team ng 4. Ako ang may-ari ng frontend para sa lahat ng bagay tungkol sa onboarding, member at company, pati billing. Nagsasagawa ako ng lingguhang 1:1 at development plans para sa team. Ako ang nagtatakda ng technical direction, nagre-review ng code ng team, at nagsusulat pa rin ng production code.",
+          "answer": "Isa akong player-coach Engineering Manager na namumuno sa team ng 4. Nagsasagawa ako ng lingguhang 1:1 at development plans para sa team. Ako ang nagtatakda ng technical direction, nagre-review ng code ng team, at nagsusulat pa rin ng production code.",
           "question": "Ano ang ginagawa mo sa Justworks?"
         },
         {
