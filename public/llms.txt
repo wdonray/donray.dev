@@ -1,26 +1,41 @@
 # donray.dev
 
-> Personal portfolio of Donray Williams — player-coach Engineering Manager at
-> Justworks, leading frontend for onboarding and billing. Based in the NYC
-> metro area.
+> Personal portfolio of Donray Williams, player-coach Engineering Manager at
+> Justworks leading a 4-person frontend team for onboarding and billing.
+> Based in Hamburg, NJ; works in Lower Manhattan, New York, NY.
 
 ## Pages
 
 - [Home](https://www.donray.dev): hero, skills, projects, experience, and
   "open to conversations" section.
 - [Analytics](https://www.donray.dev/analytics): public, privacy-respecting
-  traffic stats — real page views and estimated unique visitors, plus
+  traffic stats: real page views and estimated unique visitors, plus
   historical CDN-request estimates.
 - [Version](https://www.donray.dev/version): current build vs latest release.
+- [Resume (PDF)](https://donray-public.s3.us-east-1.amazonaws.com/Donray+Williams+Frontend+Engineer.pdf):
+  two-page resume.
 
 ## Background
 
-- Engineering Manager at Justworks (Jun 2026–present), player-coach leading
-  a team of 3 on frontend for member onboarding and billing.
-- Previously Senior Software Engineer at Justworks (Jan 2023–Jun 2026) and
-  Founding Frontend Engineer at Cyclei.
-- Shipped the new member onboarding flow: 6,800+ people across 1,365
-  companies in its first 30 days.
+- Engineering Manager at Justworks (Jun 2026 to present), player-coach
+  leading frontend for member onboarding, company onboarding, and billing.
+  Team of 4: one senior, one mid-level, and two associate engineers.
+- People management: weekly 1:1s, development plans, performance
+  calibration, 5+ hiring loops, and a promotion nomination submitted for
+  one report in Dec 2026.
+- Member onboarding scale, trailing 30 days in Dec 2026: 18.2k people
+  entered the flow and 80.5% of them reached the review step.
+- Set up AI-assisted pull request review governance for the frontend org
+  in Sep 2026, with a two-approver, test-backed review bar.
+- Built shared frontend libraries now used across dozens of internal
+  repositories.
+- Previously at Justworks: Senior Software Engineer (Dec 2023 to Jun 2026)
+  and Software Engineer (Mar 2023 to Dec 2023).
+- Founding Frontend Engineer (freelance) at Cyclei, Jul 2023 to Aug 2025:
+  built the customer web app for curbside reusable-packaging pickup.
+- Side projects: PatternSpell (patternspell.org), a pattern-based spelling
+  toolkit for K-3 teachers, free for classrooms, and Hide Zero Cards
+  (hidezerocards.org), a place-value teaching tool.
 
 ## Contact
 
