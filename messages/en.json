@@ -92,7 +92,7 @@
           "title": "Frontend mentorship"
         },
         {
-          "description": "Talks on onboarding flows, billing UX, and leading frontend teams as a player-coach.",
+          "description": "Talks on leading frontend teams as a player-coach.",
           "title": "Conference speaking"
         },
         {
@@ -267,7 +267,7 @@
     "faq": {
       "items": [
         {
-          "answer": "I'm a player-coach Engineering Manager leading a team of 4. I own frontend for all things onboarding, member and company, plus billing. I run weekly 1:1s and development plans for the team. I set technical direction, review the team's code, and still write production code myself.",
+          "answer": "I'm a player-coach Engineering Manager leading a team of 4. I run weekly 1:1s and development plans for the team. I set technical direction, review the team's code, and still write production code myself.",
           "question": "What do you do at Justworks?"
         },
         {
