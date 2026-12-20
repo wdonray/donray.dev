@@ -36,8 +36,10 @@ describe("Hero", () => {
     expect(contact).toHaveAttribute("href", "mailto:donrayxwilliams@gmail.com");
   });
 
-  it("renders the headshot", () => {
+  it("renders the hero photo", () => {
     render(<Hero />);
-    expect(screen.getByAltText("Donray Williams")).toBeInTheDocument();
+    expect(
+      screen.getByAltText("Donray Williams holding his son"),
+    ).toBeInTheDocument();
   });
 });
