@@ -1,6 +1,6 @@
 {
   "name": "donray.dev",
-  "version": "0.15.49",
+  "version": "0.15.50",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
