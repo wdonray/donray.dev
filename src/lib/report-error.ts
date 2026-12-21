@@ -7,10 +7,13 @@ type ReportErrorOptions = {
   extra?: Record<string, unknown>;
 };
 
+const TRANSIENT_FETCH_ERROR =
+  /^(?:fetch failed|Failed to fetch(?: \([^)]+\))?|Load failed|NetworkError when attempting to fetch resource\.?)$/;
+
 /**
  * Report an error to Sentry with a location tag and optional extras.
- * Every caught error in the app goes through here: there is no value in
- * swallowing an error silently.
+ * Every caught error in the app goes through here, except expected
+ * transient request failures that callers already handle with a fallback.
  *
  * Safe to call anywhere (client or server). When Sentry has no DSN
  * configured, captureException is a no-op.
@@ -27,6 +30,14 @@ export function reportError(
     error instanceof DOMException &&
     (error.name === "AbortError" || error.name === "TimeoutError")
   )
+    return;
+  // fetch() uses TypeError for network-level failures, with a different
+  // message in Node and each browser family. Those failures are transient
+  // external conditions (offline clients, DNS hiccups, upstream outages),
+  // and the callers that catch them already render a fallback. Reporting
+  // them only creates unactionable Sentry issues. Other TypeErrors still
+  // report normally because they can indicate programming errors.
+  if (error instanceof TypeError && TRANSIENT_FETCH_ERROR.test(error.message))
     return;
   const err = error instanceof Error ? error : new Error(String(error));
   Sentry.withScope((scope) => {

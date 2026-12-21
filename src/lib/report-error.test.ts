@@ -73,6 +73,31 @@ describe("reportError", () => {
     expect(mockCaptureException).not.toHaveBeenCalled();
   });
 
+  it.each([
+    "fetch failed",
+    "Failed to fetch",
+    "Failed to fetch (api.github.com)",
+    "Load failed",
+    "NetworkError when attempting to fetch resource.",
+  ])("ignores transient fetch TypeError: %s", (message) => {
+    reportError(new TypeError(message), {
+      location: "VersionInfo.poll",
+    });
+
+    expect(mockWithScope).not.toHaveBeenCalled();
+    expect(mockCaptureException).not.toHaveBeenCalled();
+  });
+
+  it("still reports unrelated TypeErrors", () => {
+    const error = new TypeError("Cannot read properties of undefined");
+
+    reportError(error, { location: "SomeComponent.render" });
+
+    expect(mockWithScope).toHaveBeenCalledTimes(1);
+    expect(mockSetTag).toHaveBeenCalledWith("location", "SomeComponent.render");
+    expect(mockCaptureException).toHaveBeenCalledWith(error);
+  });
+
   it("reports non-abort DOMExceptions wrapped as Errors", () => {
     const error = new DOMException("Not found.", "NotFoundError");
     reportError(error, { location: "Somewhere" });
