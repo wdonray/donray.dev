@@ -28,8 +28,10 @@ jobs:
             exit 0
           fi
 
+          # Only warning-or-higher events become GitHub issues. Info/debug
+          # messages include synthetic probes and are not application errors.
           response=$(curl -sS -H "Authorization: Bearer $SENTRY_AUTH_TOKEN" \
-            "https://sentry.io/api/0/projects/$SENTRY_ORG/$SENTRY_PROJECT/issues/?query=is:unresolved&limit=25")
+            "https://sentry.io/api/0/projects/$SENTRY_ORG/$SENTRY_PROJECT/issues/?query=is%3Aunresolved%20level%3A%5Bwarning%2Cerror%2Cfatal%5D&limit=25")
 
           if ! echo "$response" | jq -e 'type == "array"' > /dev/null; then
             echo "Unexpected Sentry API response:"
@@ -39,7 +41,7 @@ jobs:
 
           count=$(echo "$response" | jq 'length')
           if [ "$count" -eq 0 ]; then
-            echo "No unresolved Sentry issues."
+            echo "No unresolved warning-or-higher Sentry issues."
             exit 0
           fi
 
