@@ -5,17 +5,7 @@ import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-  CardFooter,
-} from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { ExternalLink } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Github } from "@/components/ui/brand-icons";
 import { SectionHeader } from "@/components/ui/section-header";
 import Image from "next/image";
@@ -42,9 +32,11 @@ export interface Project {
 export function ProjectCard({
   project,
   index,
+  featured = false,
 }: {
   project: Project;
   index: number;
+  featured?: boolean;
 }) {
   const t = useTranslations("home.projects");
   // Each action is an explicit visible link. No stretched invisible overlay:
@@ -60,129 +52,153 @@ export function ProjectCard({
     (project.url || project.archivedUrl) && project.github,
   );
 
+  const actions = (
+    <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-8">
+      <Link
+        href={`/projects/${project.slug}`}
+        aria-label={t("detailsLabel", { title: project.title })}
+        className="inline-flex min-h-11 items-center font-medium underline decoration-khaki/60 underline-offset-8 transition-colors hover:text-khaki hover:decoration-khaki"
+      >
+        {t("details")}
+      </Link>
+      {primaryUrl && (
+        <a
+          href={primaryUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
+        >
+          {primaryKind === "github" ? (
+            <Github className="size-4" aria-hidden="true" />
+          ) : (
+            <ArrowUpRight className="size-4" aria-hidden="true" />
+          )}
+          {primaryKind === "site"
+            ? t("visitSite")
+            : primaryKind === "archived"
+              ? t("archivedSite")
+              : t("viewOnGitHub")}
+        </a>
+      )}
+      {hasSecondaryGithub && (
+        <a
+          href={project.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={t("viewOnGitHubLabel", { title: project.title })}
+          className="inline-flex min-h-11 items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
+        >
+          <Github className="size-4" aria-hidden="true" />
+          {t("viewOnGitHub")}
+        </a>
+      )}
+    </div>
+  );
+
+  const copy = (
+    <div
+      className={
+        featured ? "flex flex-col justify-center" : "flex flex-1 flex-col"
+      }
+    >
+      <p className="font-mono text-xs font-medium tracking-[0.16em] text-khaki uppercase">
+        {featured ? t("featured") : project.subtitle}
+      </p>
+      <h3
+        className={`mt-3 font-display font-medium tracking-[-0.025em] text-balance ${
+          featured ? "text-5xl sm:text-6xl" : "text-3xl"
+        }`}
+      >
+        {project.title}
+      </h3>
+      {featured && project.subtitle && (
+        <p className="mt-3 text-lg font-medium">{project.subtitle}</p>
+      )}
+      <p
+        className={`mt-4 leading-7 text-muted-foreground ${
+          featured ? "max-w-xl text-lg leading-8" : ""
+        }`}
+      >
+        {project.description}
+      </p>
+      <p
+        className="mt-6 font-mono text-xs leading-6 tracking-wide text-muted-foreground"
+        aria-label={t("technologies", { title: project.title })}
+      >
+        {project.technologies.join(" · ")}
+      </p>
+      {actions}
+    </div>
+  );
+
   return (
-    <motion.div
+    <motion.article
       key={`project-${index}-${project.title
         .toLowerCase()
         .replace(/\s+/g, "-")}`}
       variants={itemVariants}
       role="listitem"
+      className={
+        featured
+          ? "grid gap-10 lg:grid-cols-2 lg:gap-14"
+          : "flex h-full flex-col border-t border-border pt-8"
+      }
     >
-      <Card className="group h-full flex flex-col transition-all duration-300 hover:shadow-lg hover:shadow-khaki/10 hover:border-khaki/30 overflow-hidden">
-        <div
-          className="absolute inset-0 bg-gradient-to-br from-khaki/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-          aria-hidden="true"
-        />
-        <CardHeader>
-          <div className="flex items-start gap-4">
-            <div className="flex-1">
-              <CardTitle className="text-xl font-semibold tracking-tight group-hover:text-khaki transition-colors">
-                {project.title}
-                {project.subtitle && (
-                  <div className="text-xs font-normal text-muted-foreground mt-1">
-                    {project.subtitle}
-                  </div>
-                )}
-              </CardTitle>
-              <CardDescription className="text-sm text-muted-foreground mt-1">
-                {project.description}
-              </CardDescription>
+      {featured ? (
+        <>
+          <div className="relative flex min-h-80 items-center justify-center overflow-hidden rounded-[2rem] bg-muted/70 px-10 py-14">
+            <div
+              className="absolute inset-0 opacity-50 [background-image:radial-gradient(circle,var(--border)_1px,transparent_1px)] [background-size:24px_24px]"
+              aria-hidden="true"
+            />
+            <div
+              className="absolute right-10 bottom-0 left-10 flex h-48 items-end gap-4 opacity-25 sm:right-16 sm:left-16"
+              aria-hidden="true"
+            >
+              <span className="h-[52%] flex-1 rounded-t-3xl bg-[#4d7c0f]" />
+              <span className="h-full flex-1 rounded-t-3xl bg-[#eab308]" />
+              <span className="h-[68%] flex-1 rounded-t-3xl bg-[#0284c7]" />
             </div>
             {project.image && (
-              <div className="relative w-24 h-24 flex-shrink-0 overflow-hidden rounded-lg">
+              <div className="relative h-44 w-44 sm:h-56 sm:w-56">
                 <Image
                   src={project.image}
                   alt={project.imageAlt || project.title}
                   fill
-                  className="object-cover"
+                  className="object-contain"
                   quality={100}
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  sizes="(max-width: 640px) 176px, 224px"
                 />
               </div>
             )}
           </div>
-        </CardHeader>
-        <CardContent className="flex-grow">
-          <div
-            className="flex flex-wrap gap-2"
-            role="list"
-            aria-label={t("technologies", { title: project.title })}
-          >
-            {project.technologies.map((tech, i) => (
-              <Badge
-                key={`tech-${i}-${tech.toLowerCase().replace(/\s+/g, "-")}`}
-                variant="secondary"
-                className="bg-muted/30"
-                role="listitem"
-              >
-                {tech}
-              </Badge>
-            ))}
-          </div>
-        </CardContent>
-        {primaryUrl ? (
-          <CardFooter className="flex items-center justify-between gap-2">
-            <a
-              href={primaryUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground group-hover:text-khaki transition-colors underline underline-offset-4 hover:opacity-80"
+          {copy}
+        </>
+      ) : (
+        <>
+          {project.image ? (
+            <div className="relative mb-8 h-20 w-20 overflow-hidden rounded-2xl bg-card">
+              <Image
+                src={project.image}
+                alt={project.imageAlt || project.title}
+                fill
+                className="object-contain p-2"
+                quality={100}
+                sizes="80px"
+              />
+            </div>
+          ) : (
+            <div
+              className="mb-8 flex h-20 w-20 items-center justify-center rounded-2xl bg-muted font-display text-4xl font-medium"
+              aria-hidden="true"
             >
-              {primaryKind === "site" ? (
-                <>
-                  <ExternalLink className="size-4" aria-hidden="true" />
-                  {t("visitSite")}
-                </>
-              ) : primaryKind === "archived" ? (
-                <>
-                  <ExternalLink className="size-4" aria-hidden="true" />
-                  {t("archivedSite")}
-                </>
-              ) : (
-                <>
-                  <Github className="size-4" aria-hidden="true" />
-                  {t("viewOnGitHub")}
-                </>
-              )}
-            </a>
-            {hasSecondaryGithub && (
-              <Button
-                variant="ghost"
-                size="icon"
-                asChild
-                className="hover:text-khaki"
-              >
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={t("viewOnGitHubLabel", { title: project.title })}
-                >
-                  <Github className="size-4" aria-hidden="true" />
-                </a>
-              </Button>
-            )}
-            <Link
-              href={`/projects/${project.slug}`}
-              aria-label={t("detailsLabel", { title: project.title })}
-              className="inline-flex min-h-6 items-center text-sm font-medium text-primary underline underline-offset-4 hover:opacity-80"
-            >
-              {t("details")}
-            </Link>
-          </CardFooter>
-        ) : (
-          <CardFooter className="flex items-center justify-end gap-2">
-            <Link
-              href={`/projects/${project.slug}`}
-              aria-label={t("detailsLabel", { title: project.title })}
-              className="inline-flex min-h-6 items-center text-sm font-medium text-primary underline underline-offset-4 hover:opacity-80"
-            >
-              {t("details")}
-            </Link>
-          </CardFooter>
-        )}
-      </Card>
-    </motion.div>
+              {project.title.charAt(0).toLowerCase()}.
+            </div>
+          )}
+          {copy}
+        </>
+      )}
+    </motion.article>
   );
 }
 
@@ -208,44 +224,50 @@ export default function Projects() {
   }));
 
   const activeProjects = projects.filter((project) => !project.status);
+  const featuredProject = activeProjects.find(
+    (project) => project.slug === "patternspell",
+  );
+  const remainingActiveProjects = activeProjects.filter(
+    (project) => project !== featuredProject,
+  );
   const pastProjects = projects.filter((project) => project.status);
 
   return (
     <section id="projects" aria-labelledby="projects-heading" ref={sectionRef}>
-      <div className="space-y-8">
+      <div className="space-y-12">
         <SectionHeader
           id="projects-heading"
           title={t("title")}
+          eyebrow={t("eyebrow")}
           isInView={isInView}
         />
-        <div
-          className="grid gap-6 md:grid-cols-2"
-          role="list"
-          aria-label={t("active")}
-        >
-          {activeProjects.map((project, index) => (
-            <ProjectCard
-              key={`project-${index}-${project.title
-                .toLowerCase()
-                .replace(/\s+/g, "-")}`}
-              project={project}
-              index={index}
-            />
-          ))}
+        <div role="list" aria-label={t("active")} className="space-y-14">
+          {featuredProject && (
+            <ProjectCard project={featuredProject} index={0} featured />
+          )}
+          <div className="grid gap-x-12 gap-y-12 md:grid-cols-2">
+            {remainingActiveProjects.map((project, index) => (
+              <ProjectCard
+                key={project.slug}
+                project={project}
+                index={index + 1}
+              />
+            ))}
+          </div>
         </div>
         {pastProjects.length > 0 && (
-          <div className="space-y-6 pt-4">
-            <h3 className="text-xl font-bold tracking-tight">{t("past")}</h3>
+          <div className="space-y-8 pt-4">
+            <h3 className="font-display text-3xl font-medium tracking-[-0.02em]">
+              {t("past")}
+            </h3>
             <div
-              className="grid gap-6 md:grid-cols-2"
+              className="grid gap-x-12 gap-y-12 md:grid-cols-2"
               role="list"
               aria-label={t("past")}
             >
               {pastProjects.map((project, index) => (
                 <ProjectCard
-                  key={`past-project-${index}-${project.title
-                    .toLowerCase()
-                    .replace(/\s+/g, "-")}`}
+                  key={project.slug}
                   project={project}
                   index={index}
                 />

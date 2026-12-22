@@ -15,6 +15,18 @@ describe("ProjectCard branches", () => {
     expect(screen.getByRole("img")).toHaveAttribute("alt", "Test Project");
   });
 
+  it("falls back to title for featured image alt", () => {
+    render(
+      <ProjectCard
+        project={{ ...base, image: "/test.png" }}
+        index={0}
+        featured
+      />,
+    );
+    expect(screen.getByRole("img")).toHaveAttribute("alt", "Test Project");
+    expect(screen.getByText("Featured project")).toBeInTheDocument();
+  });
+
   it("renders secondary GitHub button when url and github both exist", () => {
     render(
       <ProjectCard

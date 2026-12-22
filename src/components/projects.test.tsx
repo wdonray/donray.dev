@@ -67,12 +67,22 @@ describe("Projects", () => {
     expect(repo).toBeDefined();
   });
 
-  it("renders technology badges", () => {
+  it("features PatternSpell before the other active projects", () => {
     render(<Projects />);
-    expect(screen.getByText("Nuxt.js")).toBeInTheDocument();
-    expect(screen.getByText("GraphQL")).toBeInTheDocument();
+    expect(screen.getByText("Featured project")).toBeInTheDocument();
+    expect(
+      screen
+        .getByText("PatternSpell")
+        .compareDocumentPosition(screen.getByText("Hide Zero Cards")),
+    ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
+  it("renders technologies as quiet text lines", () => {
+    render(<Projects />);
+    expect(screen.getByText(/Nuxt\.js · TypeScript/)).toBeInTheDocument();
+    expect(screen.getByText(/GraphQL/)).toBeInTheDocument();
     // "Tailwind CSS" is listed on three projects
-    expect(screen.getAllByText("Tailwind CSS")).toHaveLength(3);
+    expect(screen.getAllByText(/Tailwind CSS/)).toHaveLength(3);
   });
 
   it("renders project subtitles", () => {

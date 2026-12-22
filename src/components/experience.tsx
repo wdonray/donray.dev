@@ -4,14 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Badge } from "@/components/ui/badge";
-import {
-  MapPin,
-  Calendar,
-  Briefcase,
-  ChevronDown,
-  ArrowRight,
-} from "lucide-react";
+import { ChevronDown, ArrowRight } from "lucide-react";
 import { SectionHeader } from "@/components/ui/section-header";
 import { fadeInUp } from "@/lib/animations";
 
@@ -42,78 +35,92 @@ function JobEntry({
   exp,
   index,
   isInView,
+  connectTop = false,
+  connectBottom = false,
   t,
 }: {
   exp: ExperienceItem;
   index: number;
   isInView: boolean;
+  connectTop?: boolean;
+  connectBottom?: boolean;
   t: ReturnType<typeof useTranslations<"home.experience">>;
 }) {
   return (
     <motion.div
-      className="grid gap-x-8 gap-y-4 border-t border-border pt-8 md:grid-cols-[minmax(0,15rem)_1fr]"
+      className="grid gap-x-12 gap-y-5 border-t border-border pt-10 md:grid-cols-[minmax(0,16rem)_1fr]"
       initial="hidden"
       animate={isInView ? "visible" : "hidden"}
       variants={fadeInUp}
       transition={{ delay: index * 0.05 }}
       role="listitem"
     >
-      <div className="space-y-2">
-        <h3 className="text-xl font-semibold">{exp.company}</h3>
+      <div className="space-y-3 md:sticky md:top-28 md:self-start">
+        <h3 className="font-display text-3xl leading-none font-medium tracking-[-0.02em]">
+          {exp.company}
+        </h3>
         <div
-          className="flex flex-col gap-1 text-sm text-muted-foreground"
+          className="space-y-1 text-sm leading-6 text-muted-foreground"
           role="group"
           aria-label={t("companyDetails", { company: exp.company })}
         >
-          <div className="flex items-center gap-1.5">
-            <MapPin className="size-4 shrink-0" aria-hidden="true" />
-            <span>{exp.location}</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <Briefcase className="size-4 shrink-0" aria-hidden="true" />
-            <span>{exp.type}</span>
-          </div>
+          <p>{exp.location}</p>
+          <p>{exp.type}</p>
         </div>
       </div>
 
-      <div className="space-y-5">
+      <div className="relative">
+        <span
+          className={`absolute top-[0.875rem] bottom-0 left-0 w-px bg-border ${
+            connectTop ? "md:-top-[5.5rem]" : ""
+          } ${connectBottom ? "md:-bottom-12" : ""}`}
+          aria-hidden="true"
+        />
         <div
-          className="space-y-4"
+          className="space-y-8"
           role="list"
           aria-label={t("rolesAt", { company: exp.company })}
         >
           {exp.positions.map((pos, posIndex) => (
             <div
               key={`position-${posIndex}-${pos.title.toLowerCase().replace(/\s+/g, "-")}`}
-              className={`border-l-2 pl-4 ${
-                isCurrentPosition(pos) ? "border-khaki" : "border-muted"
-              }`}
+              className="relative pl-6"
               role="listitem"
             >
-              <div className="flex flex-wrap items-center gap-2">
-                <h4 className="text-lg font-medium">{pos.title}</h4>
+              {isCurrentPosition(pos) && (
+                <span
+                  className="absolute top-[0.875rem] -bottom-8 left-0 w-px bg-khaki"
+                  aria-hidden="true"
+                />
+              )}
+              <span
+                className={`absolute top-[0.625rem] -left-[3.5px] size-2 rounded-full ring-4 ring-background ${
+                  isCurrentPosition(pos) ? "bg-khaki" : "bg-border"
+                }`}
+                aria-hidden="true"
+              />
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <h4 className="text-xl font-semibold tracking-tight">
+                  {pos.title}
+                </h4>
                 {isCurrentPosition(pos) && (
-                  <Badge
-                    variant="outline"
-                    className="text-xs bg-khaki/10 text-khaki border-khaki/30"
-                  >
+                  <span className="font-mono text-xs font-medium tracking-[0.14em] text-khaki uppercase">
                     {t("current")}
-                  </Badge>
+                  </span>
                 )}
               </div>
-              <div className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
-                <Calendar className="size-4 shrink-0" aria-hidden="true" />
-                <span>{pos.period}</span>
-              </div>
+              <p className="mt-2 font-mono text-xs tracking-[0.12em] text-muted-foreground uppercase">
+                {pos.period}
+              </p>
               {pos.description && (
-                <p className="mt-2 text-sm text-muted-foreground">
+                <p className="mt-4 max-w-3xl text-base leading-7 text-muted-foreground">
                   {pos.description}
                 </p>
               )}
               {pos.link && (
                 <a
                   href={pos.link.href}
-                  className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary underline underline-offset-4 hover:opacity-80"
+                  className="mt-3 inline-flex min-h-11 items-center gap-1 font-medium underline decoration-khaki/60 underline-offset-8 transition-colors hover:text-khaki hover:decoration-khaki"
                 >
                   {pos.link.label}
                   <ArrowRight className="size-4" aria-hidden="true" />
@@ -124,22 +131,12 @@ function JobEntry({
         </div>
 
         {exp.skills && (
-          <div
-            className="flex flex-wrap gap-2"
-            role="list"
+          <p
+            className="mt-8 pl-6 font-mono text-xs leading-6 tracking-wide text-muted-foreground"
             aria-label={t("technologiesAt", { company: exp.company })}
           >
-            {exp.skills.map((skill, i) => (
-              <Badge
-                key={`skill-${i}-${skill.toLowerCase().replace(/\s+/g, "-")}`}
-                variant="secondary"
-                className="text-sm bg-muted/30 hover:bg-muted/50 transition-colors"
-                role="listitem"
-              >
-                {skill}
-              </Badge>
-            ))}
-          </div>
+            {exp.skills.join(" · ")}
+          </p>
         )}
       </div>
     </motion.div>
@@ -186,15 +183,16 @@ export default function Experience() {
       aria-labelledby="experience-heading"
       ref={sectionRef}
     >
-      <div className="space-y-8">
+      <div className="space-y-12">
         <SectionHeader
           id="experience-heading"
           title={t("title")}
+          eyebrow={t("eyebrow")}
           isInView={isSectionInView}
         />
         <div
           ref={companiesRef}
-          className="space-y-8"
+          className="space-y-12"
           role="list"
           aria-label={t("timelineLabel")}
         >
@@ -204,16 +202,20 @@ export default function Experience() {
               exp={exp}
               index={index}
               isInView={isCompaniesInView}
+              connectTop={index > 0}
+              connectBottom={
+                index < recentExperiences.length - 1 || showOlderExperiences
+              }
               t={t}
             />
           ))}
         </div>
 
         {olderExperiences.length > 0 && (
-          <div className="space-y-8">
+          <div className="space-y-12">
             <button
               onClick={toggleOlderExperiences}
-              className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors cursor-pointer bg-muted/30 hover:bg-muted/50 px-6 py-2.5 rounded-md mx-auto"
+              className="mx-auto flex min-h-11 cursor-pointer items-center gap-2 font-medium underline decoration-border underline-offset-8 transition-colors hover:text-khaki hover:decoration-khaki"
               aria-expanded={showOlderExperiences}
             >
               <ChevronDown
@@ -234,7 +236,7 @@ export default function Experience() {
                   animate={{ opacity: 1, height: "auto" }}
                   exit={{ opacity: 0, height: 0 }}
                   transition={{ duration: 0.3, ease: "easeInOut" }}
-                  className="space-y-8 overflow-hidden"
+                  className="space-y-12 overflow-hidden"
                   role="list"
                   aria-label={t("earlierLabel")}
                 >
@@ -244,6 +246,8 @@ export default function Experience() {
                       exp={exp}
                       index={index}
                       isInView={isCompaniesInView}
+                      connectTop
+                      connectBottom={index < olderExperiences.length - 1}
                       t={t}
                     />
                   ))}

@@ -48,9 +48,9 @@ const contactLinks = [
 ];
 
 const navLinkDefs = [
-  { href: "/#skills", labelKey: "skills", icon: Code2 },
   { href: "/#projects", labelKey: "projects", icon: Rocket },
   { href: "/#experience", labelKey: "experience", icon: Briefcase },
+  { href: "/#skills", labelKey: "skills", icon: Code2 },
   { href: "/principles", labelKey: "principles", icon: Compass },
   { href: "/blog", labelKey: "blog", icon: PenLine },
 ] as const;
@@ -105,17 +105,11 @@ export default function Header() {
       <div className="px-6 lg:px-8 h-16 flex items-center justify-between max-w-7xl mx-auto">
         <Link
           href="/#hero"
-          className="text-xl font-bold cursor-pointer hover:text-khaki transition-colors flex items-center gap-2"
+          className="flex cursor-pointer items-center gap-2 font-display text-2xl font-semibold tracking-[-0.02em] transition-colors hover:text-khaki"
           aria-label={t("homeLabel")}
         >
           donray.dev
-          <span
-            className="wave-emoji text-2xl"
-            role="img"
-            aria-label="Waving hand"
-          >
-            👋🏽
-          </span>
+          <span className="size-2 rounded-full bg-khaki" aria-hidden="true" />
         </Link>
 
         <nav
@@ -197,7 +191,7 @@ export default function Header() {
                     <SheetClose asChild key={link.href}>
                       <Link
                         href={link.href}
-                        className="flex items-center gap-3 text-xl font-bold py-2 hover:text-khaki transition-colors"
+                        className="flex min-h-11 items-center gap-3 py-2 font-display text-3xl font-medium tracking-[-0.02em] transition-colors hover:text-khaki"
                       >
                         <Icon className="size-5" aria-hidden="true" />
                         {link.label}

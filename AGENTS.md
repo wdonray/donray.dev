@@ -20,7 +20,8 @@ he decides, you execute. He verifies your work as a habit — be precise.
   `e2e/a11y.spec.ts`. New interactive elements need real touch targets
   (44px minimum, Apple HIG).
 - **Page rhythm:** content pages use `pt-24 pb-16` below the fixed header;
-  homepage sections are separated by `gap-24` with `pb-16` at the end.
+  homepage sections use `gap-20 sm:gap-24 lg:gap-28` with `pb-20 lg:pb-24`
+  at the end.
 
 ## Stack
 

@@ -3,12 +3,9 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { useTranslations } from "next-intl";
-import { Coffee, GraduationCap, Mic, Podcast, Users, Mail } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { SectionHeader } from "@/components/ui/section-header";
 import { fadeInUp } from "@/lib/animations";
-import { Card, CardContent } from "@/components/ui/card";
-
-const conversationIcons = [Coffee, GraduationCap, Mic, Podcast, Users];
 
 const EMAIL = "donrayxwilliams@gmail.com";
 
@@ -34,52 +31,59 @@ export default function OpenToConversations() {
       initial="hidden"
       animate={isSectionInView ? "visible" : "hidden"}
     >
-      <div className="space-y-8">
+      <div className="space-y-12">
         <SectionHeader
           id="conversations-heading"
           title={t("title")}
+          eyebrow={t("eyebrow")}
           isInView={isSectionInView}
         />
-        <motion.p
-          variants={fadeInUp}
-          className="text-muted-foreground max-w-2xl"
-        >
-          {t("intro")}
-        </motion.p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {items.map((item, index) => {
-            const Icon = conversationIcons[index] ?? Coffee;
-            return (
-              <motion.div key={item.title} variants={fadeInUp} custom={index}>
-                <Card className="h-full">
-                  <CardContent className="space-y-2">
-                    <Icon className="size-5 text-primary" aria-hidden="true" />
-                    <h3 className="font-semibold">{item.title}</h3>
-                    <p className="text-sm text-muted-foreground">
-                      {item.description}
-                    </p>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            );
-          })}
-          <motion.div variants={fadeInUp} custom={items.length}>
-            <Card className="h-full border-primary/50 bg-primary/5">
-              <CardContent className="space-y-2">
-                <Mail className="size-5 text-primary" aria-hidden="true" />
-                <h3 className="font-semibold">{t("sayHello")}</h3>
-                <p className="text-sm text-muted-foreground">
-                  {t("sayHelloDescription")}
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+          <div>
+            <motion.p
+              variants={fadeInUp}
+              className="max-w-xl text-lg leading-8 text-muted-foreground"
+            >
+              {t("intro")}
+            </motion.p>
+            <motion.div
+              variants={fadeInUp}
+              className="mt-10 rounded-[2rem] bg-muted/70 p-8 sm:p-10"
+            >
+              <Mail className="size-6" aria-hidden="true" />
+              <h3 className="mt-6 font-display text-4xl font-medium tracking-[-0.025em]">
+                {t("sayHello")}
+              </h3>
+              <p className="mt-3 leading-7 text-muted-foreground">
+                {t("sayHelloDescription")}
+              </p>
+              <a
+                href={`mailto:${EMAIL}`}
+                className="mt-8 inline-flex min-h-11 flex-wrap items-center gap-2 font-medium break-all underline decoration-khaki/60 underline-offset-8 transition-colors hover:text-khaki hover:decoration-khaki"
+              >
+                {EMAIL}
+                <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
+              </a>
+            </motion.div>
+          </div>
+
+          <div className="divide-y divide-border border-y border-border">
+            {items.map((item, index) => (
+              <motion.div
+                key={item.title}
+                variants={fadeInUp}
+                custom={index}
+                className="grid gap-3 py-7 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:gap-8"
+              >
+                <h3 className="font-display text-2xl leading-tight font-medium tracking-[-0.02em]">
+                  {item.title}
+                </h3>
+                <p className="leading-7 text-muted-foreground">
+                  {item.description}
                 </p>
-                <a
-                  href={`mailto:${EMAIL}`}
-                  className="inline-block text-sm font-medium text-primary underline underline-offset-4 hover:opacity-80"
-                >
-                  {EMAIL}
-                </a>
-              </CardContent>
-            </Card>
-          </motion.div>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </motion.section>

@@ -59,6 +59,7 @@
       "terms": "Términos",
       "version": "Versión"
     },
+    "pathQuote": "Marco el camino; ellos se encargan de la ejecución.",
     "socialLinks": "Enlaces sociales",
     "visitProfile": "Visitar el perfil de {name}"
   },
@@ -81,6 +82,7 @@
   },
   "home": {
     "conversations": {
+      "eyebrow": "03 · Conversaciones",
       "intro": "Estoy feliz en Justworks. No busco un nuevo puesto, pero siempre estoy dispuesto a tener buenas conversaciones con colegas, aprendices y organizadores de conferencias. Vivo en el área metropolitana de NYC (ET) y trabajo en modalidad híbrida.",
       "items": [
         {
@@ -258,6 +260,7 @@
           "type": "Contrato"
         }
       ],
+      "eyebrow": "02 · Trayectoria",
       "rolesAt": "Puestos en {company}",
       "technologiesAt": "Tecnologías usadas en {company}",
       "timelineLabel": "Cronología de experiencia profesional",
@@ -265,6 +268,7 @@
       "viewEarlier": "Ver experiencia anterior"
     },
     "faq": {
+      "eyebrow": "05 · Preguntas",
       "items": [
         {
           "answer": "Soy un Gerente de ingeniería jugador-entrenador que lidera un equipo de 4 personas. Realizo reuniones semanales 1:1 y planes de desarrollo para el equipo. Defino la dirección técnica, reviso el código del equipo y sigo escribiendo código de producción yo mismo.",
@@ -292,17 +296,46 @@
     "hero": {
       "contactMe": "Contáctame",
       "contactViaEmail": "Contactar por correo",
+      "eyebrow": "Donray Williams · Área metropolitana de NYC",
       "greeting": "Hola, soy Donray",
       "headshotAlt": "Donray Williams sosteniendo a su hijo",
       "intro": "Lidero el frontend de onboarding y facturación en Justworks, como jugador-entrenador de un equipo de 4 personas guiado por <principles>principios</principles> que he perfeccionado durante <years>{count}+ años</years> convirtiendo ideas en productos pulidos.",
+      "proof": [
+        {
+          "label": "ingenieros en mi equipo",
+          "value": "4"
+        },
+        {
+          "label": "usuarios de la página inicial de onboarding en dic. de 2026",
+          "value": "18.2k"
+        },
+        {
+          "label": "llegan al paso de revisión",
+          "value": "80.5%"
+        },
+        {
+          "label": "repositorios internos que usan la configuración frontend compartida",
+          "value": "38"
+        }
+      ],
+      "proofLabel": "Pruebas seleccionadas",
       "role": "Gerente de ingeniería",
+      "valueProposition": "Liderazgo frontend como jugador-entrenador para onboarding y facturación.",
       "viewResume": "Ver CV"
+    },
+    "principlesTeaser": {
+      "description": "Doy al equipo objetivos concretos, buena documentación y tickets bien definidos. Después, el trabajo es suyo. Sigo revisando código, entregando correcciones pequeñas y haciendo visible su trabajo para poder defenderlo.",
+      "eyebrow": "Cómo lidero",
+      "link": "Leer mis principios",
+      "title": "Marco el camino; ellos se encargan de la ejecución."
     },
     "projects": {
       "active": "Proyectos activos",
       "archivedSite": "Sitio archivado",
       "details": "Detalles →",
       "detailsLabel": "Ver detalles de {title}",
+      "eyebrow": "01 · Trabajo seleccionado",
+      "featured": "Proyecto destacado",
       "past": "Proyectos anteriores",
       "technologies": "Tecnologías usadas en {title}",
       "title": "Proyectos",
@@ -380,6 +413,7 @@
           ]
         }
       ],
+      "eyebrow": "04 · Capacidades",
       "skillsLabel": "Habilidades de {category}",
       "title": "Habilidades y experiencia"
     }

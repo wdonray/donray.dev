@@ -8,8 +8,20 @@ describe("Hero", () => {
     expect(
       screen.getByRole("heading", { name: /hi, i'm donray$/i }),
     ).toBeInTheDocument();
+    expect(screen.getByText("Engineering Manager")).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Engineering Manager" }),
+      screen.getByRole("heading", {
+        name: "Player-coach frontend leadership for onboarding and billing.",
+      }),
+    ).toBeInTheDocument();
+  });
+
+  it("shows selected proof without turning it into cards", () => {
+    render(<Hero />);
+    expect(screen.getByText("18.2k")).toBeInTheDocument();
+    expect(screen.getByText("80.5%")).toBeInTheDocument();
+    expect(
+      screen.getByText("internal repos using shared frontend config"),
     ).toBeInTheDocument();
   });
 
