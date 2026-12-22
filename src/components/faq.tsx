@@ -49,13 +49,14 @@ export default function Faq() {
           __html: serializeJsonLd(getFaqJsonLd(FAQS)),
         }}
       />
-      <div className="space-y-8">
+      <div className="space-y-12">
         <SectionHeader
           id="faq-heading"
           title={t("title")}
+          eyebrow={t("eyebrow")}
           isInView={isSectionInView}
         />
-        <div className="space-y-3">
+        <div className="max-w-5xl divide-y divide-border border-y border-border">
           {FAQS.map((faq, index) => {
             const open = openIndexes.has(index);
             return (
@@ -63,7 +64,7 @@ export default function Faq() {
                 key={faq.question}
                 variants={fadeInUp}
                 custom={index}
-                className="rounded-xl border bg-card px-6 py-4 shadow-sm"
+                className="py-2"
               >
                 <button
                   type="button"
@@ -71,7 +72,7 @@ export default function Faq() {
                   aria-expanded={open}
                   aria-controls={`faq-panel-${index}`}
                   id={`faq-button-${index}`}
-                  className="flex w-full cursor-pointer items-center justify-between gap-4 text-left font-semibold"
+                  className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-6 py-5 text-left font-display text-2xl leading-tight font-medium tracking-[-0.02em]"
                 >
                   {faq.question}
                   <ChevronDown
@@ -95,7 +96,7 @@ export default function Faq() {
                       transition={{ duration: 0.2, ease: "easeInOut" }}
                       className="overflow-hidden"
                     >
-                      <p className="pt-3 text-sm leading-relaxed text-muted-foreground">
+                      <p className="max-w-3xl pb-7 text-base leading-7 text-muted-foreground">
                         {faq.answer}
                       </p>
                     </motion.div>

@@ -59,6 +59,7 @@
       "terms": "Terms",
       "version": "Version"
     },
+    "pathQuote": "Set the path; they own the execution.",
     "socialLinks": "Social links",
     "visitProfile": "Visit {name} profile"
   },
@@ -81,6 +82,7 @@
   },
   "home": {
     "conversations": {
+      "eyebrow": "03 · Conversations",
       "intro": "I'm happily at Justworks. Not looking for a new role, but I am always up for good conversations with peers, mentees, and conference organizers. Based in the NYC metro area (ET), working hybrid.",
       "items": [
         {
@@ -258,6 +260,7 @@
           "type": "Contract"
         }
       ],
+      "eyebrow": "02 · Career",
       "rolesAt": "Roles at {company}",
       "technologiesAt": "Technologies used at {company}",
       "timelineLabel": "Professional experience timeline",
@@ -265,6 +268,7 @@
       "viewEarlier": "View Earlier Experience"
     },
     "faq": {
+      "eyebrow": "05 · Questions",
       "items": [
         {
           "answer": "I'm a player-coach Engineering Manager leading a team of 4. I run weekly 1:1s and development plans for the team. I set technical direction, review the team's code, and still write production code myself.",
@@ -292,17 +296,46 @@
     "hero": {
       "contactMe": "Contact Me",
       "contactViaEmail": "Contact via email",
+      "eyebrow": "Donray Williams · NYC Metro",
       "greeting": "Hi, I'm Donray",
       "headshotAlt": "Donray Williams holding his son",
       "intro": "I lead frontend for onboarding and billing at Justworks, a player-coach for a team of 4 guided by <principles>principles</principles> I've refined over <years>{count}+ years</years> turning ideas into polished products.",
+      "proof": [
+        {
+          "label": "engineers on my team",
+          "value": "4"
+        },
+        {
+          "label": "onboarding entry-page users in Dec 2026",
+          "value": "18.2k"
+        },
+        {
+          "label": "reaching the review step",
+          "value": "80.5%"
+        },
+        {
+          "label": "internal repos using shared frontend config",
+          "value": "38"
+        }
+      ],
+      "proofLabel": "Selected proof",
       "role": "Engineering Manager",
+      "valueProposition": "Player-coach frontend leadership for onboarding and billing.",
       "viewResume": "View Resume"
+    },
+    "principlesTeaser": {
+      "description": "I give the team concrete goals, good docs, and well-formed tickets. Then the work is theirs. I still review code, ship small fixes, and make their work visible so I can defend it.",
+      "eyebrow": "How I lead",
+      "link": "Read my principles",
+      "title": "Set the path; they own the execution."
     },
     "projects": {
       "active": "Active projects",
       "archivedSite": "Archived Site",
       "details": "Details →",
       "detailsLabel": "View details about {title}",
+      "eyebrow": "01 · Selected work",
+      "featured": "Featured project",
       "past": "Past projects",
       "technologies": "Technologies used in {title}",
       "title": "Projects",
@@ -380,6 +413,7 @@
           ]
         }
       ],
+      "eyebrow": "04 · Capabilities",
       "skillsLabel": "{category} skills",
       "title": "Skills & Expertise"
     }

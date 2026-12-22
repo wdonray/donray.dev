@@ -11,6 +11,18 @@ describe("SectionHeader", () => {
     );
   });
 
+  it("renders an eyebrow when provided", () => {
+    render(
+      <SectionHeader
+        id="projects"
+        title="Projects"
+        eyebrow="01 · Selected work"
+        isInView
+      />,
+    );
+    expect(screen.getByText("01 · Selected work")).toBeInTheDocument();
+  });
+
   it("renders the title before it scrolls into view", () => {
     render(<SectionHeader id="work" title="Work" isInView={false} />);
     expect(screen.getByRole("heading", { name: "Work" })).toHaveAttribute(

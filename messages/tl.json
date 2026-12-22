@@ -59,6 +59,7 @@
       "terms": "Mga Tuntunin",
       "version": "Bersyon"
     },
+    "pathQuote": "Ako ang nagtatakda ng landas; sila ang may-ari ng pagpapatupad.",
     "socialLinks": "Mga social link",
     "visitProfile": "Bisitahin ang {name} profile"
   },
@@ -81,6 +82,7 @@
   },
   "home": {
     "conversations": {
+      "eyebrow": "03 · Mga pag-uusap",
       "intro": "Masaya ako sa Justworks. Hindi ako naghahanap ng bagong role, pero lagi akong bukas sa magagandang usapan kasama ang mga kapwa ko, mentees, at conference organizers. Nasa NYC metro area (ET), hybrid ang trabaho.",
       "items": [
         {
@@ -258,6 +260,7 @@
           "type": "Contract"
         }
       ],
+      "eyebrow": "02 · Karera",
       "rolesAt": "Mga role sa {company}",
       "technologiesAt": "Mga teknolohiyang ginamit sa {company}",
       "timelineLabel": "Timeline ng propesyonal na karanasan",
@@ -265,6 +268,7 @@
       "viewEarlier": "Tingnan ang Mas Maagang Experience"
     },
     "faq": {
+      "eyebrow": "05 · Mga tanong",
       "items": [
         {
           "answer": "Isa akong player-coach Engineering Manager na namumuno sa team ng 4. Nagsasagawa ako ng lingguhang 1:1 at development plans para sa team. Ako ang nagtatakda ng technical direction, nagre-review ng code ng team, at nagsusulat pa rin ng production code.",
@@ -292,17 +296,46 @@
     "hero": {
       "contactMe": "Makipag-ugnayan",
       "contactViaEmail": "Makipag-ugnayan sa pamamagitan ng email",
+      "eyebrow": "Donray Williams · NYC Metro",
       "greeting": "Hi, ako si Donray",
       "headshotAlt": "Si Donray Williams na karga ang kanyang anak",
       "intro": "Pinamumunuan ko ang frontend para sa onboarding at billing sa Justworks, isang player-coach para sa team ng 4 na ginagabayan ng mga <principles>principles</principles> na pinino ko sa loob ng <years>{count}+ taon</years> ng paghubog ng mga ideya tungo sa pulidong produkto.",
+      "proof": [
+        {
+          "label": "engineers sa aking team",
+          "value": "4"
+        },
+        {
+          "label": "users ng onboarding entry page noong Dis 2026",
+          "value": "18.2k"
+        },
+        {
+          "label": "umaabot sa review step",
+          "value": "80.5%"
+        },
+        {
+          "label": "internal repos na gumagamit ng shared frontend config",
+          "value": "38"
+        }
+      ],
+      "proofLabel": "Piling patunay",
       "role": "Engineering Manager",
+      "valueProposition": "Player-coach na pamumuno sa frontend para sa onboarding at billing.",
       "viewResume": "Tingnan ang Resume"
+    },
+    "principlesTeaser": {
+      "description": "Binibigyan ko ang team ng konkretong goals, maayos na docs, at well-formed tickets. Pagkatapos, kanila na ang trabaho. Nire-review ko pa rin ang code, nagshi-ship ng maliliit na fix, at ginagawang visible ang trabaho nila para maipagtanggol ko ito.",
+      "eyebrow": "Paano ako mamuno",
+      "link": "Basahin ang aking principles",
+      "title": "Ako ang nagtatakda ng landas; sila ang may-ari ng pagpapatupad."
     },
     "projects": {
       "active": "Aktibong projects",
       "archivedSite": "Naka-archive na Site",
       "details": "Mga detalye →",
       "detailsLabel": "Tingnan ang mga detalye tungkol sa {title}",
+      "eyebrow": "01 · Piling trabaho",
+      "featured": "Tampok na proyekto",
       "past": "Mga nakaraang projects",
       "technologies": "Mga teknolohiyang ginamit sa {title}",
       "title": "Mga Proyekto",
@@ -380,6 +413,7 @@
           ]
         }
       ],
+      "eyebrow": "04 · Mga kakayahan",
       "skillsLabel": "Mga kasanayan sa {category}",
       "title": "Mga Kasanayan at Ekspertis"
     }

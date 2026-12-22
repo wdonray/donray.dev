@@ -5,37 +5,38 @@ import Hero from "@/components/hero";
 import dynamic from "next/dynamic";
 import { routing } from "@/i18n/routing";
 
-const Skills = dynamic(() => import("@/components/skills"), {
-  loading: () => (
-    <div className="h-[400px] animate-pulse bg-muted rounded-lg" />
-  ),
-});
+const sectionPlaceholder = () => (
+  <div className="min-h-96 animate-pulse border-y border-border" />
+);
 
 const Projects = dynamic(() => import("@/components/projects"), {
-  loading: () => (
-    <div className="h-[400px] animate-pulse bg-muted rounded-lg" />
-  ),
+  loading: sectionPlaceholder,
 });
 
 const Experience = dynamic(() => import("@/components/experience"), {
-  loading: () => (
-    <div className="h-[400px] animate-pulse bg-muted rounded-lg" />
-  ),
+  loading: sectionPlaceholder,
 });
+
+const PrinciplesTeaser = dynamic(
+  () => import("@/components/principles-teaser"),
+  {
+    loading: sectionPlaceholder,
+  },
+);
 
 const OpenToConversations = dynamic(
   () => import("@/components/open-to-conversations"),
   {
-    loading: () => (
-      <div className="h-[400px] animate-pulse bg-muted rounded-lg" />
-    ),
+    loading: sectionPlaceholder,
   },
 );
 
+const Skills = dynamic(() => import("@/components/skills"), {
+  loading: sectionPlaceholder,
+});
+
 const Faq = dynamic(() => import("@/components/faq"), {
-  loading: () => (
-    <div className="h-[400px] animate-pulse bg-muted rounded-lg" />
-  ),
+  loading: sectionPlaceholder,
 });
 
 export default async function Home({
@@ -48,12 +49,13 @@ export default async function Home({
   setRequestLocale(locale);
 
   return (
-    <div className="flex flex-col gap-24 max-w-7xl mx-auto px-6 lg:px-8 pb-16">
+    <div className="mx-auto flex max-w-7xl flex-col gap-20 px-6 pb-20 sm:gap-24 lg:gap-28 lg:px-10 lg:pb-24">
       <Hero />
-      <Skills />
       <Projects />
       <Experience />
+      <PrinciplesTeaser />
       <OpenToConversations />
+      <Skills />
       <Faq />
     </div>
   );

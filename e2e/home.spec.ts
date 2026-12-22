@@ -8,9 +8,13 @@ test.describe("home page", () => {
     await expect(
       hero.getByRole("heading", { name: /hi, i'm donray$/i }),
     ).toBeVisible();
+    await expect(hero.getByText("Engineering Manager")).toBeVisible();
     await expect(
-      hero.getByRole("heading", { name: "Engineering Manager" }),
+      hero.getByRole("heading", {
+        name: "Player-coach frontend leadership for onboarding and billing.",
+      }),
     ).toBeVisible();
+    await expect(hero.getByText("18.2k")).toBeVisible();
 
     const resume = hero.getByRole("link", { name: "View Resume" });
     await expect(resume).toHaveAttribute(
@@ -25,12 +29,6 @@ test.describe("home page", () => {
   test("header nav scrolls to each section", async ({ page }) => {
     await page.goto("/");
 
-    await page.getByRole("link", { name: "View skills section" }).click();
-    await expect(page).toHaveURL(/#skills/);
-    await expect(
-      page.getByRole("heading", { name: "Skills & Expertise" }),
-    ).toBeVisible();
-
     await page.getByRole("link", { name: "View projects section" }).click();
     await expect(page).toHaveURL(/#projects/);
     await expect(
@@ -41,6 +39,12 @@ test.describe("home page", () => {
     await expect(page).toHaveURL(/#experience/);
     await expect(
       page.getByRole("heading", { name: "Experience" }),
+    ).toBeVisible();
+
+    await page.getByRole("link", { name: "View skills section" }).click();
+    await expect(page).toHaveURL(/#skills/);
+    await expect(
+      page.getByRole("heading", { name: "Skills & Expertise" }),
     ).toBeVisible();
   });
 

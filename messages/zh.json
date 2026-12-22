@@ -59,6 +59,7 @@
       "terms": "使用条款",
       "version": "版本"
     },
+    "pathQuote": "我设定路径；他们负责执行。",
     "socialLinks": "社交链接",
     "visitProfile": "访问 {name} 的主页"
   },
@@ -81,6 +82,7 @@
   },
   "home": {
     "conversations": {
+      "eyebrow": "03 · 交流",
       "intro": "我在 Justworks 工作得很开心。暂时不考虑新的职位，但我很乐意和同行、后辈以及会议组织者交流。坐标 NYC Metro（美国东部时间），混合办公。",
       "items": [
         {
@@ -258,6 +260,7 @@
           "type": "合同制"
         }
       ],
+      "eyebrow": "02 · 职业经历",
       "rolesAt": "在 {company} 的职位",
       "technologiesAt": "在 {company} 使用的技术",
       "timelineLabel": "职业经历时间线",
@@ -265,6 +268,7 @@
       "viewEarlier": "查看更早的经历"
     },
     "faq": {
+      "eyebrow": "05 · 常见问题",
       "items": [
         {
           "answer": "我是 player-coach 型的工程经理，带领一个 4 人团队。我为团队坚持每周一对一沟通和个人发展计划。我制定技术方向、评审团队代码，自己也写生产代码。",
@@ -292,17 +296,46 @@
     "hero": {
       "contactMe": "联系我",
       "contactViaEmail": "通过邮件联系",
+      "eyebrow": "Donray Williams · 纽约都会区",
       "greeting": "你好，我是 Donray",
       "headshotAlt": "Donray Williams 抱着他的儿子",
       "intro": "我在 Justworks 带领前端团队负责用户引导和账单，是一个 4 人团队的 player-coach，遵循我用 <years>{count}+ 年</years>打磨出的<principles>管理原则</principles>，把想法变成精致的产品。",
+      "proof": [
+        {
+          "label": "我团队中的工程师",
+          "value": "4"
+        },
+        {
+          "label": "2026 年 12 月用户引导入口页用户",
+          "value": "18.2k"
+        },
+        {
+          "label": "到达审核步骤",
+          "value": "80.5%"
+        },
+        {
+          "label": "使用共享前端配置的内部仓库",
+          "value": "38"
+        }
+      ],
+      "proofLabel": "精选成果",
       "role": "工程经理",
+      "valueProposition": "以 player-coach 的方式领导用户引导和账单前端。",
       "viewResume": "查看简历"
+    },
+    "principlesTeaser": {
+      "description": "我为团队设定具体目标，提供清晰文档和结构良好的工单。之后，工作由他们负责。我仍会审查代码、交付小型修复，并让他们的工作被看见，以便我能为他们争取支持。",
+      "eyebrow": "我的领导方式",
+      "link": "阅读我的管理原则",
+      "title": "我设定路径；他们负责执行。"
     },
     "projects": {
       "active": "进行中的项目",
       "archivedSite": "归档站点",
       "details": "详情 →",
       "detailsLabel": "查看{title}的详情",
+      "eyebrow": "01 · 精选项目",
+      "featured": "精选项目",
       "past": "过往项目",
       "technologies": "{title} 使用的技术",
       "title": "项目",
@@ -380,6 +413,7 @@
           ]
         }
       ],
+      "eyebrow": "04 · 能力",
       "skillsLabel": "{category}技能",
       "title": "技能与专长"
     }
