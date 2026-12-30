@@ -10,6 +10,13 @@ describe("getPersonJsonLd", () => {
     expect(schema.jobTitle).toBe("Engineering Manager");
     expect(schema.worksFor.name).toBe("Justworks");
     expect(schema.url).toBe("https://www.donray.dev");
+    expect(schema.image).toEqual({
+      "@type": "ImageObject",
+      url: "https://www.donray.dev/search-portrait.jpg",
+      width: 1200,
+      height: 1200,
+      caption: "Donray Williams, Frontend Engineering Manager",
+    });
   });
 
   it("links the public profiles via sameAs", () => {

@@ -9,6 +9,13 @@ export interface PersonSchema {
   "@type": "Person";
   name: string;
   url: string;
+  image: {
+    "@type": "ImageObject";
+    url: string;
+    width: number;
+    height: number;
+    caption: string;
+  };
   jobTitle: string;
   worksFor: { "@type": "Organization"; name: string };
   sameAs: string[];
@@ -27,6 +34,13 @@ export function getPersonJsonLd(): PersonSchema {
     "@type": "Person",
     name: "Donray Williams",
     url: "https://www.donray.dev",
+    image: {
+      "@type": "ImageObject",
+      url: "https://www.donray.dev/search-portrait.jpg",
+      width: 1200,
+      height: 1200,
+      caption: "Donray Williams, Frontend Engineering Manager",
+    },
     jobTitle: "Engineering Manager",
     worksFor: {
       "@type": "Organization",
