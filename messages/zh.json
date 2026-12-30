@@ -431,10 +431,10 @@
     "signups": "注册用户"
   },
   "metadata": {
-    "description": "Donray Williams 是 Justworks 的 player-coach 型工程经理，带领前端团队负责用户引导和账单。作品集、项目与工作经历。",
-    "ogDescription": "Justworks 的 player-coach 型工程经理，带领前端团队负责用户引导和账单。作品集、项目与工作经历。",
+    "description": "Donray Williams 是 Justworks 的工程经理。他带领四人团队开发用户引导和账单前端，同时仍参与代码审查和开发。",
+    "ogDescription": "Donray Williams 是 Justworks 的工程经理。他带领四人团队开发用户引导和账单前端，同时仍参与代码审查和开发。",
     "siteName": "donray.dev",
-    "title": "Donray Williams | 工程经理 | 前端领导力，NYC Metro"
+    "title": "Donray Williams | 前端工程经理"
   },
   "modeToggle": {
     "label": "切换主题"

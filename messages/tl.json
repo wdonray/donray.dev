@@ -431,10 +431,10 @@
     "signups": "Mga nag-sign up"
   },
   "metadata": {
-    "description": "Si Donray Williams ay isang player-coach Engineering Manager sa Justworks, na namumuno sa frontend para sa onboarding at billing. Portfolio, projects, at experience.",
-    "ogDescription": "Player-coach Engineering Manager sa Justworks, na namumuno sa frontend para sa onboarding at billing. Portfolio, projects, at experience.",
+    "description": "Si Donray Williams ay Engineering Manager sa Justworks. Pinamumunuan niya ang apat na engineer na bumubuo ng frontend para sa onboarding at billing, at patuloy siyang nagre-review at nagsusulat ng code.",
+    "ogDescription": "Si Donray Williams ay Engineering Manager sa Justworks. Pinamumunuan niya ang apat na engineer na bumubuo ng frontend para sa onboarding at billing, at patuloy siyang nagre-review at nagsusulat ng code.",
     "siteName": "donray.dev",
-    "title": "Donray Williams | Engineering Manager | Pamumuno sa Frontend, NYC Metro"
+    "title": "Donray Williams | Frontend Engineering Manager"
   },
   "modeToggle": {
     "label": "I-toggle ang theme"

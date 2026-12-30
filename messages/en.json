@@ -431,10 +431,10 @@
     "signups": "Signups"
   },
   "metadata": {
-    "description": "Donray Williams is a player-coach Engineering Manager at Justworks, leading frontend for onboarding and billing. Portfolio, projects, and experience.",
-    "ogDescription": "Player-coach Engineering Manager at Justworks, leading frontend for onboarding and billing. Portfolio, projects, and experience.",
+    "description": "Donray Williams is an Engineering Manager at Justworks. He leads a team of four building frontend for onboarding and billing, and still reviews and writes code.",
+    "ogDescription": "Donray Williams is an Engineering Manager at Justworks. He leads a team of four building frontend for onboarding and billing, and still reviews and writes code.",
     "siteName": "donray.dev",
-    "title": "Donray Williams | Engineering Manager | Frontend Leadership, NYC Metro"
+    "title": "Donray Williams | Frontend Engineering Manager"
   },
   "modeToggle": {
     "label": "Toggle theme"
