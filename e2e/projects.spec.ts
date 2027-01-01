@@ -14,13 +14,14 @@ test.describe("project detail pages", () => {
       // assert the article actually contains content, not just the shell.
       await page.goto(`/projects/${slug}`);
 
-      const article = page.locator("article");
       await expect(
-        article.getByRole("heading", { name: title, level: 1 }),
+        page.getByRole("heading", { name: title, level: 1 }),
       ).toBeVisible();
+      const article = page.locator("article");
       await expect(article).not.toBeEmpty();
-      // Subtitle and tech stack must render.
-      await expect(article.locator("p.text-lg").first()).not.toBeEmpty();
+      // Subtitle and tech stack must render in the page header/body.
+      await expect(page.locator("main p").first()).not.toBeEmpty();
+      expect((await article.innerText()).trim().length).toBeGreaterThan(100);
     });
   }
 
