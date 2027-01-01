@@ -15,6 +15,7 @@ interface ProofItem {
 
 export default function Hero() {
   const t = useTranslations("home.hero");
+  const tc = useTranslations("common");
   // Full years since career start (Jun 2019), so Jan 2027 reads 7+, not 8+.
   const now = new Date();
   const yearsSince2019 =
@@ -91,10 +92,7 @@ export default function Hero() {
               className="h-12 cursor-pointer px-6 text-base"
               asChild
             >
-              <a
-                href="mailto:donrayxwilliams@gmail.com"
-                aria-label={t("contactViaEmail")}
-              >
+              <a href="mailto:donrayxwilliams@gmail.com">
                 <Mail className="size-4" aria-hidden="true" />
                 {t("contactMe")}
               </a>
@@ -109,7 +107,7 @@ export default function Hero() {
                 href="https://donray-public.s3.us-east-1.amazonaws.com/Donray+Williams+Frontend+Engineer.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={t("viewResume")}
+                aria-label={`${t("viewResume")} ${tc("opensInNewTab")}`}
               >
                 {t("viewResume")}
                 <ArrowUpRight className="size-4" aria-hidden="true" />

@@ -68,6 +68,7 @@ export function LiveStats({
   }, [endpoint]);
 
   const t = useTranslations("liveStats");
+  const tc = useTranslations("common");
   const locale = useLocale();
 
   if (state.status !== "ready") return null;
@@ -124,9 +125,13 @@ export function LiveStats({
               <a
                 href={sourceHref}
                 {...(external
-                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  ? {
+                      target: "_blank",
+                      rel: "noopener noreferrer",
+                      "aria-label": `${chunks} ${tc("opensInNewTab")}`,
+                    }
                   : {})}
-                className="text-primary underline underline-offset-4 hover:opacity-80"
+                className="inline-flex min-h-11 items-center align-middle text-primary underline underline-offset-4 hover:opacity-80"
               >
                 {chunks}
               </a>

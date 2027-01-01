@@ -293,8 +293,10 @@ describe("VersionInfo", () => {
     expect(screen.getAllByText("This build")).toHaveLength(2);
     expect(screen.getAllByText("v0.5.0")).toHaveLength(2);
     expect(screen.getAllByText("Some change")).toHaveLength(2);
-    expect(screen.getByText("Oct 3, 2026 · 1 hour ago")).toBeInTheDocument();
-    expect(screen.getByText("Oct 2, 2026 · yesterday")).toBeInTheDocument();
+    expect(screen.getByText(/Oct 3, 2026/)).toBeInTheDocument();
+    expect(screen.getByText(/1 hour ago/)).toBeInTheDocument();
+    expect(screen.getByText(/Oct 2, 2026/)).toBeInTheDocument();
+    expect(screen.getByText(/yesterday/)).toBeInTheDocument();
   });
 
   it("omits the summary and date when a release lacks them", async () => {

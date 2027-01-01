@@ -46,8 +46,7 @@
     "readingTime": "{minutes} min na basahin",
     "tableOfContents": "Sa pahinang ito",
     "title": "Blog",
-    "readPost": "Basahin ang post",
-    "postNotFound": "Hindi nahanap ang post"
+    "readPost": "Basahin ang post"
   },
   "footer": {
     "buyMeACoffee": "Bilhan mo ako ng kape",
@@ -61,11 +60,13 @@
     },
     "pathQuote": "Ako ang nagtatakda ng landas; sila ang may-ari ng pagpapatupad.",
     "socialLinks": "Mga social link",
-    "visitProfile": "Bisitahin ang {name} profile"
+    "visitProfile": "Bisitahin ang {name} profile",
+    "footerNav": "Nabigasyon sa footer",
+    "contactViaEmail": "Makipag-ugnayan sa pamamagitan ng email"
   },
   "header": {
     "contactVia": "Makipag-ugnayan sa pamamagitan ng {name}",
-    "homeLabel": "Pumunta sa homepage",
+    "homeLabel": "donray.dev, home",
     "mainNav": "Pangunahing nabigasyon",
     "mobileNav": "Mobile nabigasyon",
     "nav": {
@@ -76,9 +77,8 @@
       "skills": "Mga Kasanayan"
     },
     "openMenu": "Buksan ang menu",
-    "toggleMenu": "I-toggle ang menu",
-    "viewSection": "Tingnan ang seksyong {label}",
-    "visitProfile": "Bisitahin ang {name} profile"
+    "visitProfile": "Bisitahin ang {name} profile",
+    "closeMenu": "Isara ang menu"
   },
   "home": {
     "conversations": {
@@ -295,7 +295,6 @@
     },
     "hero": {
       "contactMe": "Mag-email tungkol sa pag-uusap",
-      "contactViaEmail": "Mag-email tungkol sa peer, mentorship, o speaking conversation",
       "eyebrow": "Donray Williams · NYC Metro",
       "greeting": "Hi, ako si Donray",
       "headshotAlt": "Si Donray Williams na karga ang kanyang anak",
@@ -333,15 +332,16 @@
       "active": "Aktibong projects",
       "archivedSite": "Naka-archive na Site",
       "details": "Mga detalye →",
-      "detailsLabel": "Tingnan ang mga detalye tungkol sa {title}",
+      "detailsLabel": "Mga detalye tungkol sa {title}",
       "eyebrow": "01 · Piling trabaho",
       "featured": "Tampok na proyekto",
       "past": "Mga nakaraang projects",
       "technologies": "Mga teknolohiyang ginamit sa {title}",
       "title": "Mga Proyekto",
       "viewOnGitHub": "Tingnan sa GitHub",
-      "viewOnGitHubLabel": "Tingnan ang {title} sa GitHub",
-      "visitSite": "Bisitahin ang Site"
+      "visitSite": "Bisitahin ang Site",
+      "discontinued": "Itinigil na",
+      "maintenance": "Naka-maintenance mode"
     },
     "skills": {
       "groups": [
@@ -420,7 +420,8 @@
   },
   "languageSwitcher": {
     "chooseLanguage": "Pumili ng wika",
-    "label": "Wika"
+    "label": "Wika",
+    "current": "(kasalukuyang wika)"
   },
   "liveStats": {
     "caption": "Lahat ng panahon. Tinatantya ang mga natatanging bisita; tingnan ang mga limitasyon sa analytics page.",
@@ -437,7 +438,9 @@
     "title": "Donray Williams | Frontend Engineering Manager"
   },
   "modeToggle": {
-    "label": "I-toggle ang theme"
+    "label": "I-toggle ang theme",
+    "switchToDark": "Lumipat sa madilim na tema",
+    "switchToLight": "Lumipat sa maliwanag na tema"
   },
   "pageViewsByPage": {
     "description": "Lahat ng panahon, pinakamaraming views muna. Tinatantya ang mga natatanging bisita.",
@@ -566,7 +569,10 @@
     "technologies": "Mga teknolohiyang ginamit sa {title}",
     "viewArchivedSite": "Tingnan ang archived site",
     "viewOnGitHub": "Tingnan sa GitHub",
-    "visitLiveSite": "Bisitahin ang live site"
+    "visitLiveSite": "Bisitahin ang live site",
+    "backToProjects": "Bumalik sa mga proyekto",
+    "nextProject": "Susunod na proyekto",
+    "projectNav": "Nabigasyon ng proyekto"
   },
   "projects": {
     "cyclei": {
@@ -952,7 +958,8 @@
     "offline": "Offline · ipinapakita ang huling kilalang releases",
     "thisBuild": "Ang build na ito",
     "latest": "Latest",
-    "noReleases": "Walang nahanap na releases."
+    "noReleases": "Walang nahanap na releases.",
+    "releaseNotesLabel": "Mga tala ng release na v{version} (magbubukas sa bagong tab)"
   },
   "versionReload": {
     "dismiss": "I-dismiss",
@@ -973,5 +980,17 @@
     "rateLimited": "Masyadong maraming requests. Maghintay sandali at subukang muli.",
     "serverError": "May nangyaring mali sa panig namin. Tinitingnan na namin ito.",
     "unknownError": "May nangyaring mali. Pakisubukang muli."
+  },
+  "common": {
+    "skipToMain": "Lumaktaw sa pangunahing nilalaman",
+    "opensInNewTab": "(magbubukas sa bagong tab)",
+    "close": "Isara"
+  },
+  "notFound": {
+    "title": "Hindi nakita ang pahina",
+    "description": "Ang pahinang hinahanap mo ay wala o maaaring nailipat na.",
+    "home": "Pumunta sa homepage",
+    "blog": "Basahin ang blog",
+    "projects": "Tingnan ang mga proyekto"
   }
 }

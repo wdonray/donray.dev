@@ -62,10 +62,13 @@ export default async function PrivacyPage({
         </p>
       </div>
       <div className="mt-10 space-y-10">
-        {sections.map((section) => (
-          <section key={section.title} aria-labelledby={section.title}>
+        {sections.map((section, index) => (
+          <section
+            key={section.title}
+            aria-labelledby={`privacy-${index + 1}-heading`}
+          >
             <h2
-              id={section.title}
+              id={`privacy-${index + 1}-heading`}
               className="text-xl font-bold tracking-tight mb-4"
             >
               {section.title}

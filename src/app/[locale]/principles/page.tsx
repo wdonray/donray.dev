@@ -47,10 +47,13 @@ export default async function PrinciplesPage({
         <p className="text-muted-foreground">{t("intro")}</p>
       </div>
       <div className="mt-10 space-y-10">
-        {items.map((principle) => (
-          <section key={principle.title} aria-labelledby={principle.title}>
+        {items.map((principle, index) => (
+          <section
+            key={principle.title}
+            aria-labelledby={`principle-${index + 1}-heading`}
+          >
             <h2
-              id={principle.title}
+              id={`principle-${index + 1}-heading`}
               className="text-xl font-bold tracking-tight mb-4"
             >
               {principle.title}

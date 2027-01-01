@@ -64,8 +64,36 @@ describe("ProjectCard branches", () => {
     render(<ProjectCard project={base} index={0} />);
     expect(
       screen.getByRole("link", {
-        name: /view details about test project/i,
+        name: /details about test project/i,
       }),
     ).toHaveAttribute("href", "/projects/test");
+  });
+
+  it("shows a discontinued status label", () => {
+    render(
+      <ProjectCard project={{ ...base, status: "discontinued" }} index={0} />,
+    );
+    expect(screen.getByText("Discontinued")).toBeInTheDocument();
+  });
+
+  it("shows a maintenance status label", () => {
+    render(
+      <ProjectCard project={{ ...base, status: "maintenance" }} index={0} />,
+    );
+    expect(screen.getByText("Maintenance mode")).toBeInTheDocument();
+  });
+
+  it("names the external site link with the project and new tab", () => {
+    render(
+      <ProjectCard
+        project={{ ...base, url: "https://example.com" }}
+        index={0}
+      />,
+    );
+    expect(
+      screen.getByRole("link", {
+        name: "Visit Site: Test Project (opens in new tab)",
+      }),
+    ).toHaveAttribute("target", "_blank");
   });
 });

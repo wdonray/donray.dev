@@ -95,16 +95,7 @@ export default async function BlogPostPage({
   const t = await getTranslations("blog");
   const activeLocale = await getLocale();
   const post = getPost(slug);
-  if (!post) {
-    return (
-      <div className="max-w-3xl mx-auto px-6 lg:px-8 pt-24 pb-16">
-        <h1 className="text-2xl font-bold">{t("postNotFound")}</h1>
-        <Link href="/blog" className="text-primary underline">
-          {t("backToBlog")}
-        </Link>
-      </div>
-    );
-  }
+  if (!post) notFound();
 
   const mdxSource = getPostContent(slug);
   const mdxOptions = getMdxOptions();
@@ -127,11 +118,17 @@ export default async function BlogPostPage({
           }}
         />
       )}
+      <Link
+        href="/blog"
+        className="inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-4 hover:opacity-80"
+      >
+        {t("backToBlog")}
+      </Link>
       <p className="text-sm text-muted-foreground italic">{t("englishOnly")}</p>
-      <article className="mt-8">
+      <article className="mt-8" lang={locale === "en" ? undefined : "en"}>
         <header className="space-y-4">
           <p className="flex items-center gap-3 text-sm text-muted-foreground">
-            <span>
+            <time dateTime={post.date}>
               {new Date(post.date + "T12:00:00").toLocaleDateString(
                 activeLocale,
                 {
@@ -140,7 +137,7 @@ export default async function BlogPostPage({
                   day: "numeric",
                 },
               )}
-            </span>
+            </time>
             <span aria-hidden="true">·</span>
             <span className="inline-flex items-center gap-1">
               <Clock className="size-3.5" aria-hidden="true" />

@@ -22,9 +22,15 @@ describe("ModeToggle", () => {
     const user = userEvent.setup();
     renderToggle();
 
-    await user.click(screen.getByRole("button", { name: "Toggle theme" }));
+    const toggle = screen.getByRole("button", {
+      name: /switch to (dark|light) theme/i,
+    });
+    await user.click(toggle);
 
     expect(document.documentElement.classList.contains("dark")).toBe(true);
+    expect(
+      screen.getByRole("button", { name: "Switch to light theme" }),
+    ).toHaveAttribute("aria-pressed", "true");
     expect(document.documentElement.classList.contains("light")).toBe(false);
   });
 
@@ -32,16 +38,23 @@ describe("ModeToggle", () => {
     const user = userEvent.setup();
     renderToggle();
 
-    const toggle = screen.getByRole("button", { name: "Toggle theme" });
+    const toggle = screen.getByRole("button", {
+      name: /switch to (dark|light) theme/i,
+    });
     await user.click(toggle);
     await waitFor(() =>
       expect(document.documentElement.classList.contains("dark")).toBe(true),
     );
 
-    await user.click(toggle);
+    await user.click(
+      screen.getByRole("button", { name: "Switch to light theme" }),
+    );
     await waitFor(() =>
       expect(document.documentElement.classList.contains("light")).toBe(true),
     );
+    expect(
+      screen.getByRole("button", { name: "Switch to dark theme" }),
+    ).toHaveAttribute("aria-pressed", "false");
     expect(document.documentElement.classList.contains("dark")).toBe(false);
   });
 });

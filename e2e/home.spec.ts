@@ -16,32 +16,34 @@ test.describe("home page", () => {
     ).toBeVisible();
     await expect(hero.getByText("18.2k")).toBeVisible();
 
-    const resume = hero.getByRole("link", { name: "View resume" });
+    const resume = hero.getByRole("link", {
+      name: "View resume (opens in new tab)",
+    });
     await expect(resume).toHaveAttribute(
       "href",
       "https://donray-public.s3.us-east-1.amazonaws.com/Donray+Williams+Frontend+Engineer.pdf",
     );
     await expect(
-      hero.getByRole("link", { name: "Contact via email" }),
+      hero.getByRole("link", { name: "Email me about a conversation" }),
     ).toHaveAttribute("href", "mailto:donrayxwilliams@gmail.com");
   });
 
   test("header nav scrolls to each section", async ({ page }) => {
     await page.goto("/");
 
-    await page.getByRole("link", { name: "View projects section" }).click();
+    await page.getByRole("link", { name: "Projects", exact: true }).click();
     await expect(page).toHaveURL(/#projects/);
     await expect(
       page.getByRole("heading", { name: "Projects", exact: true }),
     ).toBeVisible();
 
-    await page.getByRole("link", { name: "View experience section" }).click();
+    await page.getByRole("link", { name: "Experience", exact: true }).click();
     await expect(page).toHaveURL(/#experience/);
     await expect(
       page.getByRole("heading", { name: "Experience" }),
     ).toBeVisible();
 
-    await page.getByRole("link", { name: "View skills section" }).click();
+    await page.getByRole("link", { name: "Skills", exact: true }).click();
     await expect(page).toHaveURL(/#skills/);
     await expect(
       page.getByRole("heading", { name: "Skills & Expertise" }),
@@ -51,7 +53,9 @@ test.describe("home page", () => {
   test("toggles the color theme", async ({ page }) => {
     await page.goto("/");
     const html = page.locator("html");
-    const toggle = page.getByRole("button", { name: "Toggle theme" }).first();
+    const toggle = page
+      .getByRole("button", { name: /switch to (dark|light) theme/i })
+      .first();
 
     await toggle.click();
     await expect(html).toHaveClass(/dark/);
@@ -119,7 +123,7 @@ test.describe("home page", () => {
       mobileNav.getByRole("link", { name: "Projects" }),
     ).toBeVisible();
     await expect(
-      mobileNav.getByRole("link", { name: "Visit GitHub profile" }),
+      mobileNav.getByRole("link", { name: /visit github profile/i }),
     ).toBeVisible();
   });
 });

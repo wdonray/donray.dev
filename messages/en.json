@@ -46,8 +46,7 @@
     "readingTime": "{minutes} min read",
     "tableOfContents": "On this page",
     "title": "Blog",
-    "readPost": "Read post",
-    "postNotFound": "Post not found"
+    "readPost": "Read post"
   },
   "footer": {
     "buyMeACoffee": "Buy me a coffee",
@@ -61,11 +60,13 @@
     },
     "pathQuote": "Set the path; they own the execution.",
     "socialLinks": "Social links",
-    "visitProfile": "Visit {name} profile"
+    "visitProfile": "Visit {name} profile",
+    "footerNav": "Footer navigation",
+    "contactViaEmail": "Contact via email"
   },
   "header": {
     "contactVia": "Contact via {name}",
-    "homeLabel": "Go to homepage",
+    "homeLabel": "donray.dev home",
     "mainNav": "Main navigation",
     "mobileNav": "Mobile navigation",
     "nav": {
@@ -76,9 +77,8 @@
       "skills": "Skills"
     },
     "openMenu": "Open menu",
-    "toggleMenu": "Toggle menu",
-    "viewSection": "View {label} section",
-    "visitProfile": "Visit {name} profile"
+    "visitProfile": "Visit {name} profile",
+    "closeMenu": "Close menu"
   },
   "home": {
     "conversations": {
@@ -295,7 +295,6 @@
     },
     "hero": {
       "contactMe": "Email me about a conversation",
-      "contactViaEmail": "Email me about a peer, mentorship, or speaking conversation",
       "eyebrow": "Donray Williams · NYC Metro",
       "greeting": "Hi, I'm Donray",
       "headshotAlt": "Donray Williams holding his son",
@@ -333,15 +332,16 @@
       "active": "Active projects",
       "archivedSite": "Archived Site",
       "details": "Details →",
-      "detailsLabel": "View details about {title}",
+      "detailsLabel": "Details about {title}",
       "eyebrow": "01 · Selected work",
       "featured": "Featured project",
       "past": "Past projects",
       "technologies": "Technologies used in {title}",
       "title": "Projects",
       "viewOnGitHub": "View on GitHub",
-      "viewOnGitHubLabel": "View {title} on GitHub",
-      "visitSite": "Visit Site"
+      "visitSite": "Visit Site",
+      "discontinued": "Discontinued",
+      "maintenance": "Maintenance mode"
     },
     "skills": {
       "groups": [
@@ -420,7 +420,8 @@
   },
   "languageSwitcher": {
     "chooseLanguage": "Choose a language",
-    "label": "Language"
+    "label": "Language",
+    "current": "(current language)"
   },
   "liveStats": {
     "caption": "All time. Unique visitors are estimated; see the analytics page for limits.",
@@ -437,7 +438,9 @@
     "title": "Donray Williams | Frontend Engineering Manager"
   },
   "modeToggle": {
-    "label": "Toggle theme"
+    "label": "Toggle theme",
+    "switchToDark": "Switch to dark theme",
+    "switchToLight": "Switch to light theme"
   },
   "pageViewsByPage": {
     "description": "All time, most viewed first. Unique visitors are estimated.",
@@ -566,7 +569,10 @@
     "technologies": "Technologies used in {title}",
     "viewArchivedSite": "View archived site",
     "viewOnGitHub": "View on GitHub",
-    "visitLiveSite": "Visit live site"
+    "visitLiveSite": "Visit live site",
+    "backToProjects": "Back to projects",
+    "nextProject": "Next project",
+    "projectNav": "Project navigation"
   },
   "projects": {
     "cyclei": {
@@ -952,7 +958,8 @@
     "offline": "Offline · showing last known releases",
     "thisBuild": "This build",
     "latest": "Latest",
-    "noReleases": "No releases found."
+    "noReleases": "No releases found.",
+    "releaseNotesLabel": "v{version} release notes (opens in new tab)"
   },
   "versionReload": {
     "dismiss": "Dismiss",
@@ -973,5 +980,17 @@
     "rateLimited": "Too many requests. Please wait a moment and try again.",
     "serverError": "Something went wrong on our end. We're looking into it.",
     "unknownError": "Something went wrong. Please try again."
+  },
+  "common": {
+    "skipToMain": "Skip to main content",
+    "opensInNewTab": "(opens in new tab)",
+    "close": "Close"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or may have moved.",
+    "home": "Go to homepage",
+    "blog": "Read the blog",
+    "projects": "View projects"
   }
 }

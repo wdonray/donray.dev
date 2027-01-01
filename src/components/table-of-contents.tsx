@@ -19,12 +19,12 @@ export default async function TableOfContents({
       <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
         {t("title")}
       </p>
-      <ul className="mt-3 space-y-2">
+      <ul className="mt-2">
         {headings.map((h) => (
           <li key={h.id} className={h.level === 3 ? "pl-4" : ""}>
             <a
               href={`#${h.id}`}
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+              className="flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               {h.text}
             </a>

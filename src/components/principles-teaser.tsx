@@ -11,6 +11,7 @@ export default function PrinciplesTeaser() {
 
   return (
     <motion.section
+      id="principles"
       aria-labelledby="principles-teaser-heading"
       initial="hidden"
       whileInView="visible"

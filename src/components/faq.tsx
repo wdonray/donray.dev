@@ -38,6 +38,7 @@ export default function Faq() {
 
   return (
     <motion.section
+      id="faq"
       aria-labelledby="faq-heading"
       ref={sectionRef}
       initial="hidden"
@@ -66,35 +67,34 @@ export default function Faq() {
                 custom={index}
                 className="py-2"
               >
-                <button
-                  type="button"
-                  onClick={() => toggle(index)}
-                  aria-expanded={open}
-                  aria-controls={`faq-panel-${index}`}
-                  id={`faq-button-${index}`}
-                  className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-6 py-5 text-left font-display text-2xl leading-tight font-medium tracking-[-0.02em]"
-                >
-                  {faq.question}
-                  <ChevronDown
-                    className={cn(
-                      "size-5 shrink-0 text-muted-foreground transition-transform duration-200",
-                      open && "rotate-180",
-                    )}
-                    aria-hidden="true"
-                  />
-                </button>
+                <h3>
+                  <button
+                    type="button"
+                    onClick={() => toggle(index)}
+                    aria-expanded={open}
+                    aria-controls={`faq-panel-${index}`}
+                    id={`faq-button-${index}`}
+                    className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-6 py-5 text-left font-display text-2xl leading-tight font-medium tracking-[-0.02em]"
+                  >
+                    {faq.question}
+                    <ChevronDown
+                      className={cn(
+                        "size-5 shrink-0 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none",
+                        open && "rotate-180",
+                      )}
+                      aria-hidden="true"
+                    />
+                  </button>
+                </h3>
                 <AnimatePresence initial={false}>
                   {open && (
                     <motion.div
                       key="panel"
                       id={`faq-panel-${index}`}
-                      role="region"
-                      aria-labelledby={`faq-button-${index}`}
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
                       transition={{ duration: 0.2, ease: "easeInOut" }}
-                      className="overflow-hidden"
                     >
                       <p className="max-w-3xl pb-7 text-base leading-7 text-muted-foreground">
                         {faq.answer}

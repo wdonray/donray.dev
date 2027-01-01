@@ -35,7 +35,9 @@ describe("LiveStats", () => {
     expect(await screen.findByText("Live stats")).toBeVisible();
     expect(await screen.findByText("1,234")).toBeVisible();
     expect(await screen.findByText("56")).toBeVisible();
-    const link = screen.getByRole("link", { name: "public analytics" });
+    const link = screen.getByRole("link", {
+      name: "public analytics (opens in new tab)",
+    });
     expect(link).toHaveAttribute("href", "https://hidezerocards.org/analytics");
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noopener noreferrer");

@@ -2,7 +2,7 @@
 
 import type { ComponentType } from "react";
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { Coffee, Mail } from "lucide-react";
 import { Github, Linkedin } from "./ui/brand-icons";
 import { Button } from "./ui/button";
@@ -11,7 +11,8 @@ interface SocialLink {
   name: string;
   url: string;
   icon: ComponentType<{ className?: string }>;
-  ariaLabelKey?: "buyMeACoffee";
+  ariaLabelKey?: "buyMeACoffee" | "contactViaEmail";
+  external: boolean;
 }
 
 const socialLinks: SocialLink[] = [
@@ -19,22 +20,27 @@ const socialLinks: SocialLink[] = [
     name: "Email",
     url: "mailto:donrayxwilliams@gmail.com",
     icon: Mail,
+    ariaLabelKey: "contactViaEmail",
+    external: false,
   },
   {
     name: "GitHub",
     url: "https://github.com/wdonray",
     icon: Github,
+    external: true,
   },
   {
     name: "LinkedIn",
     url: "https://www.linkedin.com/in/donrayxwilliams/",
     icon: Linkedin,
+    external: true,
   },
   {
     name: "Buy me a coffee",
     url: "https://buymeacoffee.com/donrayxwils",
     icon: Coffee,
     ariaLabelKey: "buyMeACoffee",
+    external: true,
   },
 ];
 
@@ -48,6 +54,8 @@ const footerNavKeys = [
 
 export default function Footer() {
   const t = useTranslations("footer");
+  const tc = useTranslations("common");
+  const pathname = usePathname();
   const year = new Date().getFullYear();
 
   return (
@@ -70,15 +78,28 @@ export default function Footer() {
             {t("copyright", { year })}
           </div>
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-4 md:gap-4">
-            {footerNavKeys.map((key) => (
-              <Link
-                key={key}
-                href={`/${key}`}
-                className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {t(`nav.${key}`)}
-              </Link>
-            ))}
+            <nav
+              aria-label={t("footerNav")}
+              className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1"
+            >
+              {footerNavKeys.map((key) => {
+                const isCurrent = pathname === `/${key}`;
+                return (
+                  <Link
+                    key={key}
+                    href={`/${key}`}
+                    aria-current={isCurrent ? "page" : undefined}
+                    className={`inline-flex min-h-11 min-w-11 items-center justify-center px-2 text-sm transition-colors hover:text-foreground ${
+                      isCurrent
+                        ? "font-semibold text-foreground underline decoration-khaki decoration-2 underline-offset-8"
+                        : "text-muted-foreground"
+                    }`}
+                  >
+                    {t(`nav.${key}`)}
+                  </Link>
+                );
+              })}
+            </nav>
             <nav aria-label={t("socialLinks")}>
               <div className="flex items-center gap-4">
                 {socialLinks.map((social) => (
@@ -91,12 +112,12 @@ export default function Footer() {
                   >
                     <Link
                       href={social.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      target={social.external ? "_blank" : undefined}
+                      rel={social.external ? "noopener noreferrer" : undefined}
                       aria-label={
-                        social.ariaLabelKey
-                          ? t(social.ariaLabelKey)
-                          : t("visitProfile", { name: social.name })
+                        social.external
+                          ? `${social.ariaLabelKey ? t(social.ariaLabelKey) : t("visitProfile", { name: social.name })} ${tc("opensInNewTab")}`
+                          : t("contactViaEmail")
                       }
                     >
                       <social.icon className="size-5" aria-hidden="true" />

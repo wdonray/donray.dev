@@ -46,8 +46,7 @@
     "readingTime": "{minutes} min de lectura",
     "tableOfContents": "En esta página",
     "title": "Blog",
-    "readPost": "Leer artículo",
-    "postNotFound": "Artículo no encontrado"
+    "readPost": "Leer artículo"
   },
   "footer": {
     "buyMeACoffee": "Invítame un café",
@@ -61,11 +60,13 @@
     },
     "pathQuote": "Marco el camino; ellos se encargan de la ejecución.",
     "socialLinks": "Enlaces sociales",
-    "visitProfile": "Visitar el perfil de {name}"
+    "visitProfile": "Visitar el perfil de {name}",
+    "footerNav": "Navegación del pie de página",
+    "contactViaEmail": "Contactar por correo electrónico"
   },
   "header": {
     "contactVia": "Contactar por {name}",
-    "homeLabel": "Ir a la página principal",
+    "homeLabel": "donray.dev, inicio",
     "mainNav": "Navegación principal",
     "mobileNav": "Navegación móvil",
     "nav": {
@@ -76,9 +77,8 @@
       "skills": "Habilidades"
     },
     "openMenu": "Abrir menú",
-    "toggleMenu": "Alternar menú",
-    "viewSection": "Ver la sección {label}",
-    "visitProfile": "Visitar el perfil de {name}"
+    "visitProfile": "Visitar el perfil de {name}",
+    "closeMenu": "Cerrar menú"
   },
   "home": {
     "conversations": {
@@ -295,7 +295,6 @@
     },
     "hero": {
       "contactMe": "Escríbeme para conversar",
-      "contactViaEmail": "Escríbeme sobre una conversación entre pares, mentoría o una charla",
       "eyebrow": "Donray Williams · Área metropolitana de NYC",
       "greeting": "Hola, soy Donray",
       "headshotAlt": "Donray Williams sosteniendo a su hijo",
@@ -333,15 +332,16 @@
       "active": "Proyectos activos",
       "archivedSite": "Sitio archivado",
       "details": "Detalles →",
-      "detailsLabel": "Ver detalles de {title}",
+      "detailsLabel": "Detalles de {title}",
       "eyebrow": "01 · Trabajo seleccionado",
       "featured": "Proyecto destacado",
       "past": "Proyectos anteriores",
       "technologies": "Tecnologías usadas en {title}",
       "title": "Proyectos",
       "viewOnGitHub": "Ver en GitHub",
-      "viewOnGitHubLabel": "Ver {title} en GitHub",
-      "visitSite": "Visitar sitio"
+      "visitSite": "Visitar sitio",
+      "discontinued": "Descontinuado",
+      "maintenance": "Modo de mantenimiento"
     },
     "skills": {
       "groups": [
@@ -420,7 +420,8 @@
   },
   "languageSwitcher": {
     "chooseLanguage": "Elige un idioma",
-    "label": "Idioma"
+    "label": "Idioma",
+    "current": "(idioma actual)"
   },
   "liveStats": {
     "caption": "Histórico. Los visitantes únicos son estimados; consulta los límites en la página de analítica.",
@@ -437,7 +438,9 @@
     "title": "Donray Williams | Gerente de ingeniería frontend"
   },
   "modeToggle": {
-    "label": "Cambiar tema"
+    "label": "Cambiar tema",
+    "switchToDark": "Cambiar al tema oscuro",
+    "switchToLight": "Cambiar al tema claro"
   },
   "pageViewsByPage": {
     "description": "Histórico, las más vistas primero. Los visitantes únicos son estimados.",
@@ -566,7 +569,10 @@
     "technologies": "Tecnologías usadas en {title}",
     "viewArchivedSite": "Ver sitio archivado",
     "viewOnGitHub": "Ver en GitHub",
-    "visitLiveSite": "Visitar sitio en vivo"
+    "visitLiveSite": "Visitar sitio en vivo",
+    "backToProjects": "Volver a los proyectos",
+    "nextProject": "Proyecto siguiente",
+    "projectNav": "Navegación de proyectos"
   },
   "projects": {
     "cyclei": {
@@ -952,7 +958,8 @@
     "offline": "Sin conexión · mostrando las últimas versiones conocidas",
     "thisBuild": "Esta compilación",
     "latest": "Última",
-    "noReleases": "No se encontraron versiones."
+    "noReleases": "No se encontraron versiones.",
+    "releaseNotesLabel": "Notas de la versión v{version} (se abre en una pestaña nueva)"
   },
   "versionReload": {
     "dismiss": "Descartar",
@@ -973,5 +980,17 @@
     "rateLimited": "Demasiadas solicitudes. Espera un momento e inténtalo de nuevo.",
     "serverError": "Algo salió mal de nuestro lado. Lo estamos revisando.",
     "unknownError": "Algo salió mal. Inténtalo de nuevo."
+  },
+  "common": {
+    "skipToMain": "Saltar al contenido principal",
+    "opensInNewTab": "(se abre en una pestaña nueva)",
+    "close": "Cerrar"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "description": "La página que buscas no existe o puede haberse movido.",
+    "home": "Ir a la página principal",
+    "blog": "Leer el blog",
+    "projects": "Ver proyectos"
   }
 }

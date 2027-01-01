@@ -46,8 +46,7 @@
     "readingTime": "阅读约 {minutes} 分钟",
     "tableOfContents": "本页目录",
     "title": "博客",
-    "readPost": "阅读文章",
-    "postNotFound": "文章未找到"
+    "readPost": "阅读文章"
   },
   "footer": {
     "buyMeACoffee": "请我喝杯咖啡",
@@ -61,11 +60,13 @@
     },
     "pathQuote": "我设定路径；他们负责执行。",
     "socialLinks": "社交链接",
-    "visitProfile": "访问 {name} 的主页"
+    "visitProfile": "访问 {name} 的主页",
+    "footerNav": "页脚导航",
+    "contactViaEmail": "通过电子邮件联系"
   },
   "header": {
     "contactVia": "通过 {name} 联系",
-    "homeLabel": "前往首页",
+    "homeLabel": "donray.dev 首页",
     "mainNav": "主导航",
     "mobileNav": "移动端导航",
     "nav": {
@@ -76,9 +77,8 @@
       "skills": "技能"
     },
     "openMenu": "打开菜单",
-    "toggleMenu": "切换菜单",
-    "viewSection": "查看{label}部分",
-    "visitProfile": "访问 {name} 的主页"
+    "visitProfile": "访问 {name} 的主页",
+    "closeMenu": "关闭菜单"
   },
   "home": {
     "conversations": {
@@ -295,7 +295,6 @@
     },
     "hero": {
       "contactMe": "发邮件聊聊",
-      "contactViaEmail": "发邮件聊聊同行交流、导师指导或演讲",
       "eyebrow": "Donray Williams · 纽约都会区",
       "greeting": "你好，我是 Donray",
       "headshotAlt": "Donray Williams 抱着他的儿子",
@@ -333,15 +332,16 @@
       "active": "进行中的项目",
       "archivedSite": "归档站点",
       "details": "详情 →",
-      "detailsLabel": "查看{title}的详情",
+      "detailsLabel": "详情：{title}",
       "eyebrow": "01 · 精选项目",
       "featured": "精选项目",
       "past": "过往项目",
       "technologies": "{title} 使用的技术",
       "title": "项目",
       "viewOnGitHub": "在 GitHub 上查看",
-      "viewOnGitHubLabel": "在 GitHub 上查看{title}",
-      "visitSite": "访问网站"
+      "visitSite": "访问网站",
+      "discontinued": "已停止运营",
+      "maintenance": "维护模式"
     },
     "skills": {
       "groups": [
@@ -420,7 +420,8 @@
   },
   "languageSwitcher": {
     "chooseLanguage": "选择语言",
-    "label": "语言"
+    "label": "语言",
+    "current": "（当前语言）"
   },
   "liveStats": {
     "caption": "全部时间。独立访客为估算值；局限性见分析页面。",
@@ -437,7 +438,9 @@
     "title": "Donray Williams | 前端工程经理"
   },
   "modeToggle": {
-    "label": "切换主题"
+    "label": "切换主题",
+    "switchToDark": "切换到深色主题",
+    "switchToLight": "切换到浅色主题"
   },
   "pageViewsByPage": {
     "description": "全部时间，浏览量最高在前。独立访客为估算值。",
@@ -566,7 +569,10 @@
     "technologies": "{title} 使用的技术",
     "viewArchivedSite": "查看归档站点",
     "viewOnGitHub": "在 GitHub 上查看",
-    "visitLiveSite": "访问在线站点"
+    "visitLiveSite": "访问在线站点",
+    "backToProjects": "返回项目列表",
+    "nextProject": "下一个项目",
+    "projectNav": "项目导航"
   },
   "projects": {
     "cyclei": {
@@ -950,7 +956,8 @@
     "offline": "离线 · 显示最近已知的版本",
     "thisBuild": "当前构建",
     "latest": "最新",
-    "noReleases": "未找到版本。"
+    "noReleases": "未找到版本。",
+    "releaseNotesLabel": "v{version} 发布说明（在新标签页中打开）"
   },
   "versionReload": {
     "dismiss": "关闭",
@@ -971,5 +978,17 @@
     "rateLimited": "请求过于频繁，请稍后再试。",
     "serverError": "我们这边出了点问题，正在处理。",
     "unknownError": "出了点问题，请重试。"
+  },
+  "common": {
+    "skipToMain": "跳到主要内容",
+    "opensInNewTab": "（在新标签页中打开）",
+    "close": "关闭"
+  },
+  "notFound": {
+    "title": "页面未找到",
+    "description": "您要找的页面不存在，或者可能已经移动。",
+    "home": "前往首页",
+    "blog": "阅读博客",
+    "projects": "查看项目"
   }
 }

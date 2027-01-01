@@ -60,14 +60,16 @@ export default async function BlogIndexPage({
           >
             <p className="flex items-center gap-2 text-sm text-muted-foreground">
               <span>
-                {new Date(post.date + "T12:00:00").toLocaleDateString(
-                  activeLocale,
-                  {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                  },
-                )}{" "}
+                <time dateTime={post.date}>
+                  {new Date(post.date + "T12:00:00").toLocaleDateString(
+                    activeLocale,
+                    {
+                      year: "numeric",
+                      month: "long",
+                      day: "numeric",
+                    },
+                  )}
+                </time>{" "}
                 · {t("readingTime", { minutes: post.readingMinutes })}
               </span>
               <ViewCount path={`/blog/${post.slug}`} />
@@ -75,7 +77,7 @@ export default async function BlogIndexPage({
             <h2 className="mt-2 text-xl font-bold tracking-tight">
               <Link
                 href={`/blog/${post.slug}`}
-                className="hover:text-primary transition-colors"
+                className="inline-flex min-h-11 items-center transition-colors hover:text-primary"
               >
                 {post.title}
               </Link>
@@ -83,7 +85,8 @@ export default async function BlogIndexPage({
             <p className="mt-2 text-sm text-muted-foreground">{post.excerpt}</p>
             <Link
               href={`/blog/${post.slug}`}
-              className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary underline underline-offset-4 hover:opacity-80"
+              aria-label={`${t("readPost")}: ${post.title}`}
+              className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary underline underline-offset-4 hover:opacity-80"
             >
               {t("readPost")}
               <ArrowRight className="size-4" aria-hidden="true" />

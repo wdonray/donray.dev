@@ -144,6 +144,16 @@
     scroll-behavior: smooth;
     scroll-padding-top: 5rem; /* Adjust this value based on your header height */
   }
+  /* One visible focus system for every interactive element. Component
+     rings (buttons) layer on top of this outline. */
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+  /* Skip-link target receives programmatic focus only; no outline. */
+  main:focus {
+    outline: none;
+  }
 }
 
 @keyframes wave {
@@ -179,5 +189,16 @@
   }
   .wave-emoji {
     animation: none;
+  }
+  /* Global reduced-motion floor: CSS animations (sheet, dropdown,
+     tooltip, ping, pulse) and transitions settle immediately.
+     Framer Motion transforms are handled by MotionConfig. */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

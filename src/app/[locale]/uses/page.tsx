@@ -49,10 +49,13 @@ export default async function UsesPage({
         <p className="text-muted-foreground">{t("intro")}</p>
       </div>
       <div className="mt-10 space-y-10">
-        {groups.map((group) => (
-          <section key={group.title} aria-labelledby={group.title}>
+        {groups.map((group, index) => (
+          <section
+            key={group.title}
+            aria-labelledby={`uses-${index + 1}-heading`}
+          >
             <h2
-              id={group.title}
+              id={`uses-${index + 1}-heading`}
               className="text-xl font-bold tracking-tight mb-4"
             >
               {group.title}

@@ -36,7 +36,9 @@ test.describe("accessibility", () => {
         await page.waitForTimeout(1500);
 
         if (theme === "dark") {
-          await page.getByRole("button", { name: "Toggle theme" }).click();
+          await page
+            .getByRole("button", { name: /switch to (dark|light) theme/i })
+            .click();
           await page.waitForTimeout(1000);
         }
 

@@ -6,6 +6,7 @@ import Footer from "@/components/footer";
 import AnalyticsTracker from "@/components/analytics-tracker";
 import ErrorToaster from "@/components/error-toaster";
 import VersionReloadToast from "@/components/version-reload-toast";
+import { useTranslations } from "next-intl";
 
 /**
  * Client-side shell rendered inside the server root layout.
@@ -17,6 +18,7 @@ export default function ClientLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const t = useTranslations("common");
   return (
     <ThemeProvider
       attribute="class"
@@ -25,8 +27,16 @@ export default function ClientLayout({
       disableTransitionOnChange
     >
       <div>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[60] focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-md focus:bg-primary focus:px-4 focus:font-medium focus:text-primary-foreground"
+        >
+          {t("skipToMain")}
+        </a>
         <Header />
-        <main className="w-full">{children}</main>
+        <main id="main-content" tabIndex={-1} className="w-full">
+          {children}
+        </main>
         <Footer />
         <AnalyticsTracker />
         <VersionReloadToast />

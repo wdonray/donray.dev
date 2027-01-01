@@ -34,7 +34,9 @@ describe("Hero", () => {
 
   it("links to the hosted resume PDF", () => {
     render(<Hero />);
-    const resume = screen.getByRole("link", { name: "View resume" });
+    const resume = screen.getByRole("link", {
+      name: "View resume (opens in new tab)",
+    });
     expect(resume).toHaveAttribute(
       "href",
       "https://donray-public.s3.us-east-1.amazonaws.com/Donray+Williams+Frontend+Engineer.pdf",
@@ -46,7 +48,7 @@ describe("Hero", () => {
   it("links to contact via email", () => {
     render(<Hero />);
     const contact = screen.getByRole("link", {
-      name: /email me about a peer, mentorship, or speaking conversation/i,
+      name: /email me about a conversation/i,
     });
     expect(contact).toHaveAttribute("href", "mailto:donrayxwilliams@gmail.com");
   });

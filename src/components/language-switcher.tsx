@@ -3,7 +3,12 @@
 import { useLocale, useTranslations } from "next-intl";
 import { Check, Globe } from "lucide-react";
 import { usePathname, useRouter } from "@/i18n/navigation";
-import { LOCALES, LOCALE_NAMES, type AppLocale } from "@/i18n/routing";
+import {
+  LOCALES,
+  LOCALE_LANG,
+  LOCALE_NAMES,
+  type AppLocale,
+} from "@/i18n/routing";
 import { Button } from "./ui/button";
 import {
   DropdownMenu,
@@ -37,7 +42,6 @@ export default function LanguageSwitcher({
           aria-label={t("chooseLanguage")}
         >
           <Globe className="size-5" aria-hidden="true" />
-          <span className="sr-only">{t("chooseLanguage")}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" aria-label={t("label")}>
@@ -50,7 +54,10 @@ export default function LanguageSwitcher({
               className="min-h-11 text-base cursor-pointer"
               aria-current={active ? "true" : undefined}
             >
-              <span className="flex-1">{LOCALE_NAMES[locale]}</span>
+              <span className="flex-1" lang={LOCALE_LANG[locale]}>
+                {LOCALE_NAMES[locale]}
+                {active && <span className="sr-only"> {t("current")}</span>}
+              </span>
               {active && <Check className="size-4" aria-hidden="true" />}
             </DropdownMenuItem>
           );

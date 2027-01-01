@@ -202,15 +202,19 @@ export default async function AnalyticsPage({
                     })()}
                   </div>
                   <div className="flex justify-between text-xs text-muted-foreground mt-2">
-                    <span>
+                    <time dateTime={summary.dailyTotals[0].day}>
                       {formatDate(summary.dailyTotals[0].day, activeLocale)}
-                    </span>
-                    <span>
+                    </time>
+                    <time
+                      dateTime={
+                        summary.dailyTotals[summary.dailyTotals.length - 1].day
+                      }
+                    >
                       {formatDate(
                         summary.dailyTotals[summary.dailyTotals.length - 1].day,
                         activeLocale,
                       )}
-                    </span>
+                    </time>
                   </div>
                 </CardContent>
               </Card>
@@ -306,9 +310,11 @@ export default async function AnalyticsPage({
                 </li>
               </ul>
               <p className="mt-4 text-xs text-muted-foreground">
-                {t("lastUpdated", {
-                  datetime: formatDateTime(summary.fetchedAt, activeLocale),
-                })}
+                <time dateTime={summary.fetchedAt}>
+                  {t("lastUpdated", {
+                    datetime: formatDateTime(summary.fetchedAt, activeLocale),
+                  })}
+                </time>
               </p>
             </CardContent>
           </Card>

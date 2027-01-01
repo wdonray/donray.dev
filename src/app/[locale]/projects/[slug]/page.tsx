@@ -3,7 +3,8 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
+import { Link } from "@/i18n/navigation";
 import { Github } from "@/components/ui/brand-icons";
 import { Badge } from "@/components/ui/badge";
 import { getProject, PROJECTS } from "@/lib/projects";
@@ -87,6 +88,19 @@ export default async function ProjectPage({
 
   const t = await getTranslations("projects");
   const tc = await getTranslations("projectPage");
+  const tCommon = await getTranslations("common");
+
+  // Next follows the homepage display order, wrapping at the end.
+  const displayOrder = [
+    "patternspell",
+    "hide-zero-cards",
+    "donray-dev",
+    "pico-domains",
+    "cyclei",
+  ];
+  const nextSlug =
+    displayOrder[(displayOrder.indexOf(slug) + 1) % displayOrder.length];
+  const nextTitle = t(`${nextSlug}.title`);
 
   const title = t(`${slug}.title`);
   const details = t.raw(`${slug}.details`) as string[];
@@ -97,6 +111,13 @@ export default async function ProjectPage({
 
   return (
     <div className="max-w-3xl mx-auto px-6 lg:px-8 pt-24 pb-16">
+      <Link
+        href="/#projects"
+        className="mb-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary underline underline-offset-4 hover:opacity-80"
+      >
+        <ArrowLeft className="size-4" aria-hidden="true" />
+        {tc("backToProjects")}
+      </Link>
       <article className="space-y-8">
         <header>
           <div className="flex items-start gap-6">
@@ -115,23 +136,24 @@ export default async function ProjectPage({
               <p className="text-lg text-muted-foreground">
                 {t(`${slug}.subtitle`)}
               </p>
-              <div
+              <ul
                 className="flex flex-wrap gap-2"
                 aria-label={tc("technologies", { title })}
               >
                 {project.stack.map((tech) => (
-                  <Badge key={tech} variant="secondary">
-                    {tech}
-                  </Badge>
+                  <li key={tech}>
+                    <Badge variant="secondary">{tech}</Badge>
+                  </li>
                 ))}
-              </div>
+              </ul>
               <div className="flex flex-wrap gap-4 pt-2">
                 {project.url && (
                   <a
                     href={project.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-medium text-primary underline underline-offset-4 hover:opacity-80"
+                    aria-label={`${tc("visitLiveSite")}: ${title} ${tCommon("opensInNewTab")}`}
+                    className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary underline underline-offset-4 hover:opacity-80"
                   >
                     <ExternalLink className="size-4" aria-hidden="true" />
                     {tc("visitLiveSite")}
@@ -142,7 +164,8 @@ export default async function ProjectPage({
                     href={project.archivedUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-medium text-primary underline underline-offset-4 hover:opacity-80"
+                    aria-label={`${tc("viewArchivedSite")}: ${title} ${tCommon("opensInNewTab")}`}
+                    className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary underline underline-offset-4 hover:opacity-80"
                   >
                     <ExternalLink className="size-4" aria-hidden="true" />
                     {tc("viewArchivedSite")}
@@ -153,7 +176,8 @@ export default async function ProjectPage({
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-medium text-primary underline underline-offset-4 hover:opacity-80"
+                    aria-label={`${tc("viewOnGitHub")}: ${title} ${tCommon("opensInNewTab")}`}
+                    className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary underline underline-offset-4 hover:opacity-80"
                   >
                     <Github className="size-4" aria-hidden="true" />
                     {tc("viewOnGitHub")}
@@ -258,6 +282,31 @@ export default async function ProjectPage({
           </section>
         )}
       </article>
+      <nav
+        aria-label={tc("projectNav")}
+        className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6"
+      >
+        <Link
+          href="/#projects"
+          className="inline-flex min-h-11 items-center gap-2 font-medium underline decoration-khaki/60 underline-offset-8 transition-colors hover:text-khaki hover:decoration-khaki"
+        >
+          <ArrowLeft className="size-4" aria-hidden="true" />
+          {tc("backToProjects")}
+        </Link>
+        <Link
+          href={`/projects/${nextSlug}`}
+          aria-label={`${tc("nextProject")}: ${nextTitle}`}
+          className="inline-flex min-h-11 items-center gap-2 text-right font-medium underline decoration-khaki/60 underline-offset-8 transition-colors hover:text-khaki hover:decoration-khaki"
+        >
+          <span>
+            <span className="block font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase">
+              {tc("nextProject")}
+            </span>
+            {nextTitle}
+          </span>
+          <ArrowRight className="size-4" aria-hidden="true" />
+        </Link>
+      </nav>
     </div>
   );
 }

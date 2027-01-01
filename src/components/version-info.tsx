@@ -91,7 +91,7 @@ export default function VersionInfo({
               <span className="relative inline-flex size-2 rounded-full bg-muted-foreground" />
             ) : (
               <>
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75 motion-reduce:hidden" />
                 <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
               </>
             )}
@@ -132,7 +132,10 @@ export default function VersionInfo({
                       href={release.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-mono text-xl font-bold tracking-tight transition-colors hover:text-primary"
+                      aria-label={t("releaseNotesLabel", {
+                        version: release.version,
+                      })}
+                      className="inline-flex min-h-11 items-center font-mono text-xl font-bold tracking-tight transition-colors hover:text-primary"
                     >
                       v{release.version}
                     </a>
@@ -148,7 +151,9 @@ export default function VersionInfo({
                   )}
                   {release.publishedAt && (
                     <p className="mt-1.5 text-xs text-muted-foreground">
-                      {formatDate(release.publishedAt, locale)}
+                      <time dateTime={release.publishedAt}>
+                        {formatDate(release.publishedAt, locale)}
+                      </time>
                       {relative ? ` · ${relative}` : ""}
                     </p>
                   )}

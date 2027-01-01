@@ -51,10 +51,12 @@ describe("LanguageSwitcher", () => {
         screen.getByRole("menuitem", { name: new RegExp(name) }),
       ).toBeInTheDocument();
     }
-    expect(screen.getByRole("menuitem", { name: /English/ })).toHaveAttribute(
-      "aria-current",
-      "true",
-    );
+    const english = screen.getByRole("menuitem", { name: /English/ });
+    expect(english).toHaveAttribute("aria-current", "true");
+    expect(english).toHaveAccessibleName(/current language/i);
+    expect(screen.getByText("Español")).toHaveAttribute("lang", "es");
+    expect(screen.getByText("中文")).toHaveAttribute("lang", "zh-Hans");
+    expect(screen.getByText("Tagalog")).toHaveAttribute("lang", "tl");
   });
 
   it("switches to the selected locale keeping the current path", async () => {
