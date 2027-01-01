@@ -36,7 +36,14 @@
     "title": "数据统计",
     "tracked": "追踪到的页面浏览量",
     "trackedDescription": "自 2026 年 10 月起，每个浏览会话每页计一次，已过滤已知机器人。",
-    "uniqueVisitors": "估算独立访客"
+    "uniqueVisitors": "估算独立访客",
+    "metaTitle": "数据统计：donray.dev 公开流量数据",
+    "metaDescription": "donray.dev 的公开页面浏览量和估算独立访客，注重隐私，并说明统计方法和局限性。",
+    "chartSummary": "本期间共 {total} 次页面浏览。浏览量最高的一天是 {peakDate}，共 {peakViews} 次。{zeroDays} 天没有浏览量。",
+    "chartTable": "以表格查看每日页面浏览量",
+    "chartDate": "日期",
+    "goHome": "返回首页",
+    "readBlog": "阅读博客"
   },
   "blog": {
     "backToBlog": "返回博客",
@@ -46,7 +53,11 @@
     "readingTime": "阅读约 {minutes} 分钟",
     "tableOfContents": "本页目录",
     "title": "博客",
-    "readPost": "阅读文章"
+    "readPost": "阅读文章",
+    "metaTitle": "博客：工程管理与前端笔记",
+    "metaDescription": "Donray Williams 关于工程管理、前端架构、代码审查和 Web 构建的笔记。文章为英文。",
+    "keepReading": "继续阅读",
+    "viewProjects": "查看项目"
   },
   "footer": {
     "buyMeACoffee": "请我喝杯咖啡",
@@ -86,24 +97,16 @@
       "intro": "我在 Justworks 工作得很开心。暂时不考虑新的职位，但我很乐意和同行、后辈以及会议组织者交流。坐标 NYC Metro（美国东部时间），混合办公。",
       "items": [
         {
-          "description": "与其他工程经理交流：前端领导力、工程师成长，以及保持技术能力。",
-          "title": "工程经理咖啡闲聊"
+          "title": "同行交流",
+          "description": "与其他工程经理聊聊前端领导、招聘、团队健康，以及如何保持技术敏锐度。"
         },
         {
-          "description": "帮助开发者在 Vue、TypeScript 和规模化构建方面进阶。",
-          "title": "前端指导"
+          "title": "前端指导",
+          "description": "帮助开发者提升 Vue、TypeScript 和大规模构建能力。"
         },
         {
-          "description": "关于领导前端团队同时保持写代码的演讲。",
-          "title": "会议演讲"
-        },
-        {
-          "description": "聊聊工程管理、前端架构和交付真实产品的话题。",
-          "title": "播客嘉宾"
-        },
-        {
-          "description": "和其他工程经理交流招聘、团队健康，以及做管理同时保持技术手感的心得。",
-          "title": "同行交流"
+          "title": "演讲与播客",
+          "description": "关于带领前端团队同时仍亲自写代码的演讲和对话。"
         }
       ],
       "sayHello": "打个招呼",
@@ -271,11 +274,11 @@
       "eyebrow": "05 · 常见问题",
       "items": [
         {
-          "answer": "我是 Justworks 的工程经理，领导一个 4 人团队。我为团队安排每周一对一会议和发展计划。我制定技术方向、审查团队代码，并且仍亲自编写生产代码。",
+          "answer": "我是 Justworks 的工程经理。我安排每周一对一会议和发展计划，制定技术方向，审查团队代码，并且仍亲自编写生产代码。",
           "question": "你在 Justworks 做什么？"
         },
         {
-          "answer": "不考虑。我在 Justworks 很开心，暂时不找新工作。但我欢迎交流：工程经理咖啡闲聊、前端指导、会议演讲和播客嘉宾。",
+          "answer": "不考虑。我在 Justworks 很开心，暂时不找新工作。但我欢迎同行交流、前端指导和演讲邀请。",
           "question": "你考虑新的工作机会吗？"
         },
         {
@@ -298,7 +301,7 @@
       "eyebrow": "Donray Williams · 纽约都会区",
       "greeting": "你好，我是 Donray",
       "headshotAlt": "Donray Williams 抱着他的儿子",
-      "intro": "我在 Justworks 带领前端团队负责用户引导和账单，是一个 4 人团队的 player-coach，遵循我用 <years>{count}+ 年</years>打磨出的<principles>管理原则</principles>，把想法变成精致的产品。",
+      "intro": "我在 Justworks 负责用户引导和账单的前端工作，遵循我用 <years>{count}+ 年</years>打磨出的<principles>管理原则</principles>，把想法变成精致的产品。",
       "proof": [
         {
           "label": "我团队中的工程师",
@@ -319,7 +322,7 @@
       ],
       "proofLabel": "精选成果",
       "role": "工程经理",
-      "valueProposition": "以 player-coach 的方式领导用户引导和账单前端。",
+      "valueProposition": "负责用户引导和账单的前端领导工作，同时仍亲自写代码。",
       "viewResume": "查看简历"
     },
     "principlesTeaser": {
@@ -371,46 +374,19 @@
         },
         {
           "category": "测试与质量",
-          "items": [
-            "Vitest",
-            "Playwright",
-            "Testing Library",
-            "单元测试",
-            "端到端测试",
-            "测试自动化"
-          ]
+          "items": ["Vitest", "Playwright", "Testing Library"]
         },
         {
           "category": "平台与运维",
-          "items": [
-            "GitHub Actions",
-            "Datadog",
-            "AWS S3",
-            "CI/CD",
-            "Git",
-            "包管理"
-          ]
+          "items": ["GitHub Actions", "Datadog", "AWS S3", "CI/CD", "Git"]
         },
         {
           "category": "UI 与 Web 标准",
-          "items": [
-            "Tailwind CSS",
-            "CSS/SASS",
-            "HTML5",
-            "响应式设计",
-            "无障碍访问",
-            "组件库"
-          ]
+          "items": ["Tailwind CSS", "无障碍访问", "组件库"]
         },
         {
           "category": "领导力与匠心",
-          "items": [
-            "团队领导力",
-            "指导与培养",
-            "架构设计",
-            "代码评审",
-            "技术写作"
-          ]
+          "items": ["指导与培养", "代码评审", "技术写作"]
         }
       ],
       "eyebrow": "04 · 能力",
@@ -429,13 +405,17 @@
     "pageViews": "页面浏览量",
     "title": "实时数据",
     "uniqueVisitors": "估算独立访客",
-    "signups": "注册用户"
+    "signups": "注册用户",
+    "loading": "正在加载实时数据",
+    "unavailable": "实时数据暂时不可用。"
   },
   "metadata": {
-    "description": "Donray Williams 是 Justworks 的工程经理。他带领四人团队开发用户引导和账单前端，同时仍参与代码审查和开发。",
-    "ogDescription": "Donray Williams 是 Justworks 的工程经理。他带领四人团队开发用户引导和账单前端，同时仍参与代码审查和开发。",
+    "description": "Donray Williams 是 Justworks 的工程经理，负责用户引导和账单的前端工作，同时仍参与代码审查和开发。",
+    "ogDescription": "Donray Williams 是 Justworks 的工程经理，负责用户引导和账单的前端工作，同时仍参与代码审查和开发。",
     "siteName": "donray.dev",
-    "title": "Donray Williams | 前端工程经理"
+    "title": "Donray Williams | 前端工程经理",
+    "ogImageAlt": "Donray Williams，Justworks 前端工程经理",
+    "portraitAlt": "Donray Williams 的肖像，前端工程经理"
   },
   "modeToggle": {
     "label": "切换主题",
@@ -452,7 +432,7 @@
   },
   "principles": {
     "description": "Donray Williams 的管理原则：他作为领导前端团队的工程经理所遵循的规则。",
-    "intro": "我是 Justworks 的工程经理。我领导一个四人团队：负责入职和计费的前端，我仍在写代码，也仍在审查团队的代码。这些是我实际遵循的规则。每一条都是来之不易的经验。",
+    "intro": "我是 Justworks 的工程经理。我负责入职和计费的前端，我仍在写代码，也仍在审查团队的代码。这些是我实际遵循的规则。每一条都是来之不易的经验。",
     "items": [
       {
         "body": [
@@ -499,7 +479,9 @@
     ],
     "lookingFor": "欢迎交流",
     "lookingForBody": "我在 Justworks 很满意，并不在寻找新职位。我欢迎同行交流、导师指导和演讲邀请。如果其中一项合适，<link>我们聊聊</link>。",
-    "title": "我的管理之道"
+    "title": "我的管理之道",
+    "metaTitle": "我的管理之道：管理原则",
+    "metaDescription": "Donray Williams 在 Justworks 负责用户引导和账单前端时所遵循的管理原则。"
   },
   "privacy": {
     "description": "donray.dev 如何处理你的数据：收集什么、不收集什么，以及你的权利。",
@@ -556,7 +538,10 @@
         "title": "政策变更"
       }
     ],
-    "title": "隐私政策"
+    "title": "隐私政策",
+    "metaTitle": "donray.dev 隐私政策",
+    "metaDescription": "donray.dev 为公开统计收集什么、不收集什么、记录保留多久，以及你的权利。",
+    "languageNote": "本政策以英文、西班牙文、简体中文和他加禄文发布。如果译文与英文版不一致，以英文版为准。"
   },
   "projectPage": {
     "discontinued": "已停止运营",
@@ -576,7 +561,7 @@
   },
   "projects": {
     "cyclei": {
-      "description": "为路边可重复使用包装回收服务打造的客户 Web 应用。覆盖完整生命周期：注册与激活、袋子追踪、环保影响看板、带提现的奖励钱包，以及账户管理。",
+      "description": "已停止运营的路边可重复使用包装回收服务客户 Web 应用，涵盖注册、袋子追踪、环保影响、奖励提现和账户管理。",
       "details": [
         "Cyclei 把可重复使用容器的路边回收和常规垃圾清运结合起来。客户注册、支付一次性激活费，从提供可重复使用包装的合作商家购物，把 Cyclei 袋装满，垃圾日夹在回收桶把手上。新的回收袋会送到家门口，账户里显示归还的可重复用品以及押金或奖励。",
         "作为创始前端工程师，Donray 构建了面向客户的 Web 应用：带地址校验和 Stripe setup intent 的多步注册流程、带环保影响追踪（统计节省的一次性容器）和钱包余额卡的看板、覆盖已回收、已分拣、丢失状态的袋子追踪、带优惠券和发票的购物车结算、带待处理、已支付、失败状态的钱包提现，以及支持暂停和恢复取件的账户管理。",
@@ -592,25 +577,14 @@
           "question": "客户如何追踪自己的环保贡献？"
         },
         {
-          "answer": "可以。提现区允许用户把钱包余额提现到指定去向，申请状态分为待处理、已支付或失败。",
-          "question": "客户能提现奖励吗？"
-        },
-        {
-          "answer": "Vue 3 + Vite + TypeScript，GraphQL（Apollo Client），Stripe 支付，vee-validate 表单，已发布的 Vue 组件库，Vitest 单元测试和 ESLint/Stylelint 门禁。",
-          "question": "这个应用用什么技术构建的？"
-        },
-        {
           "answer": "没有，该服务已停止运营。",
           "question": "Cyclei 还在运营吗？"
         }
       ],
       "features": [
         "多步注册：邮箱、地址校验、确认、Stripe 支付",
-        "带环保影响追踪（节省的一次性容器）和钱包余额的看板",
         "覆盖已回收、已分拣、丢失、已分配、已送达状态的袋子追踪",
-        "带激活费、优惠券和发票的购物车结算",
         "带待处理、已支付、失败状态的钱包提现",
-        "账户管理：设置、地址、暂停和恢复取件",
         "员工管理区：路线管理和二维码袋子扫描"
       ],
       "imageAlt": "Cyclei 徽标",
@@ -623,14 +597,10 @@
       "description": "个人作品集网站和博客。静态优先的 Next.js，带公开的、尊重隐私的分析看板，把无障碍作为 CI 门禁，还有面向人类访客和 AI 引擎的完整发现层。",
       "details": [
         "就是这个网站。静态优先的 Next.js 16（App Router）+ React 19 + TypeScript，Tailwind CSS v4 和 shadcn/ui 做样式，Framer Motion 做动画，托管在 AWS Amplify。项目、经历和博客部分由 MDX 渲染，带代码高亮、标题锚点链接、自动目录和阅读时长估算。",
-        "分析是公开且注重隐私的：一个限速的 /api/track 端点和一个由 DynamoDB 支持的 /analytics 仪表盘。页面浏览量在浏览器中按每个浏览会话每页计一次，并过滤已知机器人。独立访客根据 IP 地址和浏览器用户代理的加盐 SHA-256 哈希永久集合估算，访客滚动后才加入；共享网络可能少计，IP 地址或浏览器变化可能多计。应用不保存原始 IP 地址，无 Cookie，跟踪始于 2026 年 10 月，历史 CDN 请求单独展示，仪表盘把这些局限性标注在数字旁。",
+        "统计数据公开且注重隐私：一个有限流的 /api/track 接口和一个由 DynamoDB 支撑的 /analytics 看板。看板会在数字旁说明页面浏览量和估算独立访客的统计方法及两者的局限性。",
         "无障碍是 CI 门禁，而不只是愿景：核心英文页面（首页、博客、分析、Uses、原则、隐私、条款、版本和两个项目页）在每个拉取请求的 CI 中用 axe-core 按 WCAG 2.2 AA 扫描，扫描通过前禁止合并。该覆盖尚未包括每个页面或每种语言。发布流水线会自动提升版本并通过 Amplify 部署每次发布；站点地图、robots.txt、Person 和 FAQPage JSON-LD、Open Graph 卡片和 llms.txt 组成的发现层同时服务于搜索引擎和 AI 爬虫。"
       ],
       "faq": [
-        {
-          "answer": "Next.js 16（App Router，静态优先）、React 19、TypeScript、Tailwind CSS v4、shadcn/ui 和 Framer Motion，托管在 AWS Amplify。",
-          "question": "donray.dev 用什么技术构建？"
-        },
         {
           "answer": "一个限速的 /api/track 端点记录页面浏览量，在浏览器中按每个浏览会话每页计一次并过滤已知机器人，计数存入 DynamoDB。独立访客根据 IP 地址和浏览器用户代理的加盐 SHA-256 哈希永久集合估算，访客滚动后才加入；共享网络可能少计，IP 地址或浏览器变化可能多计。应用不保存原始 IP 地址，无 Cookie。跟踪始于 2026 年 10 月；历史 CDN 请求单独展示。",
           "question": "公开分析是怎么工作的？"
@@ -641,11 +611,9 @@
         }
       ],
       "features": [
-        "项目、经历和博客部分由 MDX 渲染，带代码高亮和阅读时长",
         "公开分析仪表盘，披露方法并估算独立访客",
         "对核心英文页面进行 axe-core WCAG 2.2 AA 扫描，作为每个拉取请求的必需 CI 检查",
         "发现层：sitemap、robots.txt、Person 和 FAQPage JSON-LD、Open Graph 卡片、llms.txt",
-        "自动版本 bump，每次发布都经 Amplify 部署",
         "带限流和防滥用的追踪端点"
       ],
       "role": "构建者",
@@ -657,7 +625,6 @@
       "details": [
         "Hide Zero Cards 把 1 到十亿之间的任意整数变成一组可拖拽的卡片，每位数字一张，标注该数字的真实值。输入 5,432 会得到写着 5,000、400、30 和 2 的卡片，按数位组着色：个位到百位用红色系，千位用黄色，百万位用绿色，十亿位用蓝色。把卡片拖开，就像亲手把一个数拆成它的数位组成部分。",
         "同名交互是零开关。零的数字会变成写着 0,000 的占位卡而不是数值卡，工具栏的 Zero 按钮可以隐藏或显示这些占位卡，直观呈现「没有这个数位」和「这个数位是零」的区别。骰子按钮按可调范围随机出数，还有 Zero 专注模式，会一直重摇直到数字里包含零，让练习有的放矢。",
-        "数字形式对话框用四种方式呈现同一个数：标准式、文字式（通过手写的数字转文字转换器）、单位式（5 个千、4 个百、3 个十、2 个一）、展开式（5,000 + 400 + 30 + 2）。内置指南提供五个课堂活动和测评检查，首次访问有欢迎对话框，学生拼出第一个数字时还有庆祝 toast。",
         "用 Next.js 15、React 19、TypeScript 和 shadcn/ui 构建。拖拽是基于 Pointer Events + pointer capture 手写的 hook，而不是拖拽库，所以卡片对鼠标、触屏和触控笔的响应完全一致。全部源码在 GitHub 公开。"
       ],
       "faq": [
@@ -670,27 +637,16 @@
           "question": "学生能用多大的数字？"
         },
         {
-          "answer": "数字形式对话框用四种方式呈现同一个数：标准式 (5,432)、文字式（five thousand four hundred thirty-two，由内置转换器生成）、单位式（5 个千、4 个百、3 个十、2 个一）、展开式（5,000 + 400 + 30 + 2）。",
-          "question": "四种数字形式是什么？"
-        },
-        {
-          "answer": "拖拽基于 Pointer Events + pointer capture 实现，而不是拖拽库，所以卡片对鼠标、触屏和触控笔的响应完全一致。卡片用 CSS transform 移动，层叠顺序经计算得出。",
-          "question": "拖拽交互是怎么实现的？"
-        },
-        {
           "answer": "可以，网站在 hidezerocards.org 在线运行，全部源码在 GitHub 公开。",
           "question": "Hide Zero Cards 还能用吗？"
         }
       ],
       "features": [
-        "1 到 1,000,000,000 的数字输入，移动端数字键盘，千分位分隔符",
         "每位数字一张可拖拽卡片，标注数字真实值，按数位组着色",
         "零占位卡，带显示/隐藏开关，用于探究零的数位",
-        "Mix 按钮把卡片打散到随机位置，Reset 恢复有序布局",
         "随机出数器，范围可调，带 Zero 专注模式",
         "数字形式对话框并排展示标准式、文字式、单位式和展开式",
-        "教学指南，含五个课堂活动和测评检查",
-        "浅色/深色主题，PWA 支持，偏好本地持久化"
+        "教学指南，含五个课堂活动和测评检查"
       ],
       "imageAlt": "Hide Zero Cards 网站截图",
       "role": "构建者",
@@ -700,7 +656,6 @@
     "patternspell": {
       "description": "面向 K-3 教师的拼写规律工具包，课堂免费使用。教师可按学生管理拼写词表，按单词、发音和拼写规律组织，带大屏展示模式和文本转语音的拼写练习。",
       "details": [
-        "PatternSpell 是面向 K-3 教师的拼写规律工具包，课堂免费使用。教师用 Google 登录，按学生管理拼写词表，按发音和拼写规律组织单词，词表存在 DynamoDB，可导入导出 JSON。",
         "展示模式在大屏幕上呈现交互式规律图表：每个拼写规律一列，按频率调整大小，专为课堂智能白板投影设计，学生跟着拼写。练习模式让学生跟着文本转语音的拼写提示逐个完成词表。",
         "应用内置分析看板，展示页面浏览量、创建的词表、练习场次和练习的单词数，不用 Cookie、不存 IP 地址。",
         "PatternSpell 始于 2025 年 8 月，当时叫 Shepherd Speller，2026 年 10 月复兴期间改名，并启用新的三栏 PatternMark 徽标。用 Next.js 16、React 19、TypeScript 和 Tailwind CSS v4 构建，托管在 AWS Amplify，源码在 GitHub 公开。"
@@ -709,14 +664,6 @@
         {
           "answer": "不是。2025 年 8 月以 Shepherd Speller 之名上线，2026 年 10 月改名为 PatternSpell，新的三栏 PatternMark 徽标取代了原来的树形徽标。",
           "question": "PatternSpell 一直叫这个名字吗？"
-        },
-        {
-          "answer": "PatternSpell 不用拼写树，而是把单词按拼写规律组织成一列一列，按频率调整列宽。展示模式把这张图表投影得足够大，全班都能在智能白板上看清。",
-          "question": "什么是规律图表？"
-        },
-        {
-          "answer": "学生选老师的一份词表，跟着文本转语音的拼写提示逐个拼写，按自己的节奏完成整个词表。",
-          "question": "练习模式怎么用？"
         },
         {
           "answer": "是的，课堂使用免费。",
@@ -730,12 +677,9 @@
       "features": [
         "教师看板，按学生管理拼写词表：单词、发音、拼写规律",
         "交互式规律图表，每个拼写规律一列，按频率调整大小",
-        "大屏展示模式，可投影到课堂智能白板",
         "带文本转语音提示的拼写练习模式",
         "词表 JSON 导入导出",
-        "教师 Google OAuth 登录",
-        "带使用统计的分析看板",
-        "浅色/深色主题"
+        "教师 Google OAuth 登录"
       ],
       "imageAlt": "PatternSpell 徽标：三栏规律图案（PatternMark）",
       "role": "构建者",
@@ -743,10 +687,9 @@
       "title": "PatternSpell"
     },
     "pico-domains": {
-      "description": "超短域名的免费搜索引擎。精选 18 个 TLD 分类下可用的简短域名，把买家导向可信的市场。",
+      "description": "已停止运营的超短域名搜索引擎。它曾精选 18 个 TLD 分类下可用的简短域名，并把买家导向市场。",
       "details": [
         "pico.domains 是超短域名的免费搜索引擎，不是注册商。它追踪数亿个被认为高价值、好记的域名，精选其中可用的，把买家导向市场。服务免费，靠注册商流量的联盟佣金盈利。由两人团队打造，Donray 负责前端开发。",
-        "搜索从最多四个字符的前缀开始，可按二级域名长度、18 个 TLD 分类之一（科技、商业、国家和地区等）、TLD 长度、具体 TLD、仅英语词典词、可用性来筛选。结果可按域名、SLD 长度、价格、注册时长排序，每页 25 条，URL 可深链，带 canonical 标签和每次搜索的 SEO 元数据。",
         "每条结果都带 referral ID 链向 Dynadot，商业环节留在注册商那边。18 个 TLD 分类落地页各有独特的标题、长描述和图标。应用可安装为 PWA，运行时缓存 API 响应，小屏幕上有可折叠的筛选面板和简化表格列。",
         "用 Nuxt 3、Vue 3 和严格 TypeScript 构建，对接 Elasticsearch 支撑的 API，客户端缓存以完整查询签名为键，共享内部组件库。该服务已停止运营。"
       ],
@@ -754,10 +697,6 @@
         {
           "answer": "超短域名的免费搜索引擎（点前面不超过四个字符）。它不是注册商：精选可用的短域名，把买家导向市场。",
           "question": "pico.domains 是什么？"
-        },
-        {
-          "answer": "输入最多四个字符的前缀，再按二级域名长度、18 个 TLD 分类之一、TLD 长度、具体 TLD、仅英语词典词、可用性筛选。结果可按域名、长度、价格或注册时长排序。",
-          "question": "怎么搜索？"
         },
         {
           "answer": "联盟模式：结果链接带 referral ID 指向 Dynadot，服务从注册商流量中赚取佣金。",
@@ -773,10 +712,7 @@
         "筛选：SLD 前缀和长度、18 个 TLD 分类、TLD 长度、TLD 多选器、仅英语词典词开关、可用性开关",
         "可排序的结果表格（域名、SLD 长度、价格、注册时长），带分页",
         "市场交接：每条结果带 referral 追踪链向 Dynadot",
-        "18 个 TLD 分类落地页，各有独特标题、描述和图标",
-        "可深链的搜索，canonical URL，每次搜索独立的 SEO 标题和描述",
-        "可安装的 PWA，运行时缓存 API 响应",
-        "响应式布局，小屏幕有可折叠筛选面板"
+        "可安装的 PWA，运行时缓存 API 响应"
       ],
       "imageAlt": "pico.domains 徽标",
       "role": "前端开发",
@@ -842,7 +778,9 @@
         ]
       }
     ],
-    "title": "使用条款"
+    "title": "使用条款",
+    "metaTitle": "donray.dev 使用条款",
+    "metaDescription": "使用 donray.dev 的条款：内容归属、合理使用、免责声明和责任限制。"
   },
   "uses": {
     "description": "Donray Williams 用来构建的工具：编辑器、语言、框架和基础设施。",
@@ -946,7 +884,9 @@
       }
     ],
     "title": "工具",
-    "intro": "我构建和交付软件时顺手用的工具。"
+    "intro": "我构建和交付软件时顺手用的工具。",
+    "metaTitle": "工具：构建软件所用的工具",
+    "metaDescription": "Donray Williams 用来构建和交付软件的编辑器、语言、框架和基础设施。"
   },
   "version": {
     "title": "版本",
@@ -957,7 +897,9 @@
     "thisBuild": "当前构建",
     "latest": "最新",
     "noReleases": "未找到版本。",
-    "releaseNotesLabel": "v{version} 发布说明（在新标签页中打开）"
+    "releaseNotesLabel": "v{version} 发布说明（在新标签页中打开）",
+    "metaTitle": "版本：donray.dev 部署历史",
+    "metaDescription": "donray.dev 的发布历史，最新的部署在前，并标明当前线上版本。"
   },
   "versionReload": {
     "dismiss": "关闭",
@@ -965,16 +907,13 @@
     "reload": "重新加载"
   },
   "viewCount": {
-    "label": "{count} 次浏览"
+    "label": "自 2026 年 10 月以来 {count} 次浏览",
+    "unavailable": "浏览量不可用"
   },
   "errorToast": {
     "dismissNotification": "关闭通知",
     "networkError": "无法连接服务器，请检查网络后重试。",
-    "badRequest": "操作失败，请重试。",
-    "unauthorized": "会话已过期，请重新登录。",
-    "forbidden": "你没有权限执行此操作。",
     "notFound": "未找到，内容可能已被移动或删除。",
-    "conflict": "已存在。",
     "rateLimited": "请求过于频繁，请稍后再试。",
     "serverError": "我们这边出了点问题，正在处理。",
     "unknownError": "出了点问题，请重试。"

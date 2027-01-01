@@ -49,7 +49,10 @@ describe("sitemap.xml", () => {
   it("includes every blog post", () => {
     const urls = sitemap().map((entry) => entry.url);
     expect(urls).toContain("https://www.donray.dev/blog/review-to-learn");
-    expect(urls).toContain("https://www.donray.dev/es/blog/review-to-learn");
+    // Post bodies are English only; localized post URLs are not canonical.
+    expect(urls).not.toContain(
+      "https://www.donray.dev/es/blog/review-to-learn",
+    );
   });
 
   it("prioritizes the homepage", () => {

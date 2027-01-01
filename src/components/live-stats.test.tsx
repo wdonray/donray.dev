@@ -116,33 +116,39 @@ describe("LiveStats", () => {
     expect(screen.queryByText("Signups")).not.toBeInTheDocument();
   });
 
-  it("renders nothing when the endpoint is unavailable", async () => {
+  it("shows a stable unavailable state: the endpoint is unavailable", async () => {
     mockFetchOnce(async () => ({
       ok: false,
       json: async () => ({ ok: false }),
     }));
-    const { container } = render(<LiveStats {...PROPS} />);
+    render(<LiveStats {...PROPS} />);
     await act(async () => {});
-    expect(container).toBeEmptyDOMElement();
+    expect(
+      await screen.findByText("Live stats are unavailable right now."),
+    ).toBeVisible();
   });
 
-  it("renders nothing when the payload is malformed", async () => {
+  it("shows a stable unavailable state: the payload is malformed", async () => {
     mockFetchOnce(async () => ({
       ok: true,
       json: async () => ({ pageViews: "lots" }),
     }));
-    const { container } = render(<LiveStats {...PROPS} />);
+    render(<LiveStats {...PROPS} />);
     await act(async () => {});
-    expect(container).toBeEmptyDOMElement();
+    expect(
+      await screen.findByText("Live stats are unavailable right now."),
+    ).toBeVisible();
   });
 
-  it("renders nothing when the request fails", async () => {
+  it("shows a stable unavailable state: the request fails", async () => {
     mockFetchOnce(async () => {
       throw new Error("network down");
     });
-    const { container } = render(<LiveStats {...PROPS} />);
+    render(<LiveStats {...PROPS} />);
     await act(async () => {});
-    expect(container).toBeEmptyDOMElement();
+    expect(
+      await screen.findByText("Live stats are unavailable right now."),
+    ).toBeVisible();
   });
 
   it("does not update state after unmount", async () => {

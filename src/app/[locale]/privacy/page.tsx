@@ -3,7 +3,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
-import { routing, isAppLocale } from "@/i18n/routing";
+import { routing, isAppLocale, LOCALE_LANG } from "@/i18n/routing";
 import { localeAlternates } from "@/i18n/metadata";
 
 const CONTACT_EMAIL = "donrayxwilliams@gmail.com";
@@ -16,15 +16,32 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isAppLocale(locale)) return {};
   const t = await getTranslations({ locale, namespace: "privacy" });
+  const tm = await getTranslations({ locale, namespace: "metadata" });
   const alternates = localeAlternates("/privacy", locale);
   return {
-    title: t("title"),
-    description: t("description"),
+    title: t("metaTitle"),
+    description: t("metaDescription"),
     alternates,
     openGraph: {
-      title: t("title"),
-      description: t("description"),
+      title: t("metaTitle"),
+      description: t("metaDescription"),
       url: alternates.canonical,
+      siteName: tm("siteName"),
+      locale: LOCALE_LANG[locale],
+      images: [
+        {
+          url: "/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: tm("ogImageAlt"),
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("metaTitle"),
+      description: t("metaDescription"),
+      images: ["/og-image.png"],
     },
   };
 }
@@ -60,6 +77,7 @@ export default async function PrivacyPage({
             ),
           })}
         </p>
+        <p className="text-sm text-muted-foreground">{t("languageNote")}</p>
       </div>
       <div className="mt-10 space-y-10">
         {sections.map((section, index) => (

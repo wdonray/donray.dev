@@ -33,20 +33,14 @@ describe("getErrorMessageKey", () => {
   });
 
   it("maps Response statuses to keys", () => {
-    expect(getErrorMessageKey(new Response(null, { status: 400 }))).toBe(
-      "badRequest",
-    );
-    expect(getErrorMessageKey(new Response(null, { status: 401 }))).toBe(
-      "unauthorized",
-    );
-    expect(getErrorMessageKey(new Response(null, { status: 403 }))).toBe(
-      "forbidden",
-    );
+    // No accounts/sessions/write forms on this site: generic copy.
+    for (const status of [400, 401, 403, 409]) {
+      expect(getErrorMessageKey(new Response(null, { status }))).toBe(
+        "unknownError",
+      );
+    }
     expect(getErrorMessageKey(new Response(null, { status: 404 }))).toBe(
       "notFound",
-    );
-    expect(getErrorMessageKey(new Response(null, { status: 409 }))).toBe(
-      "conflict",
     );
     expect(getErrorMessageKey(new Response(null, { status: 429 }))).toBe(
       "rateLimited",

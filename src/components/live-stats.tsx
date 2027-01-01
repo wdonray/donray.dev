@@ -21,9 +21,9 @@ type State =
  * Small live-stats section for project pages: all-time page views and
  * true unique visitors, fetched client-side from a same-origin JSON
  * endpoint (so no CORS or ad-blocker issues, and the page builds without
- * AWS credentials). Renders nothing while loading or when stats are
- * unavailable, so the page never breaks over analytics. When the endpoint
- * also returns a signup count, a third card shows it.
+ * AWS credentials). Loading and unavailable states reserve the same space
+ * as the loaded cards, so the page does not shift when stats arrive. When
+ * the endpoint also returns a signup count, a third card shows it.
  */
 export function LiveStats({
   endpoint,
@@ -71,7 +71,26 @@ export function LiveStats({
   const tc = useTranslations("common");
   const locale = useLocale();
 
-  if (state.status !== "ready") return null;
+  if (state.status !== "ready") {
+    return (
+      <section
+        aria-labelledby="live-stats-heading"
+        aria-busy={state.status === "loading"}
+      >
+        <h2
+          id="live-stats-heading"
+          className="text-2xl font-bold tracking-tight mb-4"
+        >
+          {t("title")}
+        </h2>
+        <div className="flex min-h-36 items-center rounded-xl border p-4 text-sm text-muted-foreground">
+          <p role="status">
+            {state.status === "loading" ? t("loading") : t("unavailable")}
+          </p>
+        </div>
+      </section>
+    );
+  }
 
   const { pageViews, uniqueVisitors, signups } = state.stats;
   const showSignups = typeof signups === "number";

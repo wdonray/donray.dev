@@ -30,7 +30,7 @@ describe("Skills", () => {
     render(<Skills />);
     expect(screen.getByText("Vitest")).toBeInTheDocument();
     expect(screen.getByText("Playwright")).toBeInTheDocument();
-    expect(screen.getByText("Team Leadership")).toBeInTheDocument();
+    expect(screen.getByText("Mentorship")).toBeInTheDocument();
     expect(screen.getByText("Tailwind CSS")).toBeInTheDocument();
   });
 

@@ -36,5 +36,22 @@ describe("BlogPostPage", () => {
     expect(time).toHaveAttribute("datetime", "2026-10-04");
     // Blog bodies stay English on localized routes.
     expect(container.querySelector("article")).toHaveAttribute("lang", "en");
+    // Ending next step: keep reading another post.
+    expect(screen.getByRole("link", { name: /LDX3/ })).toBeInTheDocument();
+  });
+
+  it("hides the English note and standfirst on the English post", async () => {
+    render(
+      await BlogPostPage({
+        params: Promise.resolve({
+          locale: "en",
+          slug: "ai-code-review-less-context",
+        }),
+      }),
+    );
+    expect(screen.queryByText("Posts are written in English.")).toBeNull();
+    expect(
+      screen.queryByText(/highest-leverage change was subtraction/),
+    ).toBeNull();
   });
 });

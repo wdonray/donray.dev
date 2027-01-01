@@ -3,7 +3,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, getLocale, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
-import { Clock } from "lucide-react";
+import { ArrowRight, Clock } from "lucide-react";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import {
   getPost,
@@ -17,7 +17,7 @@ import TableOfContents from "@/components/table-of-contents";
 import { mdxComponents } from "@/components/mdx-components";
 import ViewCount from "@/components/view-count";
 import { routing, isAppLocale } from "@/i18n/routing";
-import { localeAlternates } from "@/i18n/metadata";
+import { englishAlternates } from "@/i18n/metadata";
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
@@ -34,7 +34,8 @@ export async function generateMetadata({
   if (!isAppLocale(locale)) return {};
   const post = getPost(slug);
   if (!post) return {};
-  const alternates = localeAlternates(`/blog/${post.slug}`, locale);
+  // Article bodies are English on every locale: English URL is canonical.
+  const alternates = englishAlternates(`/blog/${post.slug}`);
   return {
     title: post.title,
     description: post.excerpt,
@@ -43,6 +44,8 @@ export async function generateMetadata({
       title: post.title,
       description: post.excerpt,
       url: alternates.canonical,
+      siteName: "donray.dev",
+      locale: "en",
       type: "article",
       publishedTime: post.date,
     },
@@ -101,6 +104,9 @@ export default async function BlogPostPage({
   const mdxOptions = getMdxOptions();
   const headings = getHeadings(slug);
   const faqJsonLd = faqPageJsonLd(post);
+  const postIndex = POSTS.findIndex((p) => p.slug === post.slug);
+  const nextPost =
+    POSTS.length > 1 ? POSTS[(postIndex + 1) % POSTS.length] : undefined;
 
   return (
     <div className="max-w-3xl mx-auto px-6 lg:px-8 pt-24 pb-16">
@@ -124,10 +130,14 @@ export default async function BlogPostPage({
       >
         {t("backToBlog")}
       </Link>
-      <p className="text-sm text-muted-foreground italic">{t("englishOnly")}</p>
-      <article className="mt-8" lang={locale === "en" ? undefined : "en"}>
+      {locale !== "en" && (
+        <p className="text-sm text-muted-foreground italic">
+          {t("englishOnly")}
+        </p>
+      )}
+      <div className="mt-8">
         <header className="space-y-4">
-          <p className="flex items-center gap-3 text-sm text-muted-foreground">
+          <p className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
             <time dateTime={post.date}>
               {new Date(post.date + "T12:00:00").toLocaleDateString(
                 activeLocale,
@@ -145,18 +155,44 @@ export default async function BlogPostPage({
             </span>
             <ViewCount path={`/blog/${slug}`} />
           </p>
-          <h1 className="text-4xl font-bold tracking-tight">{post.title}</h1>
-          <p className="text-lg text-muted-foreground">{post.excerpt}</p>
+          <h1 lang="en" className="text-4xl font-bold tracking-tight">
+            {post.title}
+          </h1>
         </header>
         <TableOfContents headings={headings} />
-        <div className="mt-4">
+        <article lang="en" className="mt-4">
           <MDXRemote
             source={mdxSource}
             options={mdxOptions}
             components={mdxComponents}
           />
-        </div>
-      </article>
+        </article>
+      </div>
+      {nextPost && (
+        <nav
+          aria-label={t("keepReading")}
+          className="mt-14 border-t border-border pt-6"
+        >
+          <p className="font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase">
+            {t("keepReading")}
+          </p>
+          <Link
+            href={`/blog/${nextPost.slug}`}
+            className="mt-2 inline-flex min-h-11 items-center gap-2 text-lg font-semibold underline decoration-khaki/60 underline-offset-8 hover:decoration-khaki"
+          >
+            <span lang="en">{nextPost.title}</span>
+            <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+          </Link>
+          <p className="mt-2">
+            <Link
+              href="/#projects"
+              className="inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-4 hover:opacity-80"
+            >
+              {t("viewProjects")}
+            </Link>
+          </p>
+        </nav>
+      )}
     </div>
   );
 }

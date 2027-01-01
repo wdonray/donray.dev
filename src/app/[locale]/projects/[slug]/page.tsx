@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { getProject, PROJECTS } from "@/lib/projects";
 import { getFaqJsonLd, serializeJsonLd } from "@/lib/schema";
 import { LiveStats } from "@/components/live-stats";
-import { routing, isAppLocale } from "@/i18n/routing";
+import { routing, isAppLocale, LOCALE_LANG } from "@/i18n/routing";
 import { localeAlternates } from "@/i18n/metadata";
 
 interface PageParams {
@@ -51,8 +51,10 @@ export async function generateMetadata({
     alternates,
     openGraph: {
       title,
-      description: `${t(`${slug}.subtitle`)} ${description}`,
+      description: t(`${slug}.subtitle`),
       url: alternates.canonical,
+      siteName: "donray.dev",
+      locale: LOCALE_LANG[locale],
       type: "article",
       ...(ogImage
         ? {
@@ -68,7 +70,7 @@ export async function generateMetadata({
     twitter: {
       card: "summary_large_image",
       title,
-      description,
+      description: t(`${slug}.subtitle`),
       ...(ogImage ? { images: [ogImage] } : {}),
     },
   };

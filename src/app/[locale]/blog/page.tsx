@@ -6,7 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { ArrowRight } from "lucide-react";
 import { POSTS } from "@/lib/blog";
 import ViewCount from "@/components/view-count";
-import { routing, isAppLocale } from "@/i18n/routing";
+import { routing, isAppLocale, LOCALE_LANG } from "@/i18n/routing";
 import { localeAlternates } from "@/i18n/metadata";
 
 export async function generateMetadata({
@@ -17,15 +17,32 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isAppLocale(locale)) return {};
   const t = await getTranslations({ locale, namespace: "blog" });
+  const tm = await getTranslations({ locale, namespace: "metadata" });
   const alternates = localeAlternates("/blog", locale);
   return {
-    title: t("title"),
-    description: t("description"),
+    title: t("metaTitle"),
+    description: t("metaDescription"),
     alternates,
     openGraph: {
-      title: t("title"),
-      description: t("description"),
+      title: t("metaTitle"),
+      description: t("metaDescription"),
       url: alternates.canonical,
+      siteName: tm("siteName"),
+      locale: LOCALE_LANG[locale],
+      images: [
+        {
+          url: "/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: tm("ogImageAlt"),
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("metaTitle"),
+      description: t("metaDescription"),
+      images: ["/og-image.png"],
     },
   };
 }
@@ -48,9 +65,11 @@ export default async function BlogIndexPage({
         <div className="h-1 w-10 rounded-full bg-primary" aria-hidden="true" />
         <h1 className="text-3xl font-bold tracking-tight">{t("title")}</h1>
         <p className="text-muted-foreground">{t("description")}</p>
-        <p className="text-sm text-muted-foreground italic">
-          {t("englishOnly")}
-        </p>
+        {locale !== "en" && (
+          <p className="text-sm text-muted-foreground italic">
+            {t("englishOnly")}
+          </p>
+        )}
       </div>
       <div className="mt-10 space-y-6">
         {POSTS.map((post) => (
@@ -58,7 +77,7 @@ export default async function BlogIndexPage({
             key={post.slug}
             className="rounded-xl border bg-card p-6 shadow-sm"
           >
-            <p className="flex items-center gap-2 text-sm text-muted-foreground">
+            <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
               <span>
                 <time dateTime={post.date}>
                   {new Date(post.date + "T12:00:00").toLocaleDateString(
@@ -74,7 +93,7 @@ export default async function BlogIndexPage({
               </span>
               <ViewCount path={`/blog/${post.slug}`} />
             </p>
-            <h2 className="mt-2 text-xl font-bold tracking-tight">
+            <h2 lang="en" className="mt-2 text-xl font-bold tracking-tight">
               <Link
                 href={`/blog/${post.slug}`}
                 className="inline-flex min-h-11 items-center transition-colors hover:text-primary"
@@ -82,7 +101,9 @@ export default async function BlogIndexPage({
                 {post.title}
               </Link>
             </h2>
-            <p className="mt-2 text-sm text-muted-foreground">{post.excerpt}</p>
+            <p lang="en" className="mt-2 text-sm text-muted-foreground">
+              {post.excerpt}
+            </p>
             <Link
               href={`/blog/${post.slug}`}
               aria-label={`${t("readPost")}: ${post.title}`}

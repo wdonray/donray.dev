@@ -12,7 +12,8 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Eye, Users } from "lucide-react";
-import { routing, isAppLocale } from "@/i18n/routing";
+import { Link } from "@/i18n/navigation";
+import { routing, isAppLocale, LOCALE_LANG } from "@/i18n/routing";
 import { localeAlternates } from "@/i18n/metadata";
 
 export const dynamic = "force-dynamic";
@@ -25,15 +26,32 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isAppLocale(locale)) return {};
   const t = await getTranslations({ locale, namespace: "analytics" });
+  const tm = await getTranslations({ locale, namespace: "metadata" });
   const alternates = localeAlternates("/analytics", locale);
   return {
-    title: t("title"),
-    description: t("description"),
+    title: t("metaTitle"),
+    description: t("metaDescription"),
     alternates,
     openGraph: {
-      title: t("title"),
-      description: t("description"),
+      title: t("metaTitle"),
+      description: t("metaDescription"),
       url: alternates.canonical,
+      siteName: tm("siteName"),
+      locale: LOCALE_LANG[locale],
+      images: [
+        {
+          url: "/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: tm("ogImageAlt"),
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("metaTitle"),
+      description: t("metaDescription"),
+      images: ["/og-image.png"],
     },
   };
 }
@@ -49,10 +67,12 @@ function formatDate(isoDay: string, locale: string): string {
 
 function formatDateTime(iso: string, locale: string): string {
   return new Date(iso).toLocaleString(locale, {
+    year: "numeric",
     month: "short",
     day: "numeric",
     hour: "numeric",
     minute: "2-digit",
+    timeZoneName: "short",
   });
 }
 
@@ -64,18 +84,27 @@ function formatDateTime(iso: string, locale: string): string {
  * page-view tracking started.
  */
 const HISTORICAL_CDN_REQUESTS: {
-  month: string;
+  year: number;
+  month: number; // 1-12
   requests: number;
   partial?: boolean;
 }[] = [
-  { month: "Apr 2026", requests: 88000 },
-  { month: "May 2026", requests: 55000 },
-  { month: "Jun 2026", requests: 75000 },
-  { month: "Jul 2026", requests: 95000 },
-  { month: "Aug 2026", requests: 128000 },
-  { month: "Sep 2026", requests: 118000 },
-  { month: "Oct 2026", requests: 15000, partial: true },
+  { year: 2026, month: 4, requests: 88000 },
+  { year: 2026, month: 5, requests: 55000 },
+  { year: 2026, month: 6, requests: 75000 },
+  { year: 2026, month: 7, requests: 95000 },
+  { year: 2026, month: 8, requests: 128000 },
+  { year: 2026, month: 9, requests: 118000 },
+  { year: 2026, month: 10, requests: 15000, partial: true },
 ];
+
+function formatMonth(year: number, month: number, locale: string): string {
+  return new Date(Date.UTC(year, month - 1, 1)).toLocaleDateString(locale, {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
 
 export default async function AnalyticsPage({
   params,
@@ -89,6 +118,11 @@ export default async function AnalyticsPage({
   const t = await getTranslations("analytics");
   const activeLocale = await getLocale();
   const summary = await getAnalyticsSummary(30);
+  const daily = summary?.dailyTotals ?? [];
+  const peakDay = daily.reduce(
+    (best, d) => (best === undefined || d.views > best.views ? d : best),
+    undefined as (typeof daily)[number] | undefined,
+  );
 
   return (
     <div className="w-full max-w-4xl mx-auto px-4 md:px-8 pt-24 pb-16 space-y-8">
@@ -101,14 +135,42 @@ export default async function AnalyticsPage({
 
       {!summary ? (
         <Card>
-          <CardContent className="py-12 text-center text-muted-foreground">
-            {t("notConfigured")}
+          <CardContent className="space-y-4 py-12 text-center text-muted-foreground">
+            <p>{t("notConfigured")}</p>
+            <p className="flex flex-wrap justify-center gap-x-6">
+              <Link
+                href="/"
+                className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4 hover:opacity-80"
+              >
+                {t("goHome")}
+              </Link>
+              <Link
+                href="/blog"
+                className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4 hover:opacity-80"
+              >
+                {t("readBlog")}
+              </Link>
+            </p>
           </CardContent>
         </Card>
       ) : summary.totalViews === 0 ? (
         <Card>
-          <CardContent className="py-12 text-center text-muted-foreground">
-            {t("noViews")}
+          <CardContent className="space-y-4 py-12 text-center text-muted-foreground">
+            <p>{t("noViews")}</p>
+            <p className="flex flex-wrap justify-center gap-x-6">
+              <Link
+                href="/"
+                className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4 hover:opacity-80"
+              >
+                {t("goHome")}
+              </Link>
+              <Link
+                href="/blog"
+                className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4 hover:opacity-80"
+              >
+                {t("readBlog")}
+              </Link>
+            </p>
           </CardContent>
         </Card>
       ) : (
@@ -171,7 +233,7 @@ export default async function AnalyticsPage({
                 </CardHeader>
                 <CardContent>
                   <div
-                    className="flex items-end gap-1 h-32"
+                    className="flex items-end gap-1 h-32 border-b border-border"
                     role="img"
                     aria-label={t("chartLabel", {
                       days: summary.dailyTotals.length,
@@ -194,7 +256,7 @@ export default async function AnalyticsPage({
                           <div
                             className="w-full rounded-sm bg-primary/70 group-hover:bg-primary transition-colors"
                             style={{
-                              height: `${Math.max(4, (d.views / max) * 100)}%`,
+                              height: `${(d.views / max) * 100}%`,
                             }}
                           />
                         </div>
@@ -216,6 +278,56 @@ export default async function AnalyticsPage({
                       )}
                     </time>
                   </div>
+                  {peakDay && (
+                    <p className="mt-4 text-sm text-muted-foreground">
+                      {t("chartSummary", {
+                        total: daily
+                          .reduce((sum, d) => sum + d.views, 0)
+                          .toLocaleString(activeLocale),
+                        peakDate: formatDate(peakDay.day, activeLocale),
+                        peakViews: peakDay.views.toLocaleString(activeLocale),
+                        zeroDays: daily.filter((d) => d.views === 0).length,
+                      })}
+                    </p>
+                  )}
+                  <details className="mt-3">
+                    <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-medium text-primary underline underline-offset-4 hover:opacity-80">
+                      {t("chartTable")}
+                    </summary>
+                    <table className="mt-2 w-full text-sm">
+                      <caption className="sr-only">{t("chartTable")}</caption>
+                      <thead>
+                        <tr className="text-muted-foreground">
+                          <th
+                            scope="col"
+                            className="pb-2 pr-4 text-left font-medium"
+                          >
+                            {t("chartDate")}
+                          </th>
+                          <th
+                            scope="col"
+                            className="pb-2 text-right font-medium"
+                          >
+                            {t("pageViews")}
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {summary.dailyTotals.map((d) => (
+                          <tr key={d.day} className="border-t">
+                            <td className="py-1.5 pr-4">
+                              <time dateTime={d.day}>
+                                {formatDate(d.day, activeLocale)}
+                              </time>
+                            </td>
+                            <td className="py-1.5 text-right tabular-nums">
+                              {d.views.toLocaleString(activeLocale)}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </details>
                 </CardContent>
               </Card>
             )}
@@ -254,10 +366,17 @@ export default async function AnalyticsPage({
                       ...HISTORICAL_CDN_REQUESTS.map((m) => m.requests),
                     );
                     return HISTORICAL_CDN_REQUESTS.map((m) => (
-                      <div key={m.month} className="flex items-center gap-3">
+                      <div
+                        key={`${m.year}-${m.month}`}
+                        className="flex items-center gap-3"
+                      >
                         <span className="w-20 shrink-0 text-xs text-muted-foreground">
-                          {m.month}
-                          {m.partial ? "*" : ""}
+                          <time
+                            dateTime={`${m.year}-${String(m.month).padStart(2, "0")}`}
+                          >
+                            {formatMonth(m.year, m.month, activeLocale)}
+                            {m.partial ? "*" : ""}
+                          </time>
                         </span>
                         <div className="h-5 flex-1 overflow-hidden rounded-sm bg-muted">
                           <div

@@ -11,7 +11,7 @@ describe("Hero", () => {
     expect(screen.getByText("Engineering Manager")).toBeInTheDocument();
     expect(
       screen.getByRole("heading", {
-        name: "Player-coach frontend leadership for onboarding and billing.",
+        name: "Frontend leadership for onboarding and billing, still in the code.",
       }),
     ).toBeInTheDocument();
   });

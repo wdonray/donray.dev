@@ -20,7 +20,7 @@ describe("TermsPage", () => {
 
   it("has the expected metadata", async () => {
     const metadata = await generateMetadata({ params });
-    expect(metadata.title).toBe("Terms of Use");
+    expect(metadata.title).toBe("Terms of Use for donray.dev");
     expect(metadata.alternates?.canonical).toBe("/terms");
   });
 

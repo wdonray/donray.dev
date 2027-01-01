@@ -9,6 +9,7 @@ interface PageEntry {
   path: string;
   changeFrequency: "daily" | "weekly" | "monthly" | "yearly";
   priority: number;
+  englishOnly?: boolean;
 }
 
 /**
@@ -22,10 +23,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/analytics", changeFrequency: "daily", priority: 0.7 },
     { path: "/version", changeFrequency: "weekly", priority: 0.3 },
     { path: "/blog", changeFrequency: "weekly", priority: 0.7 },
+    // Blog post bodies are English only and the English URL is canonical,
+    // so localized post URLs stay out of the sitemap (see englishAlternates).
     ...getPosts().map((post) => ({
       path: `/blog/${post.slug}`,
       changeFrequency: "monthly" as const,
       priority: 0.6,
+      englishOnly: true,
     })),
     { path: "/uses", changeFrequency: "monthly", priority: 0.5 },
     { path: "/principles", changeFrequency: "monthly", priority: 0.5 },
@@ -39,7 +43,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   return pages.flatMap((page) =>
-    absoluteLocaleUrls(page.path, BASE_URL).map(({ url }) => ({
+    (page.englishOnly
+      ? [{ url: `${BASE_URL}${page.path}` }]
+      : absoluteLocaleUrls(page.path, BASE_URL)
+    ).map(({ url }) => ({
       url,
       lastModified: now,
       changeFrequency: page.changeFrequency,

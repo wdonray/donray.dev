@@ -51,13 +51,12 @@ export function dismissToast(id: number): void {
  * copy names the failure without jargon or raw status codes. Callers
  * translate the key with the active locale's messages.
  */
+// Only failures this site can actually produce: it has no accounts,
+// sessions, or write forms, so there is no session/permission/conflict
+// copy. Those statuses fall through to the generic message.
 export type ErrorMessageKey =
   | "networkError"
-  | "badRequest"
-  | "unauthorized"
-  | "forbidden"
   | "notFound"
-  | "conflict"
   | "rateLimited"
   | "serverError"
   | "unknownError";
@@ -68,16 +67,8 @@ export function getErrorMessageKey(error: unknown): ErrorMessageKey {
   }
   const status = getHttpStatus(error);
   switch (status) {
-    case 400:
-      return "badRequest";
-    case 401:
-      return "unauthorized";
-    case 403:
-      return "forbidden";
     case 404:
       return "notFound";
-    case 409:
-      return "conflict";
     case 429:
       return "rateLimited";
     default:

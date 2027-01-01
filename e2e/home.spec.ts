@@ -11,7 +11,7 @@ test.describe("home page", () => {
     await expect(hero.getByText("Engineering Manager")).toBeVisible();
     await expect(
       hero.getByRole("heading", {
-        name: "Player-coach frontend leadership for onboarding and billing.",
+        name: "Frontend leadership for onboarding and billing, still in the code.",
       }),
     ).toBeVisible();
     await expect(hero.getByText("18.2k")).toBeVisible();
