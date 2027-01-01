@@ -11,7 +11,6 @@ interface SocialLink {
   name: string;
   url: string;
   icon: ComponentType<{ className?: string }>;
-  ariaLabelKey?: "contactViaEmail";
   external: boolean;
 }
 
@@ -20,7 +19,6 @@ const socialLinks: SocialLink[] = [
     name: "Email",
     url: "mailto:donrayxwilliams@gmail.com",
     icon: Mail,
-    ariaLabelKey: "contactViaEmail",
     external: false,
   },
   {
@@ -113,7 +111,7 @@ export default function Footer() {
                       rel={social.external ? "noopener noreferrer" : undefined}
                       aria-label={
                         social.external
-                          ? `${social.ariaLabelKey ? t(social.ariaLabelKey) : t("visitProfile", { name: social.name })} ${tc("opensInNewTab")}`
+                          ? `${t("visitProfile", { name: social.name })} ${tc("opensInNewTab")}`
                           : t("contactViaEmail")
                       }
                     >

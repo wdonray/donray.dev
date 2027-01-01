@@ -241,6 +241,29 @@ describe("Header focus safety", () => {
       window.dispatchEvent(new Event("scroll"));
       await new Promise((r) => setTimeout(r, 50));
       expect(header.style.transform).not.toContain("-100%");
+
+      // Focus moving to another header link stays "within": still visible
+      // on further scroll down.
+      screen.getByRole("link", { name: "Blog" }).focus();
+      Object.defineProperty(window, "scrollY", {
+        value: 600,
+        writable: true,
+      });
+      window.dispatchEvent(new Event("scroll"));
+      await new Promise((r) => setTimeout(r, 50));
+      expect(header.style.transform).not.toContain("-100%");
+
+      // Focus leaving the header re-arms hide-on-scroll.
+      const outside = document.createElement("button");
+      document.body.appendChild(outside);
+      outside.focus();
+      Object.defineProperty(window, "scrollY", {
+        value: 800,
+        writable: true,
+      });
+      window.dispatchEvent(new Event("scroll"));
+      await waitFor(() => expect(header.style.transform).toContain("-100%"));
+      outside.remove();
     } finally {
       window.matchMedia = realMatchMedia;
     }

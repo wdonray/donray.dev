@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import Hero from "./hero";
 
@@ -24,6 +24,23 @@ describe("Hero", () => {
       screen.getByText("internal repos using shared frontend config"),
     ).toBeInTheDocument();
   });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it.each([
+    [new Date(2027, 0, 15), "7+ years"],
+    [new Date(2027, 5, 15), "8+ years"],
+  ])(
+    "counts full years only after the June anniversary (%s)",
+    (date, label) => {
+      vi.useFakeTimers();
+      vi.setSystemTime(date);
+      render(<Hero />);
+      expect(screen.getByText(label)).toBeInTheDocument();
+    },
+  );
 
   it("shows full years of experience since Jun 2019", () => {
     render(<Hero />);

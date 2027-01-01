@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { renderToString } from "react-dom/server";
 import GlobalError from "./global-error";
 
 vi.mock("@/lib/report-error", () => ({ reportError: vi.fn() }));
@@ -10,6 +11,19 @@ afterEach(() => {
 });
 
 describe("GlobalError", () => {
+  it("falls back to English when rendered without a window (SSR)", () => {
+    vi.stubGlobal("window", undefined);
+    try {
+      const html = renderToString(
+        <GlobalError error={new Error("boom")} reset={vi.fn()} />,
+      );
+      expect(html).toContain('lang="en"');
+      expect(html).toContain("Something went wrong");
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("offers retry and a home escape in English by default", async () => {
     const user = userEvent.setup();
     const reset = vi.fn();

@@ -476,6 +476,25 @@ describe("VersionInfo", () => {
     });
   });
 
+  it("re-polls on the interval and refreshes the checked-ago label", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(NOW);
+    const fetchMock = mockFetchResponse([releasePayload("v0.6.0")]);
+    vi.stubGlobal("fetch", fetchMock);
+    render(<VersionInfo currentVersion="0.5.0" initialReleases={[]} />);
+    await act(async () => {});
+    expect(screen.getByText(/updated now/)).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    // The 15s tick re-renders relative timestamps; after two minutes the
+    // label ages and the poll interval fires a fresh fetch.
+    await act(async () => {
+      vi.advanceTimersByTime(POLL_INTERVAL_MS);
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(screen.getByText(/Live/)).toBeInTheDocument();
+  });
+
   it("ignores a late poll failure after unmount", async () => {
     mockDateNow();
     let rejectFetch: (reason: unknown) => void = () => {};

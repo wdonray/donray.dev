@@ -55,4 +55,40 @@ describe("mdxComponents", () => {
       screen.getByRole("heading", { name: "Section" }).className,
     ).toContain("font-display");
   });
+
+  it("styles prose elements: subheading, paragraph, link, lists, quote, inline code", () => {
+    const H3 = components.h3 as React.ElementType;
+    const P = components.p as React.ElementType;
+    const A = components.a as React.ElementType;
+    const Ul = components.ul as React.ElementType;
+    const Ol = components.ol as React.ElementType;
+    const Blockquote = components.blockquote as React.ElementType;
+    const Code = components.code as React.ElementType;
+    render(
+      <div>
+        <H3 id="details">Details</H3>
+        <P>
+          Read <A href="https://example.com/docs">the docs</A> and run{" "}
+          <Code>npm test</Code>.
+        </P>
+        <Ul>
+          <li>First point</li>
+        </Ul>
+        <Ol>
+          <li>Step one</li>
+        </Ol>
+        <Blockquote>A quoted line</Blockquote>
+      </div>,
+    );
+    const subheading = screen.getByRole("heading", { name: "Details" });
+    expect(subheading).toHaveAttribute("id", "details");
+    expect(subheading.className).toContain("font-display");
+    expect(screen.getByRole("link", { name: "the docs" })).toHaveAttribute(
+      "href",
+      "https://example.com/docs",
+    );
+    expect(screen.getByText("npm test").tagName).toBe("CODE");
+    expect(screen.getAllByRole("list")).toHaveLength(2);
+    expect(screen.getByText("A quoted line").tagName).toBe("BLOCKQUOTE");
+  });
 });

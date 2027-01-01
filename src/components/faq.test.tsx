@@ -22,5 +22,9 @@ describe("Faq", () => {
     expect(panel).not.toBeNull();
     // Panels are plain content, not noisy landmark regions.
     expect(panel).not.toHaveAttribute("role");
+
+    // Clicking again closes the disclosure.
+    await user.click(buttons[0]);
+    expect(buttons[0]).toHaveAttribute("aria-expanded", "false");
   });
 });

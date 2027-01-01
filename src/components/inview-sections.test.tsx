@@ -11,6 +11,7 @@ vi.mock("framer-motion", async (importOriginal) => {
 });
 
 import Experience from "./experience";
+import Faq from "./faq";
 import Skills from "./skills";
 
 describe("Sections after scrolling into view", () => {
@@ -19,6 +20,16 @@ describe("Sections after scrolling into view", () => {
     expect(
       screen.getByRole("heading", { name: "Skills & Expertise" }),
     ).toBeInTheDocument();
+  });
+
+  it("renders Faq while in view", () => {
+    render(<Faq />);
+    expect(
+      screen.getByRole("heading", { name: "Frequently asked questions" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getAllByRole("button", { expanded: false }).length,
+    ).toBeGreaterThan(0);
   });
 
   it("renders Experience while in view", () => {
