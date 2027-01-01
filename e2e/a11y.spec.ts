@@ -2,12 +2,13 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 /**
- * Automated WCAG 2.2 AA scan of every page, powered by axe-core
+ * Automated WCAG 2.2 AA scan of the core English pages listed below,
+ * powered by axe-core. Not every page or locale is covered yet.
  * (the same engine behind Lighthouse accessibility audits).
  * Catches: missing labels, contrast failures, landmark/heading issues,
  * keyboard/focus problems, ARIA misuse, and more.
  *
- * Every page is scanned in both light and dark mode, since color
+ * Each listed page is scanned in both light and dark mode, since color
  * contrast is theme-dependent.
  */
 test.describe("accessibility", () => {

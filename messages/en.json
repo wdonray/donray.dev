@@ -1,42 +1,42 @@
 {
   "analytics": {
-    "allTimeBotsFiltered": "All time · bots filtered",
+    "allTimeBotsFiltered": "All time · known bots filtered",
     "chartLabel": "Bar chart of page views per day for the last {days} days",
     "chartPoint": "{date}: {views} views",
-    "description": "Public, privacy-respecting traffic statistics for donray.dev.",
+    "description": "Public, privacy-respecting traffic statistics for donray.dev, with estimated unique visitors and stated limits.",
     "historical": "Before tracking started",
     "historicalDescription": "CDN-request estimates from before page-view tracking existed: a different measurement, not page views, and not comparable to the tracked numbers above.",
     "historicalFootnote": "* Oct 2026 covers Oct 1–2 only. Source: AWS CloudWatch (Amplify Hosting requests), pulled Oct 2, 2026. Page-view tracking started Oct 2026.",
     "historicalTraffic": "Historical traffic (estimated)",
     "historicalTrafficDescription": "CDN requests per month: includes page loads, images, scripts, stylesheets, and bots. Not page views; approximate, for rough scale only.",
-    "intro": "Public, privacy-respecting traffic stats for donray.dev. No cookies, no raw IP addresses stored. Ever.",
+    "intro": "Public, privacy-respecting traffic stats for donray.dev. No cookies, and no raw IP addresses stored by the application. Unique visitors are estimated; the limits are stated beside the numbers.",
     "last30Days": "Last 30 days",
     "lastUpdated": "Last updated {datetime} · Tracking started October 2026",
     "learned": "What I've learned",
     "learnedCdn": "CDN requests are not page views.",
-    "learnedCdnBody": "Before real tracking existed, CloudWatch showed ~560K requests over six months. But that counts every image, script, stylesheet, and bot. Real human page loads are a fraction of that. The dashboard keeps the two measurements visibly separate because conflating them would be dishonest.",
+    "learnedCdnBody": "Before page-view tracking existed, CloudWatch showed about 560K requests over six months. But that counts every image, script, stylesheet, and bot. Human page loads are only part of that. The dashboard keeps the two measurements visibly separate because conflating them would be dishonest.",
     "learnedDescription": "Notes from running my own analytics",
     "learnedHomepage": "Almost all traffic is the homepage.",
     "learnedHomepageBody": "The per-page table above makes that plain. The site's job is to be found, read, and contacted from a single page.",
-    "learnedPrivacy": "Privacy-respecting analytics is a solved problem.",
-    "learnedPrivacyBody": "One DynamoDB table, salted daily hashes, no cookies, no raw IPs. And the dashboard still answers every question I actually have about my traffic.",
+    "learnedPrivacy": "Privacy-respecting analytics can still be useful.",
+    "learnedPrivacyBody": "One DynamoDB table, permanent salted hashes, no cookies, and no raw IP addresses stored by the application. The dashboard answers the traffic questions I check most, with its limits stated beside the numbers.",
     "methodology": "How it's measured",
     "methodologyDescription": "What these numbers are (and aren't)",
     "methodologyHistorical": "Historical estimates",
     "methodologyHistoricalBody": "are a separate, older measurement: approximate monthly CDN request counts from AWS CloudWatch, from before page-view tracking existed. They include images, scripts, stylesheets, and bots, so they are not page views and can't be compared with the tracked numbers.",
-    "methodologyNoCookies": "No cookies are set and no raw IP addresses are stored. All records are kept permanently.",
+    "methodologyNoCookies": "No cookies are set and no raw IP addresses are stored by the application. All records are kept permanently.",
     "methodologyTracked": "Tracked page views",
-    "methodologyTrackedBody": "are real page loads in a browser, recorded from October 2026. Images, scripts, and stylesheets don't count. Only the page itself. Known bots and crawlers are filtered out before counting.",
-    "methodologyUniques": "Unique visitors",
-    "methodologyUniquesBody": "are real people, counted once ever: each visit is hashed (IP + browser, salted and non-reversible) and the hash is kept in a permanent set. A visitor who returns a year later still counts once, and a visitor who reads several pages counts once. Shared networks can undercount; changing IPs can overcount. True unique counting started in October 2026; earlier visits used day-bound hashes that cannot be converted.",
+    "methodologyTrackedBody": "are counted once per page per browsing session in the browser, recorded from October 2026. Images, scripts, and stylesheets do not count, only the page itself. Known bots and crawlers are filtered out before counting.",
+    "methodologyUniques": "Estimated unique visitors",
+    "methodologyUniquesBody": "are estimated from a permanent set of salted SHA-256 hashes of IP address and browser user agent, added only after a visitor scrolls. The same hash returning later still counts once. Shared networks can undercount different people as one; a changing IP address or browser can overcount one person as several. Counting started in October 2026.",
     "noViews": "No page views recorded yet. Stats appear here once people start visiting.",
     "notConfigured": "Analytics isn't configured on this build yet. Check back soon.",
     "pageViews": "Page views",
     "perDay": "Page views per day",
     "title": "Analytics",
     "tracked": "Tracked page views",
-    "trackedDescription": "Real page loads, measured from October 2026.",
-    "uniqueVisitors": "Unique visitors"
+    "trackedDescription": "Counted once per page per browsing session, known bots filtered, from October 2026.",
+    "uniqueVisitors": "Estimated unique visitors"
   },
   "blog": {
     "backToBlog": "Back to blog",
@@ -86,7 +86,7 @@
       "intro": "I'm happily at Justworks. Not looking for a new role, but I am always up for good conversations with peers, mentees, and conference organizers. Based in the NYC metro area (ET), working hybrid.",
       "items": [
         {
-          "description": "Talking shop with other engineering managers: player-coach life, frontend leadership, growing engineers.",
+          "description": "Talking shop with other engineering managers: frontend leadership, growing engineers, and staying technical.",
           "title": "EM coffee chats"
         },
         {
@@ -94,7 +94,7 @@
           "title": "Frontend mentorship"
         },
         {
-          "description": "Talks on leading frontend teams as a player-coach.",
+          "description": "Talks on leading frontend teams while staying in the code.",
           "title": "Conference speaking"
         },
         {
@@ -271,7 +271,7 @@
       "eyebrow": "05 · Questions",
       "items": [
         {
-          "answer": "I'm a player-coach Engineering Manager leading a team of 4. I run weekly 1:1s and development plans for the team. I set technical direction, review the team's code, and still write production code myself.",
+          "answer": "I'm an Engineering Manager at Justworks leading a team of 4. I run weekly 1:1s and development plans for the team. I set technical direction, review the team's code, and still write production code myself.",
           "question": "What do you do at Justworks?"
         },
         {
@@ -279,11 +279,11 @@
           "question": "Are you open to new roles?"
         },
         {
-          "answer": "7+ years building for the web, starting at Stuller in Louisiana before moving north: Leaflink, Cyclei (founding frontend engineer), and Justworks, where I grew from Software Engineer to Senior to Engineering Manager. As a senior I built the org-wide typed fetch library and shared frontend config libraries, and helped move customer traffic from roughly half to roughly three-quarters onto the new app. Core stack is Vue, TypeScript, and Ruby on Rails, with Go, Node.js, Vitest, Playwright, and GitHub Actions in regular rotation. Very comfortable with AI tooling: Cursor and Claude Code are daily drivers, and I rolled out Claude PR review across our frontend org.",
+          "answer": "7+ years building for the web, starting in Louisiana (Gemvision, then Stuller) before moving north: Leaflink, Cyclei (founding frontend engineer), and Justworks, where I grew from Software Engineer to Senior to Engineering Manager. As a senior I built the org-wide typed fetch library and shared frontend config libraries, and helped move customer traffic from roughly half to roughly three-quarters onto the new app. Core stack is Vue, TypeScript, and Ruby on Rails, with Go, Node.js, Vitest, Playwright, and GitHub Actions in regular rotation. Very comfortable with AI tooling: Cursor and Claude Code are daily drivers, and I rolled out Claude PR review across our frontend org.",
           "question": "What's your technical background?"
         },
         {
-          "answer": "I live in New Jersey and work out of New York City (Eastern Time), hybrid.",
+          "answer": "I'm based in the NYC Metro area (Eastern Time), working hybrid.",
           "question": "Where are you based?"
         },
         {
@@ -294,8 +294,8 @@
       "title": "Frequently asked questions"
     },
     "hero": {
-      "contactMe": "Contact Me",
-      "contactViaEmail": "Contact via email",
+      "contactMe": "Email me about a conversation",
+      "contactViaEmail": "Email me about a peer, mentorship, or speaking conversation",
       "eyebrow": "Donray Williams · NYC Metro",
       "greeting": "Hi, I'm Donray",
       "headshotAlt": "Donray Williams holding his son",
@@ -321,7 +321,7 @@
       "proofLabel": "Selected proof",
       "role": "Engineering Manager",
       "valueProposition": "Player-coach frontend leadership for onboarding and billing.",
-      "viewResume": "View Resume"
+      "viewResume": "View resume"
     },
     "principlesTeaser": {
       "description": "I give the team concrete goals, good docs, and well-formed tickets. Then the work is theirs. I still review code, ship small fixes, and make their work visible so I can defend it.",
@@ -423,11 +423,11 @@
     "label": "Language"
   },
   "liveStats": {
-    "caption": "All time, from {source}.",
-    "captionWithLink": "All time, from {source}'s <link>public analytics</link>.",
+    "caption": "All time. Unique visitors are estimated; see the analytics page for limits.",
+    "captionWithLink": "All time, from {source}'s <link>public analytics</link>. Unique visitors are estimated.",
     "pageViews": "Page views",
     "title": "Live stats",
-    "uniqueVisitors": "Unique visitors",
+    "uniqueVisitors": "Estimated unique visitors",
     "signups": "Signups"
   },
   "metadata": {
@@ -440,16 +440,16 @@
     "label": "Toggle theme"
   },
   "pageViewsByPage": {
-    "description": "All time, most viewed first",
+    "description": "All time, most viewed first. Unique visitors are estimated.",
     "path": "Page",
     "title": "Page views by page",
     "views": "Page views",
-    "visitors": "Unique visitors",
-    "caption": "Page views and unique visitors by page path, most viewed first"
+    "visitors": "Estimated unique visitors",
+    "caption": "Page views and estimated unique visitors by page path, most viewed first"
   },
   "principles": {
-    "description": "Donray Williams' management principles: the rules he operates by as an engineering manager, earned from leading a team as a player-coach.",
-    "intro": "I'm an engineering manager at Justworks. I lead a team of four as a player-coach: I own frontend for onboarding and billing, I still write code, and I still review the team's code. These are the rules I actually operate by. Each one was earned the hard way.",
+    "description": "Donray Williams' management principles: the rules he operates by as an engineering manager leading a frontend team.",
+    "intro": "I'm an engineering manager at Justworks. I lead a team of four: I own frontend for onboarding and billing, I still write code, and I still review the team's code. These are the rules I actually operate by. Each one was earned the hard way.",
     "items": [
       {
         "body": [
@@ -494,8 +494,8 @@
         "title": "People grow by getting bigger work, not more advice"
       }
     ],
-    "lookingFor": "What I'm looking for",
-    "lookingForBody": "I want teams where ownership is real, the work matters to the business, and engineers are trusted with hard problems. If that sounds like your team, <link>let's talk</link>.",
+    "lookingFor": "Open to conversations",
+    "lookingForBody": "I'm happily at Justworks and not looking for a new role. I am open to peer conversations, mentorship, and speaking invitations. If one of those fits, <link>let's talk</link>.",
     "title": "How I Lead"
   },
   "privacy": {
@@ -505,7 +505,7 @@
     "sections": [
       {
         "body": [
-          "donray.dev runs its own first-party analytics. When you load a page, the site records the page path, the time of the visit, and a salted SHA-256 hash of your IP address combined with your browser's user agent string. That hash is how unique visitors are counted: it lets the site recognize a returning visitor without ever storing who they are.",
+          "donray.dev runs its own first-party analytics, started in October 2026. Page views are counted once per page per browsing session in your browser, and known bots are filtered out. When you scroll, the site also records a salted SHA-256 hash of your IP address combined with your browser's user agent string. That hash, kept in a permanent set, is how unique visitors are estimated: the same hash returning later counts once, but shared networks can undercount different people as one, and a changing IP address or browser can overcount one person as several. Historical CDN request counts from before tracking are a separate measurement, not page views.",
           "That is the full extent of it. There are no user accounts, no login, no comments, no newsletter, no contact forms, and no e-commerce. Clicking an email link opens your own mail client; the site itself collects nothing from that interaction."
         ],
         "title": "What this site collects"
@@ -518,13 +518,13 @@
       },
       {
         "body": [
-          "The analytics exist for one reason: to understand readership. The counts power the public dashboard at /analytics, which shows total page views and unique visitors per page. Nothing is collected for advertising, and nothing is sold or shared with data brokers."
+          "The analytics exist for one reason: to understand readership. The counts power the public dashboard at /analytics, which shows total page views and estimated unique visitors per page, with the limits stated beside the numbers. Nothing is collected for advertising, and nothing is sold or shared with data brokers."
         ],
         "title": "Why it is collected"
       },
       {
         "body": [
-          "Visitor hashes are kept permanently. That is what makes the unique count honest: a visitor who returns a year later still counts once, because their hash is still in the set. Page view totals are also kept permanently. If you would like your hash removed from the set, contact me at the email below and I will remove what can be identified; note that because hashes cannot be reversed, removal works best when you can describe the approximate time and pages of your visits."
+          "Visitor hashes are kept permanently in a set, which is what the estimated unique visitor count is based on: the same hash returning a year later still counts once. Page view totals are also kept permanently. If you would like your hash removed from the set, contact me at the email below and I will remove what can be identified; note that because hashes cannot be reversed, removal works best when you can describe the approximate time and pages of your visits."
         ],
         "title": "How long it is kept"
       },
@@ -617,8 +617,8 @@
       "description": "Personal portfolio site and blog. Static-first Next.js with a public, privacy-respecting analytics dashboard, accessibility enforced as a CI gate, and a full discovery layer for human visitors and AI engines.",
       "details": [
         "This site. Static-first Next.js 16 on the App Router with React 19 and TypeScript, styled with Tailwind CSS v4 and shadcn/ui, animated with Framer Motion, hosted on AWS Amplify. Project, experience, and blog sections render from MDX with syntax highlighting, heading anchor links, an automatic table of contents, and reading-time estimates.",
-        "Analytics is public and privacy-respecting: a rate-limited /api/track endpoint and an /analytics dashboard backed by DynamoDB count one page load per page per browsing session, filter bots, and estimate daily uniques with a salted SHA-256 hash of IP, user agent, and day. Raw IPs are never stored, there are no cookies, and the dashboard discloses its methodology instead of presenting estimates as exact figures.",
-        "Accessibility is a CI gate rather than an aspiration: every page is axe-core scanned against WCAG 2.2 AA on every pull request, and merging is blocked until the scan passes. The release pipeline bumps versions automatically and deploys through Amplify on every release, and a discovery layer of sitemap, robots.txt, Person and FAQPage JSON-LD, Open Graph cards, and llms.txt serves both search engines and AI crawlers."
+        "Analytics is public and privacy-respecting: a rate-limited /api/track endpoint and an /analytics dashboard backed by DynamoDB. Page views are counted once per page per browsing session in the browser, with known bots filtered. Unique visitors are estimated from a permanent set of salted SHA-256 hashes of IP address and browser user agent, added only after a visitor scrolls; shared networks can undercount, and a changing IP address or browser can overcount. Raw IP addresses are not stored by the application, there are no cookies, tracking started in October 2026, historical CDN requests are shown separately, and the dashboard states these limits beside the numbers.",
+        "Accessibility is a CI gate rather than an aspiration: the core English pages (home, blog, analytics, uses, principles, privacy, terms, version, and two project pages) are axe-core scanned against WCAG 2.2 AA in CI on every pull request, and merging is blocked until the scan passes. That coverage does not yet include every page or locale. The release pipeline bumps versions automatically and deploys through Amplify on every release, and a discovery layer of sitemap, robots.txt, Person and FAQPage JSON-LD, Open Graph cards, and llms.txt serves both search engines and AI crawlers."
       ],
       "faq": [
         {
@@ -626,18 +626,18 @@
           "question": "What is donray.dev built with?"
         },
         {
-          "answer": "A rate-limited /api/track endpoint records one page load per page per browsing session, filters bots, and stores counts in DynamoDB. Daily unique visitors are estimated with a salted SHA-256 hash of IP, user agent, and day. Raw IPs are never stored and there are no cookies.",
+          "answer": "A rate-limited /api/track endpoint records page views counted once per page per browsing session in the browser, with known bots filtered, and stores counts in DynamoDB. Unique visitors are estimated from a permanent set of salted SHA-256 hashes of IP address and browser user agent, added only after a visitor scrolls; shared networks can undercount, and a changing IP address or browser can overcount. Raw IP addresses are not stored by the application and there are no cookies. Tracking started in October 2026; historical CDN requests are shown separately.",
           "question": "How does the public analytics work?"
         },
         {
-          "answer": "Every page is scanned with axe-core against WCAG 2.2 AA on every pull request, and merging is blocked until the scan passes.",
+          "answer": "The core English pages (home, blog, analytics, uses, principles, privacy, terms, version, and two project pages) are scanned with axe-core against WCAG 2.2 AA in CI on every pull request, and merging is blocked until the scan passes. Not every page or locale is covered yet.",
           "question": "What does the accessibility CI gate check?"
         }
       ],
       "features": [
         "Project, experience, and blog sections rendered from MDX with code highlighting and reading time",
-        "Public analytics dashboard with disclosed methodology and privacy-preserving unique counting",
-        "axe-core WCAG 2.2 AA accessibility scans as a required CI check on every pull request",
+        "Public analytics dashboard with disclosed methodology and estimated unique visitors",
+        "axe-core WCAG 2.2 AA scans of core English pages as a required CI check on every pull request",
         "Discovery layer: sitemap, robots.txt, Person and FAQPage JSON-LD, Open Graph cards, llms.txt",
         "Automated version bumps with Amplify deploys on every release",
         "Rate-limited tracking endpoint with abuse protection"
@@ -881,7 +881,11 @@
         "items": [
           {
             "name": "Vue",
-            "note": "Primary framework: Justworks and this site."
+            "note": "Primary framework at Justworks."
+          },
+          {
+            "name": "Next.js / React",
+            "note": "Powers this site and my side projects."
           },
           {
             "name": "Vite",

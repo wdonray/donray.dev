@@ -16,7 +16,7 @@ test.describe("home page", () => {
     ).toBeVisible();
     await expect(hero.getByText("18.2k")).toBeVisible();
 
-    const resume = hero.getByRole("link", { name: "View Resume" });
+    const resume = hero.getByRole("link", { name: "View resume" });
     await expect(resume).toHaveAttribute(
       "href",
       "https://donray-public.s3.us-east-1.amazonaws.com/Donray+Williams+Frontend+Engineer.pdf",

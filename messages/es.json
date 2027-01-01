@@ -1,42 +1,42 @@
 {
   "analytics": {
-    "allTimeBotsFiltered": "Histórico · bots filtrados",
+    "allTimeBotsFiltered": "Histórico · bots conocidos filtrados",
     "chartLabel": "Gráfico de barras de visitas por día de los últimos {days} días",
     "chartPoint": "{date}: {views} visitas",
-    "description": "Estadísticas de tráfico públicas y respetuosas con la privacidad de donray.dev.",
+    "description": "Estadísticas públicas de tráfico de donray.dev que respetan la privacidad, con visitantes únicos estimados y límites indicados.",
     "historical": "Antes de que comenzara el seguimiento",
     "historicalDescription": "Estimaciones de solicitudes CDN de antes de que existiera el seguimiento de visitas: una medición distinta, no son visitas, y no son comparables con los números rastreados de arriba.",
     "historicalFootnote": "* Octubre de 2026 cubre solo el 1 y 2 de octubre. Fuente: AWS CloudWatch (solicitudes de Amplify Hosting), consultado el 2 de octubre de 2026. El seguimiento de visitas comenzó en octubre de 2026.",
     "historicalTraffic": "Tráfico histórico (estimado)",
     "historicalTrafficDescription": "Solicitudes CDN por mes: incluye cargas de página, imágenes, scripts, hojas de estilo y bots. No son visitas; aproximado, solo para tener una idea de la escala.",
-    "intro": "Estadísticas de tráfico públicas y respetuosas con la privacidad de donray.dev. Sin cookies, sin direcciones IP almacenadas. Nunca.",
+    "intro": "Estadísticas públicas de tráfico de donray.dev que respetan la privacidad. Sin cookies y sin direcciones IP sin procesar guardadas por la aplicación. Los visitantes únicos son estimados; los límites se indican junto a las cifras.",
     "last30Days": "Últimos 30 días",
     "lastUpdated": "Última actualización {datetime} · El seguimiento comenzó en octubre de 2026",
     "learned": "Lo que he aprendido",
     "learnedCdn": "Las solicitudes CDN no son visitas.",
-    "learnedCdnBody": "Antes de que existiera el seguimiento real, CloudWatch mostraba unas 560K solicitudes en seis meses. Pero eso cuenta cada imagen, script, hoja de estilo y bot. Las cargas reales de páginas por humanos son una fracción de eso. El panel mantiene las dos mediciones visiblemente separadas porque mezclarlas sería deshonesto.",
+    "learnedCdnBody": "Antes de que existiera el seguimiento de vistas de página, CloudWatch mostraba unas 560 mil solicitudes en seis meses. Pero eso cuenta cada imagen, script, hoja de estilos y bot. Las cargas de página de personas son solo una parte. El panel mantiene ambas mediciones visiblemente separadas porque mezclarlas sería deshonesto.",
     "learnedDescription": "Notas de ejecutar mis propias analíticas",
     "learnedHomepage": "Casi todo el tráfico es la página principal.",
     "learnedHomepageBody": "La tabla por página de arriba lo deja claro. El trabajo del sitio es que lo encuentren, lo lean y me contacten desde una sola página.",
-    "learnedPrivacy": "Las analíticas respetuosas con la privacidad son un problema resuelto.",
-    "learnedPrivacyBody": "Una tabla de DynamoDB, hashes diarios con sal, sin cookies, sin IPs. Y el panel sigue respondiendo cada pregunta que realmente tengo sobre mi tráfico.",
+    "learnedPrivacy": "La analítica que respeta la privacidad aún puede ser útil.",
+    "learnedPrivacyBody": "Una tabla de DynamoDB, hashes permanentes con sal, sin cookies y sin direcciones IP sin procesar guardadas por la aplicación. El panel responde las preguntas de tráfico que más reviso, con sus límites indicados junto a las cifras.",
     "methodology": "Cómo se mide",
     "methodologyDescription": "Qué son (y qué no son) estos números",
     "methodologyHistorical": "Estimaciones históricas",
     "methodologyHistoricalBody": "son una medición separada y más antigua: conteos mensuales aproximados de solicitudes CDN de AWS CloudWatch, de antes de que existiera el seguimiento de visitas. Incluyen imágenes, scripts, hojas de estilo y bots, así que no son visitas y no se pueden comparar con los números rastreados.",
-    "methodologyNoCookies": "No se establecen cookies ni se almacenan direcciones IP. Todos los registros se conservan permanentemente.",
+    "methodologyNoCookies": "No se establecen cookies y la aplicación no guarda direcciones IP sin procesar. Todos los registros se conservan permanentemente.",
     "methodologyTracked": "Visitas rastreadas",
-    "methodologyTrackedBody": "son cargas reales de páginas en un navegador, registradas desde octubre de 2026. Las imágenes, scripts y hojas de estilo no cuentan. Solo la página. Los bots y rastreadores conocidos se filtran antes de contar.",
-    "methodologyUniques": "Visitantes únicos",
-    "methodologyUniquesBody": "son personas reales, contadas una sola vez: cada visita se convierte en hash (IP + navegador, con sal e irreversible) y el hash se guarda en un conjunto permanente. Un visitante que regresa un año después sigue contando una vez, y un visitante que lee varias páginas cuenta una vez. Las redes compartidas pueden subcontar; las IPs cambiantes pueden sobrecontar. El conteo único real comenzó en octubre de 2026; las visitas anteriores usaban hashes diarios que no se pueden convertir.",
+    "methodologyTrackedBody": "se cuentan una vez por página y por sesión de navegación en el navegador, registrados desde octubre de 2026. Las imágenes, los scripts y las hojas de estilos no cuentan, solo la página. Los bots y rastreadores conocidos se filtran antes de contar.",
+    "methodologyUniques": "Visitantes únicos estimados",
+    "methodologyUniquesBody": "se estiman a partir de un conjunto permanente de hashes SHA-256 con sal de la dirección IP y el agente de usuario del navegador, agregados solo después de que un visitante se desplaza por la página. El mismo hash que vuelve más tarde sigue contando una vez. Las redes compartidas pueden contar a varias personas como una; una IP o un navegador que cambia puede contar a una persona como varias. El conteo empezó en octubre de 2026.",
     "noViews": "Aún no se han registrado visitas. Las estadísticas aparecen aquí cuando la gente empiece a visitar.",
     "notConfigured": "Las analíticas aún no están configuradas en esta compilación. Vuelve pronto.",
     "pageViews": "Visitas",
     "perDay": "Visitas por día",
     "title": "Analíticas",
     "tracked": "Visitas rastreadas",
-    "trackedDescription": "Cargas reales de páginas, medidas desde octubre de 2026.",
-    "uniqueVisitors": "Visitantes únicos"
+    "trackedDescription": "Contadas una vez por página y por sesión de navegación, con bots conocidos filtrados, desde octubre de 2026.",
+    "uniqueVisitors": "Visitantes únicos estimados"
   },
   "blog": {
     "backToBlog": "Volver al blog",
@@ -86,7 +86,7 @@
       "intro": "Estoy feliz en Justworks. No busco un nuevo puesto, pero siempre estoy dispuesto a tener buenas conversaciones con colegas, aprendices y organizadores de conferencias. Vivo en el área metropolitana de NYC (ET) y trabajo en modalidad híbrida.",
       "items": [
         {
-          "description": "Hablar de trabajo con otros gerentes de ingeniería: la vida de jugador-entrenador, liderazgo frontend, formar ingenieros.",
+          "description": "Hablar del oficio con otros gerentes de ingeniería: liderazgo frontend, crecimiento de ingenieros y mantenerse técnico.",
           "title": "Cafés con EMs"
         },
         {
@@ -94,7 +94,7 @@
           "title": "Mentoría frontend"
         },
         {
-          "description": "Charlas sobre liderar equipos frontend como jugador-entrenador.",
+          "description": "Charlas sobre liderar equipos frontend sin dejar el código.",
           "title": "Charlas en conferencias"
         },
         {
@@ -271,7 +271,7 @@
       "eyebrow": "05 · Preguntas",
       "items": [
         {
-          "answer": "Soy un Gerente de ingeniería jugador-entrenador que lidera un equipo de 4 personas. Realizo reuniones semanales 1:1 y planes de desarrollo para el equipo. Defino la dirección técnica, reviso el código del equipo y sigo escribiendo código de producción yo mismo.",
+          "answer": "Soy gerente de ingeniería en Justworks y lidero un equipo de 4. Hago reuniones semanales 1:1 y planes de desarrollo para el equipo. Defino la dirección técnica, reviso el código del equipo y sigo escribiendo código de producción.",
           "question": "¿Qué haces en Justworks?"
         },
         {
@@ -279,11 +279,11 @@
           "question": "¿Estás abierto a nuevos puestos?"
         },
         {
-          "answer": "Más de 7 años desarrollando para la web, empezando en Stuller en Luisiana antes de mudarme al norte: Leaflink, Cyclei (ingeniero frontend fundador) y Justworks, donde crecí de Ingeniero de software a Senior y luego a Gerente de ingeniería. Como senior construí la librería tipada de fetch de toda la organización y las librerías compartidas de configuración frontend, y ayudé a mover el tráfico de clientes de aproximadamente la mitad a aproximadamente tres cuartos hacia la nueva app. Mi stack principal es Vue, TypeScript y Ruby on Rails, con Go, Node.js, Vitest, Playwright y GitHub Actions en rotación regular. Muy cómodo con herramientas de IA: Cursor y Claude Code son mis herramientas diarias, y desplegué la revisión de PRs con Claude en toda nuestra organización frontend.",
+          "answer": "Más de 7 años creando para la web, empezando en Luisiana (Gemvision, luego Stuller) antes de mudarme al norte: Leaflink, Cyclei (ingeniero frontend fundador) y Justworks, donde crecí de ingeniero de software a senior y a gerente de ingeniería. Como senior construí la biblioteca tipada de fetch para toda la organización y las bibliotecas compartidas de configuración frontend, y ayudé a pasar el tráfico de clientes de aproximadamente la mitad a unas tres cuartas partes a la nueva aplicación. La pila principal es Vue, TypeScript y Ruby on Rails, con Go, Node.js, Vitest, Playwright y GitHub Actions en rotación regular. Muy cómodo con herramientas de IA: Cursor y Claude Code son de uso diario, y desplegué la revisión de PR con Claude en nuestra organización frontend.",
           "question": "¿Cuál es tu experiencia técnica?"
         },
         {
-          "answer": "Vivo en Nueva Jersey y trabajo desde la ciudad de Nueva York (hora del Este), en modalidad híbrida.",
+          "answer": "Estoy en el área metropolitana de Nueva York (hora del Este), trabajando en formato híbrido.",
           "question": "¿Dónde vives?"
         },
         {
@@ -294,8 +294,8 @@
       "title": "Preguntas frecuentes"
     },
     "hero": {
-      "contactMe": "Contáctame",
-      "contactViaEmail": "Contactar por correo",
+      "contactMe": "Escríbeme para conversar",
+      "contactViaEmail": "Escríbeme sobre una conversación entre pares, mentoría o una charla",
       "eyebrow": "Donray Williams · Área metropolitana de NYC",
       "greeting": "Hola, soy Donray",
       "headshotAlt": "Donray Williams sosteniendo a su hijo",
@@ -321,7 +321,7 @@
       "proofLabel": "Pruebas seleccionadas",
       "role": "Gerente de ingeniería",
       "valueProposition": "Liderazgo frontend como jugador-entrenador para onboarding y facturación.",
-      "viewResume": "Ver CV"
+      "viewResume": "Ver currículum"
     },
     "principlesTeaser": {
       "description": "Doy al equipo objetivos concretos, buena documentación y tickets bien definidos. Después, el trabajo es suyo. Sigo revisando código, entregando correcciones pequeñas y haciendo visible su trabajo para poder defenderlo.",
@@ -423,11 +423,11 @@
     "label": "Idioma"
   },
   "liveStats": {
-    "caption": "Histórico, de {source}.",
-    "captionWithLink": "Histórico, de las <link>analíticas públicas</link> de {source}.",
+    "caption": "Histórico. Los visitantes únicos son estimados; consulta los límites en la página de analítica.",
+    "captionWithLink": "Histórico, desde la <link>analítica pública</link> de {source}. Los visitantes únicos son estimados.",
     "pageViews": "Visitas",
     "title": "Estadísticas en vivo",
-    "uniqueVisitors": "Visitantes únicos",
+    "uniqueVisitors": "Visitantes únicos estimados",
     "signups": "Registros"
   },
   "metadata": {
@@ -440,16 +440,16 @@
     "label": "Cambiar tema"
   },
   "pageViewsByPage": {
-    "description": "Histórico, más vistas primero",
+    "description": "Histórico, las más vistas primero. Los visitantes únicos son estimados.",
     "path": "Página",
     "title": "Visitas por página",
     "views": "Visitas",
-    "visitors": "Visitantes únicos",
-    "caption": "Visitas y visitantes únicos por ruta de página, más vistas primero"
+    "visitors": "Visitantes únicos estimados",
+    "caption": "Vistas de página y visitantes únicos estimados por ruta, las más vistas primero"
   },
   "principles": {
-    "description": "Los principios de gestión de Donray Williams: las reglas con las que opera como gerente de ingeniería, aprendidas liderando un equipo como jugador-entrenador.",
-    "intro": "Soy gerente de ingeniería en Justworks. Lidero un equipo de cuatro como jugador-entrenador: soy dueño del frontend de onboarding y facturación, sigo escribiendo código y sigo revisando el código del equipo. Estas son las reglas con las que realmente opero. Cada una me costó aprenderla.",
+    "description": "Los principios de gestión de Donray Williams: las reglas con las que trabaja como gerente de ingeniería que lidera un equipo de frontend.",
+    "intro": "Soy gerente de ingeniería en Justworks. Lidero un equipo de cuatro: soy responsable del frontend de incorporación y facturación, sigo escribiendo código y sigo revisando el código del equipo. Estas son las reglas con las que realmente trabajo. Cada una se ganó a la mala.",
     "items": [
       {
         "body": [
@@ -494,8 +494,8 @@
         "title": "La gente crece con trabajo más grande, no con más consejos"
       }
     ],
-    "lookingFor": "Lo que busco",
-    "lookingForBody": "Quiero equipos donde la responsabilidad sea real, el trabajo importe para el negocio y se confíe a los ingenieros problemas difíciles. Si eso suena como tu equipo, <link>hablemos</link>.",
+    "lookingFor": "Abierto a conversar",
+    "lookingForBody": "Estoy contento en Justworks y no busco un nuevo puesto. Estoy abierto a conversaciones entre pares, mentoría e invitaciones a hablar. Si algo de eso encaja, <link>hablemos</link>.",
     "title": "Cómo lidero"
   },
   "privacy": {
@@ -505,7 +505,7 @@
     "sections": [
       {
         "body": [
-          "donray.dev ejecuta sus propias analíticas de primera parte. Cuando cargas una página, el sitio registra la ruta de la página, la hora de la visita y un hash SHA-256 con sal de tu dirección IP combinada con la cadena del agente de usuario de tu navegador. Ese hash es cómo se cuentan los visitantes únicos: permite reconocer a un visitante que regresa sin almacenar nunca quién es.",
+          "donray.dev ejecuta su propia analítica de primera parte, iniciada en octubre de 2026. Las vistas de página se cuentan una vez por página y por sesión de navegación en tu navegador, y los bots conocidos se filtran. Cuando te desplazas por la página, el sitio también registra un hash SHA-256 con sal de tu dirección IP combinado con el agente de usuario de tu navegador. Ese hash, guardado en un conjunto permanente, es como se estiman los visitantes únicos: el mismo hash que vuelve cuenta una vez, pero las redes compartidas pueden contar a varias personas como una, y una IP o un navegador que cambia puede contar a una persona como varias. Los conteos históricos de solicitudes CDN de antes del seguimiento son una medición separada, no vistas de página.",
           "Eso es todo. No hay cuentas de usuario, ni inicio de sesión, ni comentarios, ni boletín, ni formularios de contacto, ni comercio electrónico. Hacer clic en un enlace de correo abre tu propio cliente de correo; el sitio no recopila nada de esa interacción."
         ],
         "title": "Qué recopila este sitio"
@@ -518,13 +518,13 @@
       },
       {
         "body": [
-          "Las analíticas existen por una razón: entender la audiencia. Los conteos alimentan el panel público en /analytics, que muestra el total de visitas y visitantes únicos por página. Nada se recopila para publicidad, y nada se vende ni se comparte con corredores de datos."
+          "La analítica existe por una razón: entender la audiencia. Los conteos alimentan el panel público en /analytics, que muestra el total de vistas de página y los visitantes únicos estimados por página, con los límites indicados junto a las cifras. Nada se recopila para publicidad y nada se vende ni se comparte con intermediarios de datos."
         ],
         "title": "Por qué se recopila"
       },
       {
         "body": [
-          "Los hashes de visitantes se conservan permanentemente. Eso es lo que hace honesto el conteo único: un visitante que regresa un año después sigue contando una vez, porque su hash sigue en el conjunto. Los totales de visitas también se conservan permanentemente. Si quieres que tu hash se elimine del conjunto, contáctame al correo de abajo y eliminaré lo que se pueda identificar; nota que como los hashes no se pueden revertir, la eliminación funciona mejor cuando puedes describir el momento aproximado y las páginas de tus visitas."
+          "Los hashes de visitantes se guardan permanentemente en un conjunto, y en eso se basa el conteo estimado de visitantes únicos: el mismo hash que vuelve un año después sigue contando una vez. Los totales de vistas de página también se guardan permanentemente. Si quieres que tu hash se elimine del conjunto, escríbeme al correo de abajo y eliminaré lo que se pueda identificar; ten en cuenta que, como los hashes no se pueden revertir, la eliminación funciona mejor si puedes describir la hora aproximada y las páginas de tus visitas."
         ],
         "title": "Cuánto tiempo se conserva"
       },
@@ -617,8 +617,8 @@
       "description": "Sitio personal de portafolio y blog. Next.js estático con un panel de analíticas público y respetuoso con la privacidad, accesibilidad como compuerta de CI y una capa completa de descubrimiento para visitantes humanos y motores de IA.",
       "details": [
         "Este sitio. Next.js 16 estático con App Router, React 19 y TypeScript, estilizado con Tailwind CSS v4 y shadcn/ui, animado con Framer Motion, alojado en AWS Amplify. Las secciones de proyectos, experiencia y blog se renderizan desde MDX con resaltado de sintaxis, enlaces de ancla en encabezados, tabla de contenidos automática y estimaciones de tiempo de lectura.",
-        "Las analíticas son públicas y respetuosas con la privacidad: un endpoint /api/track con límite de tasa y un panel /analytics respaldado por DynamoDB cuentan una carga de página por página por sesión de navegación, filtran bots y estiman visitantes únicos diarios con un hash SHA-256 con sal de IP, agente de usuario y día. Las IPs nunca se almacenan, no hay cookies, y el panel divulga su metodología en lugar de presentar estimaciones como cifras exactas.",
-        "La accesibilidad es una compuerta de CI en lugar de una aspiración: cada página se escanea con axe-core contra WCAG 2.2 AA en cada pull request, y la fusión se bloquea hasta que el escaneo pasa. El pipeline de lanzamientos incrementa versiones automáticamente y despliega a través de Amplify en cada lanzamiento, y una capa de descubrimiento de sitemap, robots.txt, JSON-LD de Persona y FAQPage, tarjetas Open Graph y llms.txt sirve tanto a motores de búsqueda como a rastreadores de IA."
+        "La analítica es pública y respeta la privacidad: un endpoint /api/track con límite de velocidad y un panel /analytics respaldado por DynamoDB. Las vistas de página se cuentan una vez por página y por sesión de navegación en el navegador, con bots conocidos filtrados. Los visitantes únicos se estiman a partir de un conjunto permanente de hashes SHA-256 con sal de la dirección IP y el agente de usuario del navegador, agregados solo después de que un visitante se desplaza; las redes compartidas pueden contar de menos, y una IP o un navegador que cambia puede contar de más. La aplicación no guarda direcciones IP sin procesar, no hay cookies, el seguimiento empezó en octubre de 2026, las solicitudes CDN históricas se muestran por separado y el panel indica estos límites junto a las cifras.",
+        "La accesibilidad es una puerta de CI, no una aspiración: las páginas principales en inglés (inicio, blog, analítica, usos, principios, privacidad, términos, versión y dos páginas de proyectos) se escanean con axe-core contra WCAG 2.2 AA en CI en cada pull request, y la fusión se bloquea hasta que el escaneo pasa. Esa cobertura aún no incluye todas las páginas ni idiomas. El pipeline de lanzamiento sube versiones automáticamente y despliega mediante Amplify en cada lanzamiento, y una capa de descubrimiento de sitemap, robots.txt, JSON-LD de Person y FAQPage, tarjetas Open Graph y llms.txt sirve tanto a buscadores como a rastreadores de IA."
       ],
       "faq": [
         {
@@ -626,18 +626,18 @@
           "question": "¿Con qué está construido donray.dev?"
         },
         {
-          "answer": "Un endpoint /api/track con límite de tasa registra una carga de página por página por sesión de navegación, filtra bots y almacena conteos en DynamoDB. Los visitantes únicos diarios se estiman con un hash SHA-256 con sal de IP, agente de usuario y día. Las IPs nunca se almacenan y no hay cookies.",
+          "answer": "Un endpoint /api/track con límite de velocidad registra vistas de página contadas una vez por página y por sesión de navegación en el navegador, con bots conocidos filtrados, y guarda los conteos en DynamoDB. Los visitantes únicos se estiman a partir de un conjunto permanente de hashes SHA-256 con sal de la dirección IP y el agente de usuario del navegador, agregados solo después de que un visitante se desplaza; las redes compartidas pueden contar de menos, y una IP o un navegador que cambia puede contar de más. La aplicación no guarda direcciones IP sin procesar y no hay cookies. El seguimiento empezó en octubre de 2026; las solicitudes CDN históricas se muestran por separado.",
           "question": "¿Cómo funcionan las analíticas públicas?"
         },
         {
-          "answer": "Cada página se escanea con axe-core contra WCAG 2.2 AA en cada pull request, y la fusión se bloquea hasta que el escaneo pasa.",
+          "answer": "Las páginas principales en inglés (inicio, blog, analítica, usos, principios, privacidad, términos, versión y dos páginas de proyectos) se escanean con axe-core contra WCAG 2.2 AA en CI en cada pull request, y la fusión se bloquea hasta que el escaneo pasa. Aún no están cubiertas todas las páginas ni idiomas.",
           "question": "¿Qué verifica la compuerta de accesibilidad de CI?"
         }
       ],
       "features": [
         "Secciones de proyectos, experiencia y blog renderizadas desde MDX con resaltado de código y tiempo de lectura",
-        "Panel de analíticas público con metodología divulgada y conteo único que preserva la privacidad",
-        "Escaneos de accesibilidad axe-core WCAG 2.2 AA como verificación requerida de CI en cada pull request",
+        "Panel público de analítica con metodología divulgada y visitantes únicos estimados",
+        "Escaneos axe-core WCAG 2.2 AA de las páginas principales en inglés como verificación de CI obligatoria en cada pull request",
         "Capa de descubrimiento: sitemap, robots.txt, JSON-LD de Persona y FAQPage, tarjetas Open Graph, llms.txt",
         "Incrementos de versión automatizados con despliegues de Amplify en cada lanzamiento",
         "Endpoint de seguimiento con límite de tasa y protección contra abuso"
@@ -881,7 +881,11 @@
         "items": [
           {
             "name": "Vue",
-            "note": "Framework principal: Justworks y este sitio."
+            "note": "Framework principal en Justworks."
+          },
+          {
+            "name": "Next.js / React",
+            "note": "Impulsa este sitio y mis proyectos secundarios."
           },
           {
             "name": "Vite",

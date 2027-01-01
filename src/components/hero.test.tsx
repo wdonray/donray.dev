@@ -25,15 +25,16 @@ describe("Hero", () => {
     ).toBeInTheDocument();
   });
 
-  it("shows years of experience since 2019", () => {
+  it("shows full years of experience since Jun 2019", () => {
     render(<Hero />);
-    const years = new Date().getFullYear() - 2019;
+    const now = new Date();
+    const years = now.getFullYear() - 2019 - (now.getMonth() < 5 ? 1 : 0);
     expect(screen.getByText(`${years}+ years`)).toBeInTheDocument();
   });
 
   it("links to the hosted resume PDF", () => {
     render(<Hero />);
-    const resume = screen.getByRole("link", { name: "View Resume" });
+    const resume = screen.getByRole("link", { name: "View resume" });
     expect(resume).toHaveAttribute(
       "href",
       "https://donray-public.s3.us-east-1.amazonaws.com/Donray+Williams+Frontend+Engineer.pdf",
@@ -44,7 +45,9 @@ describe("Hero", () => {
 
   it("links to contact via email", () => {
     render(<Hero />);
-    const contact = screen.getByRole("link", { name: "Contact via email" });
+    const contact = screen.getByRole("link", {
+      name: /email me about a peer, mentorship, or speaking conversation/i,
+    });
     expect(contact).toHaveAttribute("href", "mailto:donrayxwilliams@gmail.com");
   });
 

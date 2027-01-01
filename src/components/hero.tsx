@@ -15,7 +15,10 @@ interface ProofItem {
 
 export default function Hero() {
   const t = useTranslations("home.hero");
-  const yearsSince2019 = new Date().getFullYear() - 2019;
+  // Full years since career start (Jun 2019), so Jan 2027 reads 7+, not 8+.
+  const now = new Date();
+  const yearsSince2019 =
+    now.getFullYear() - 2019 - (now.getMonth() < 5 ? 1 : 0);
   const proof = t.raw("proof") as ProofItem[];
 
   return (

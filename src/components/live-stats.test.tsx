@@ -76,7 +76,9 @@ describe("LiveStats", () => {
 
     expect(await screen.findByText("1,234")).toBeVisible();
     expect(
-      screen.getByText("All time, from patternspell.org.", { exact: false }),
+      screen.getByText("All time. Unique visitors are estimated", {
+        exact: false,
+      }),
     ).toBeVisible();
     expect(
       screen.queryByRole("link", { name: "public analytics" }),

@@ -1,42 +1,42 @@
 {
   "analytics": {
-    "allTimeBotsFiltered": "Buong panahon · tinanggal ang mga bot",
+    "allTimeBotsFiltered": "Lahat ng panahon · na-filter ang mga kilalang bot",
     "chartLabel": "Bar chart ng page views bawat araw sa huling {days} araw",
     "chartPoint": "{date}: {views} na view",
-    "description": "Pampubliko, privacy-respecting na estadistika ng trapiko para sa donray.dev.",
+    "description": "Pampublikong stats ng trapiko ng donray.dev na gumagalang sa privacy, may tinantyang mga natatanging bisita at nakasaad na mga limitasyon.",
     "historical": "Bago pa nagsimula ang tracking",
     "historicalDescription": "Tantiyang CDN-request mula bago pa nagkaroon ng page-view tracking: ibang sukat, hindi page views, at hindi maihahambing sa tracked numbers sa itaas.",
     "historicalFootnote": "* Ang Okt 2026 ay Okt 1–2 lamang. Pinagmulan: AWS CloudWatch (Amplify Hosting requests), kinuha Okt 2, 2026. Nagsimula ang page-view tracking noong Okt 2026.",
     "historicalTraffic": "Makalumang trapiko (tantiya)",
     "historicalTrafficDescription": "CDN requests bawat buwan: kasama ang page loads, images, scripts, stylesheets, at bots. Hindi page views; tinataya lamang, para sa pangkalahatang sukatan.",
-    "intro": "Pampubliko, privacy-respecting na traffic stats para sa donray.dev. Walang cookies, walang raw IP addresses na iniimbak. Kailanman.",
+    "intro": "Pampublikong stats ng trapiko ng donray.dev na gumagalang sa privacy. Walang cookies, at walang raw na IP address na iniimbak ang application. Tinatantya ang mga natatanging bisita; nakasaad ang mga limitasyon katabi ng mga numero.",
     "last30Days": "Huling 30 araw",
     "lastUpdated": "Huling na-update {datetime} · Nagsimula ang tracking Oktubre 2026",
     "learned": "Mga natutunan ko",
     "learnedCdn": "Hindi page views ang CDN requests.",
-    "learnedCdnBody": "Bago pa nagkaroon ng tunay na tracking, nagpakita ang CloudWatch ng ~560K requests sa anim na buwan. Pero binibilang nito ang bawat image, script, stylesheet, at bot. Maliit na bahagi lamang nito ang tunay na page loads ng tao. Hiwalay na hiwalay ang dalawang sukat sa dashboard dahil hindi magiging tapat ang paghahalo sa kanila.",
+    "learnedCdnBody": "Bago pa ang page-view tracking, nagpakita ang CloudWatch ng humigit-kumulang 560K na request sa loob ng anim na buwan. Pero binibilang niyon ang bawat larawan, script, stylesheet, at bot. Bahagi lamang niyon ang page load ng tao. Pinaghihiwalay ng dashboard ang dalawang sukat dahil hindi tapat na paghaluin ang mga ito.",
     "learnedDescription": "Mga tala mula sa pagpapatakbo ng sarili kong analytics",
     "learnedHomepage": "Halos lahat ng trapiko ay sa homepage.",
     "learnedHomepageBody": "Malinaw iyan sa per-page table sa itaas. Ang trabaho ng site ay mahahanap, mabasa, at mapag-ugnayan mula sa isang pahina.",
-    "learnedPrivacy": "Lutas na problema ang privacy-respecting analytics.",
-    "learnedPrivacyBody": "Isang DynamoDB table, salted daily hashes, walang cookies, walang raw IPs. At sinasagot pa rin ng dashboard ang bawat tanong ko tungkol sa trapiko ko.",
+    "learnedPrivacy": "Maaari pa ring maging kapaki-pakinabang ang analytics na gumagalang sa privacy.",
+    "learnedPrivacyBody": "Isang DynamoDB table, permanenteng salted hash, walang cookies, at walang raw na IP address na iniimbak ang application. Sinasagot ng dashboard ang mga tanong sa trapiko na madalas kong tinitingnan, at nakasaad ang mga limitasyon katabi ng mga numero.",
     "methodology": "Paano ito sinusukat",
     "methodologyDescription": "Kung ano ang mga numerong ito (at hindi)",
     "methodologyHistorical": "Makalumang tantiya",
     "methodologyHistoricalBody": "ay hiwalay, mas lumang sukat: tinatayang buwanang bilang ng CDN request mula sa AWS CloudWatch, mula bago pa nagkaroon ng page-view tracking. Kasama nito ang images, scripts, stylesheets, at bots, kaya hindi ito page views at hindi maihahambing sa tracked numbers.",
-    "methodologyNoCookies": "Walang cookies na inilalagay at walang raw IP addresses na iniimbak. Lahat ng tala ay pinananatili nang permanente.",
+    "methodologyNoCookies": "Walang cookies na itinatakda at hindi iniimbak ng application ang raw na IP address. Permanenteng iniimbak ang lahat ng record.",
     "methodologyTracked": "Mga naitalang page view",
-    "methodologyTrackedBody": "ay tunay na page loads sa browser, naitala mula Oktubre 2026. Hindi binibilang ang images, scripts, at stylesheets. Ang pahina lang. Tinatanggal ang kilalang bots at crawlers bago bilangin.",
-    "methodologyUniques": "Mga natatanging bisita",
-    "methodologyUniquesBody": "ay tunay na mga tao, binibilang nang isang beses lang: ang bawat pagbisita ay hina-hash (IP + browser, salted at hindi mababaligtad) at ang hash ay pinananatili sa permanenteng set. Ang bisitang babalik makalipas ang isang taon ay binibilang pa ring isang beses, at ang bisitang nagbasa ng maraming pahina ay binibilang nang isang beses. Maaaring kulangin ang bilang sa shared networks; maaaring sumobra sa nagbabagong IPs. Nagsimula ang tunay na unique counting noong Oktubre 2026; ang mas maagang pagbisita ay gumamit ng day-bound hashes na hindi na mababago.",
+    "methodologyTrackedBody": "binibilang nang isang beses bawat page bawat browsing session sa browser, naitala mula Oktubre 2026. Hindi binibilang ang mga larawan, script, at stylesheet, ang page lang mismo. Sinasala ang mga kilalang bot at crawler bago bilangin.",
+    "methodologyUniques": "Tinantyang mga natatanging bisita",
+    "methodologyUniquesBody": "tinatantya mula sa permanenteng set ng salted SHA-256 hash ng IP address at browser user agent, idinaragdag lang pagkatapos mag-scroll ang bisita. Ang parehong hash na bumalik ay isang beses pa rin binibilang. Maaaring kulang ang bilang sa shared network dahil maraming tao ang nagiging isa; maaaring sumobra kapag nagbago ang IP address o browser dahil isang tao ang nagiging ilan. Nagsimula ang pagbilang noong Oktubre 2026.",
     "noViews": "Wala pang naitalang page views. Lalabas dito ang stats kapag may bumisita na.",
     "notConfigured": "Hindi pa naka-configure ang analytics sa build na ito. Bumalik ka na lang.",
     "pageViews": "Mga page view",
     "perDay": "Page views bawat araw",
     "title": "Analitika",
     "tracked": "Mga naitalang page view",
-    "trackedDescription": "Tunay na page loads, sinusukat mula Oktubre 2026.",
-    "uniqueVisitors": "Mga natatanging bisita"
+    "trackedDescription": "Binibilang nang isang beses bawat page bawat browsing session, na-filter ang mga kilalang bot, mula Oktubre 2026.",
+    "uniqueVisitors": "Tinantyang mga natatanging bisita"
   },
   "blog": {
     "backToBlog": "Bumalik sa blog",
@@ -86,7 +86,7 @@
       "intro": "Masaya ako sa Justworks. Hindi ako naghahanap ng bagong role, pero lagi akong bukas sa magagandang usapan kasama ang mga kapwa ko, mentees, at conference organizers. Nasa NYC metro area (ET), hybrid ang trabaho.",
       "items": [
         {
-          "description": "Pakikipagkuwentuhan sa ibang engineering managers: player-coach life, frontend leadership, pagpapalago ng engineers.",
+          "description": "Pakikipag-usap sa ibang engineering managers: frontend leadership, pagpapalago ng engineers, at pananatiling technical.",
           "title": "EM coffee chats"
         },
         {
@@ -94,7 +94,7 @@
           "title": "Frontend mentorship"
         },
         {
-          "description": "Mga talk tungkol sa pamumuno sa frontend teams bilang player-coach.",
+          "description": "Mga talk tungkol sa pamumuno ng frontend teams habang nananatili sa code.",
           "title": "Conference speaking"
         },
         {
@@ -271,7 +271,7 @@
       "eyebrow": "05 · Mga tanong",
       "items": [
         {
-          "answer": "Isa akong player-coach Engineering Manager na namumuno sa team ng 4. Nagsasagawa ako ng lingguhang 1:1 at development plans para sa team. Ako ang nagtatakda ng technical direction, nagre-review ng code ng team, at nagsusulat pa rin ng production code.",
+          "answer": "Engineering Manager ako sa Justworks at namumuno ng team na 4. Nagpapatakbo ako ng lingguhang 1:1 at development plans para sa team. Ako ang nagtatakda ng technical direction, nagre-review ng code ng team, at nagsusulat pa rin ng production code.",
           "question": "Ano ang ginagawa mo sa Justworks?"
         },
         {
@@ -279,11 +279,11 @@
           "question": "Bukas ka ba sa mga bagong role?"
         },
         {
-          "answer": "7+ taon sa pagbuo para sa web, nagsimula sa Stuller sa Louisiana bago lumipat pahilaga: Leaflink, Cyclei (founding frontend engineer), at Justworks, kung saan lumaki ako mula Software Engineer hanggang Senior hanggang Engineering Manager. Bilang senior, binuo ko ang org-wide typed fetch library at shared frontend config libraries, at tumulong akong ilipat ang customer traffic mula halos kalahati hanggang halos tatlong-kapat sa bagong app. Pangunahing stack ay Vue, TypeScript, at Ruby on Rails, kasama ang Go, Node.js, Vitest, Playwright, at GitHub Actions sa regular na paggamit. Komportableng-komportable sa AI tooling: daily drivers ang Cursor at Claude Code, at ako ang nag-rollout ng Claude PR review sa buong frontend org namin.",
+          "answer": "7+ taon na gumagawa para sa web, nagsimula sa Louisiana (Gemvision, pagkatapos Stuller) bago lumipat sa hilaga: Leaflink, Cyclei (founding frontend engineer), at Justworks, kung saan lumago ako mula Software Engineer hanggang Senior hanggang Engineering Manager. Bilang senior, ginawa ko ang org-wide typed fetch library at shared frontend config libraries, at tumulong na ilipat ang customer traffic mula humigit-kumulang kalahati hanggang tatlong-kapat patungo sa bagong app. Core stack ang Vue, TypeScript, at Ruby on Rails, kasama ang Go, Node.js, Vitest, Playwright, at GitHub Actions sa regular na rotation. Komportable sa AI tooling: araw-araw kong gamit ang Cursor at Claude Code, at inilunsad ko ang Claude PR review sa aming frontend org.",
           "question": "Ano ang technical background mo?"
         },
         {
-          "answer": "Nakatira ako sa New Jersey at nagtatrabaho sa New York City (Eastern Time), hybrid.",
+          "answer": "Nasa NYC Metro area ako (Eastern Time), hybrid ang trabaho.",
           "question": "Saan ka nakabase?"
         },
         {
@@ -294,8 +294,8 @@
       "title": "Mga madalas itanong"
     },
     "hero": {
-      "contactMe": "Makipag-ugnayan",
-      "contactViaEmail": "Makipag-ugnayan sa pamamagitan ng email",
+      "contactMe": "Mag-email tungkol sa pag-uusap",
+      "contactViaEmail": "Mag-email tungkol sa peer, mentorship, o speaking conversation",
       "eyebrow": "Donray Williams · NYC Metro",
       "greeting": "Hi, ako si Donray",
       "headshotAlt": "Si Donray Williams na karga ang kanyang anak",
@@ -321,7 +321,7 @@
       "proofLabel": "Piling patunay",
       "role": "Engineering Manager",
       "valueProposition": "Player-coach na pamumuno sa frontend para sa onboarding at billing.",
-      "viewResume": "Tingnan ang Resume"
+      "viewResume": "Tingnan ang resume"
     },
     "principlesTeaser": {
       "description": "Binibigyan ko ang team ng konkretong goals, maayos na docs, at well-formed tickets. Pagkatapos, kanila na ang trabaho. Nire-review ko pa rin ang code, nagshi-ship ng maliliit na fix, at ginagawang visible ang trabaho nila para maipagtanggol ko ito.",
@@ -423,11 +423,11 @@
     "label": "Wika"
   },
   "liveStats": {
-    "caption": "Buong panahon, mula sa {source}.",
-    "captionWithLink": "Buong panahon, mula sa <link>pampublikong analytics</link> ng {source}.",
+    "caption": "Lahat ng panahon. Tinatantya ang mga natatanging bisita; tingnan ang mga limitasyon sa analytics page.",
+    "captionWithLink": "Lahat ng panahon, mula sa <link>pampublikong analytics</link> ng {source}. Tinatantya ang mga natatanging bisita.",
     "pageViews": "Mga page view",
     "title": "Live na stats",
-    "uniqueVisitors": "Mga natatanging bisita",
+    "uniqueVisitors": "Tinantyang mga natatanging bisita",
     "signups": "Mga nag-sign up"
   },
   "metadata": {
@@ -440,16 +440,16 @@
     "label": "I-toggle ang theme"
   },
   "pageViewsByPage": {
-    "description": "Buong panahon, pinakamaraming views muna",
+    "description": "Lahat ng panahon, pinakamaraming views muna. Tinatantya ang mga natatanging bisita.",
     "path": "Pahina",
     "title": "Page views bawat page",
     "views": "Mga page view",
-    "visitors": "Mga natatanging bisita",
-    "caption": "Page views at unique visitors bawat page path, pinakamaraming views muna"
+    "visitors": "Tinantyang mga natatanging bisita",
+    "caption": "Page views at tinantyang mga natatanging bisita ayon sa page path, pinakamaraming views muna"
   },
   "principles": {
-    "description": "Ang management principles ni Donray Williams: ang mga patakarang sinusunod niya bilang engineering manager, na pinanday mula sa pamumuno sa team bilang player-coach.",
-    "intro": "Isa akong engineering manager sa Justworks. Namumuno ako sa team ng apat bilang player-coach: ako ang may-ari ng frontend para sa onboarding at billing, nagsusulat pa rin ako ng code, at nagre-review pa rin ako ng code ng team. Ito ang mga patakarang talagang sinusunod ko. Bawat isa ay pinaghirapan kong matutunan.",
+    "description": "Mga prinsipyo sa pamamahala ni Donray Williams: ang mga patakarang sinusunod niya bilang engineering manager na namumuno sa frontend team.",
+    "intro": "Engineering manager ako sa Justworks. Namumuno ako ng team na apat: ako ang may hawak ng frontend para sa onboarding at billing, nagsusulat pa rin ako ng code, at nire-review ko pa rin ang code ng team. Ito ang mga patakarang tunay kong sinusunod. Bawat isa ay pinaghirapan.",
     "items": [
       {
         "body": [
@@ -494,8 +494,8 @@
         "title": "Lumalaki ang mga tao sa mas malaking trabaho, hindi sa mas maraming payo"
       }
     ],
-    "lookingFor": "Ang hinahanap ko",
-    "lookingForBody": "Gusto ko ng teams kung saan totoo ang ownership, mahalaga sa negosyo ang trabaho, at pinagkakatiwalaan ang engineers sa mahihirap na problema. Kung ganyan ang team mo, <link>mag-usap tayo</link>.",
+    "lookingFor": "Bukas sa mga pag-uusap",
+    "lookingForBody": "Masaya ako sa Justworks at hindi naghahanap ng bagong role. Bukas ako sa peer conversations, mentorship, at speaking invitations. Kung akma ang isa sa mga iyon, <link>mag-usap tayo</link>.",
     "title": "Paano Ako Namumuno"
   },
   "privacy": {
@@ -505,7 +505,7 @@
     "sections": [
       {
         "body": [
-          "Nagpapatakbo ang donray.dev ng sarili nitong first-party analytics. Kapag nag-load ka ng pahina, itinatala ng site ang page path, ang oras ng pagbisita, at isang salted SHA-256 hash ng IP address mo kasama ang user agent string ng browser mo. Ganito binibilang ang unique visitors: nakikilala nito ang bumabalik na bisita nang hindi kailanman iniimbak kung sino sila.",
+          "May sariling first-party analytics ang donray.dev, nagsimula noong Oktubre 2026. Binibilang ang page views nang isang beses bawat page bawat browsing session sa iyong browser, at sinasala ang mga kilalang bot. Kapag nag-scroll ka, itinatala rin ng site ang salted SHA-256 hash ng iyong IP address kasama ang user agent string ng browser mo. Ang hash na iyon, na nasa permanenteng set, ang batayan ng pagtantya sa mga natatanging bisita: isang beses binibilang ang parehong hash na bumalik, pero maaaring kulang ang bilang sa shared network at sumobra kapag nagbago ang IP address o browser. Hiwalay na sukat ang historical na bilang ng CDN request bago ang tracking, hindi ito page views.",
           "Iyan ang buong saklaw nito. Walang user accounts, walang login, walang comments, walang newsletter, walang contact forms, at walang e-commerce. Ang pag-click sa email link ay nagbubukas ng sarili mong mail client; walang kinokolekta ang site mula sa interaksyong iyon."
         ],
         "title": "Ano ang kinokolekta ng site na ito"
@@ -518,13 +518,13 @@
       },
       {
         "body": [
-          "Ang analytics ay umiiral para sa isang dahilan: maunawaan ang readership. Ang mga bilang ang nagpapagana sa pampublikong dashboard sa /analytics, na nagpapakita ng kabuuang page views at unique visitors bawat page. Walang kinokolekta para sa advertising, at walang ibinebenta o ibinabahagi sa data brokers."
+          "Iisa ang dahilan ng analytics: maunawaan ang mga mambabasa. Pinapagana ng mga bilang ang pampublikong dashboard sa /analytics, na nagpapakita ng kabuuang page views at tinantyang mga natatanging bisita bawat page, at nakasaad ang mga limitasyon katabi ng mga numero. Walang kinokolekta para sa advertising, at walang ibinebenta o ibinabahagi sa data brokers."
         ],
         "title": "Bakit ito kinokolekta"
       },
       {
         "body": [
-          "Ang visitor hashes ay pinananatili nang permanente. Iyan ang nagpapakatotoo sa unique count: ang bisitang babalik makalipas ang isang taon ay binibilang pa ring isang beses, dahil nasa set pa rin ang hash nila. Ang kabuuang page views ay pinananatili rin nang permanente. Kung gusto mong tanggalin ang hash mo sa set, makipag-ugnayan sa akin sa email sa ibaba at tatanggalin ko ang matutukoy; tandaan na dahil hindi mababaligtad ang hashes, pinakamabisang gumagana ang pagtanggal kapag mailalarawan mo ang tinatayang oras at mga pahinang binisita mo."
+          "Permanenteng iniimbak ang visitor hash sa isang set, at iyon ang batayan ng tinantyang bilang ng mga natatanging bisita: isang beses pa rin binibilang ang parehong hash na bumalik pagkalipas ng isang taon. Permanenteng iniimbak din ang kabuuang page views. Kung gusto mong alisin ang hash mo sa set, mag-email sa akin sa ibaba at aalisin ko ang makikilala; tandaan na dahil hindi nababaligtad ang hash, pinakamainam ang pag-alis kung mailalarawan mo ang tinantyang oras at mga page ng pagbisita mo."
         ],
         "title": "Gaano katagal ito itinatago"
       },
@@ -617,8 +617,8 @@
       "description": "Personal portfolio site at blog. Static-first Next.js na may pampubliko, privacy-respecting analytics dashboard, accessibility na ipinatutupad bilang CI gate, at buong discovery layer para sa human visitors at AI engines.",
       "details": [
         "Ang site na ito. Static-first Next.js 16 sa App Router na may React 19 at TypeScript, naka-style sa Tailwind CSS v4 at shadcn/ui, animated sa Framer Motion, naka-host sa AWS Amplify. Ang project, experience, at blog sections ay naka-render mula sa MDX na may syntax highlighting, heading anchor links, automatic table of contents, at reading-time estimates.",
-        "Pampubliko at privacy-respecting ang analytics: isang rate-limited /api/track endpoint at /analytics dashboard na sinusuportahan ng DynamoDB ay nagbibilang ng isang page load bawat page bawat browsing session, nagfi-filter ng bots, at nagtatantiya ng daily uniques gamit ang salted SHA-256 hash ng IP, user agent, at day. Hindi kailanman iniimbak ang raw IPs, walang cookies, at idinidisklos ng dashboard ang methodology nito sa halip na ipakita ang mga tantiya bilang eksaktong numero.",
-        "Ang accessibility ay isang CI gate sa halip na pangarap: bawat page ay naka-axe-core scan laban sa WCAG 2.2 AA sa bawat pull request, at naka-block ang merging hanggang pumasa ang scan. Ang release pipeline ay awtomatikong nagba-bump ng versions at nagde-deploy sa pamamagitan ng Amplify sa bawat release, at ang discovery layer ng sitemap, robots.txt, Person at FAQPage JSON-LD, Open Graph cards, at llms.txt ay nagsisilbi sa search engines at AI crawlers."
+        "Pampubliko at gumagalang sa privacy ang analytics: isang rate-limited na /api/track endpoint at /analytics dashboard na sinusuportahan ng DynamoDB. Binibilang ang page views nang isang beses bawat page bawat browsing session sa browser, at sinasala ang mga kilalang bot. Tinatantya ang mga natatanging bisita mula sa permanenteng set ng salted SHA-256 hash ng IP address at browser user agent, idinaragdag lang pagkatapos mag-scroll ang bisita; maaaring kulang ang bilang sa shared network, at sumobra kapag nagbago ang IP address o browser. Hindi iniimbak ng application ang raw na IP address, walang cookies, nagsimula ang tracking noong Oktubre 2026, hiwalay na ipinapakita ang historical na CDN request, at nakasaad sa dashboard ang mga limitasyong ito katabi ng mga numero.",
+        "CI gate ang accessibility, hindi lang aspirasyon: ang core English pages (home, blog, analytics, uses, principles, privacy, terms, version, at dalawang project page) ay ini-scan ng axe-core laban sa WCAG 2.2 AA sa CI sa bawat pull request, at hinaharang ang merge hanggang pumasa ang scan. Hindi pa saklaw niyon ang bawat page o locale. Awtomatikong nagba-bump ng version ang release pipeline at nagde-deploy sa Amplify sa bawat release, at ang discovery layer ng sitemap, robots.txt, Person at FAQPage JSON-LD, Open Graph cards, at llms.txt ay para sa search engines at AI crawlers."
       ],
       "faq": [
         {
@@ -626,18 +626,18 @@
           "question": "Saan binuo ang donray.dev?"
         },
         {
-          "answer": "Ang rate-limited /api/track endpoint ay nagtatala ng isang page load bawat page bawat browsing session, nagfi-filter ng bots, at nag-iimbak ng counts sa DynamoDB. Ang daily unique visitors ay tinatantiya gamit ang salted SHA-256 hash ng IP, user agent, at day. Hindi kailanman iniimbak ang raw IPs at walang cookies.",
+          "answer": "Isang rate-limited na /api/track endpoint ang nagtatala ng page views na binibilang nang isang beses bawat page bawat browsing session sa browser, sinasala ang mga kilalang bot, at iniimbak ang mga bilang sa DynamoDB. Tinatantya ang mga natatanging bisita mula sa permanenteng set ng salted SHA-256 hash ng IP address at browser user agent, idinaragdag lang pagkatapos mag-scroll ang bisita; maaaring kulang ang bilang sa shared network, at sumobra kapag nagbago ang IP address o browser. Hindi iniimbak ng application ang raw na IP address at walang cookies. Nagsimula ang tracking noong Oktubre 2026; hiwalay na ipinapakita ang historical na CDN request.",
           "question": "Paano gumagana ang pampublikong analytics?"
         },
         {
-          "answer": "Bawat page ay naka-scan sa axe-core laban sa WCAG 2.2 AA sa bawat pull request, at naka-block ang merging hanggang pumasa ang scan.",
+          "answer": "Ang core English pages (home, blog, analytics, uses, principles, privacy, terms, version, at dalawang project page) ay ini-scan ng axe-core laban sa WCAG 2.2 AA sa CI sa bawat pull request, at hinaharang ang merge hanggang pumasa ang scan. Hindi pa saklaw ang bawat page o locale.",
           "question": "Ano ang tinitsek ng accessibility CI gate?"
         }
       ],
       "features": [
         "Project, experience, at blog sections na naka-render mula sa MDX na may code highlighting at reading time",
-        "Pampublikong analytics dashboard na may disclosed methodology at privacy-preserving unique counting",
-        "axe-core WCAG 2.2 AA accessibility scans bilang required CI check sa bawat pull request",
+        "Pampublikong analytics dashboard na may inilalahad na methodology at tinantyang mga natatanging bisita",
+        "axe-core WCAG 2.2 AA scan ng core English pages bilang required CI check sa bawat pull request",
         "Discovery layer: sitemap, robots.txt, Person at FAQPage JSON-LD, Open Graph cards, llms.txt",
         "Automated version bumps na may Amplify deploys sa bawat release",
         "Rate-limited tracking endpoint na may abuse protection"
@@ -881,7 +881,11 @@
         "items": [
           {
             "name": "Vue",
-            "note": "Primary framework: Justworks at ang site na ito."
+            "note": "Primary framework sa Justworks."
+          },
+          {
+            "name": "Next.js / React",
+            "note": "Pinapagana ang site na ito at ang mga side project ko."
           },
           {
             "name": "Vite",

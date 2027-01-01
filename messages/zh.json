@@ -1,42 +1,42 @@
 {
   "analytics": {
-    "allTimeBotsFiltered": "全部时间 · 已过滤机器人",
+    "allTimeBotsFiltered": "全部时间 · 已过滤已知机器人",
     "chartLabel": "过去 {days} 天每日页面浏览量的柱状图",
     "chartPoint": "{date}：{views} 次浏览",
-    "description": "donray.dev 公开的、尊重隐私的流量统计。",
+    "description": "donray.dev 的公开流量统计，注重隐私，含估算的独立访客数并说明局限性。",
     "historical": "开始追踪之前",
     "historicalDescription": "页面浏览追踪上线之前的 CDN 请求量估算：这是另一种度量，不是页面浏览量，无法与上方追踪到的数字相比较。",
     "historicalFootnote": "* 2026 年 10 月仅涵盖 10 月 1–2 日。来源：AWS CloudWatch（Amplify Hosting 请求数），于 2026 年 10 月 2 日拉取。页面浏览追踪始于 2026 年 10 月。",
     "historicalTraffic": "历史流量（估算）",
     "historicalTrafficDescription": "每月 CDN 请求数：包括页面加载、图片、脚本、样式表和机器人。不是页面浏览量；仅为大致量级的近似值。",
-    "intro": "donray.dev 公开的、尊重隐私的流量统计。不使用 Cookie，不存储原始 IP 地址。永远不会。",
+    "intro": "donray.dev 的公开流量统计，注重隐私。无 Cookie，应用不保存原始 IP 地址。独立访客为估算值；局限性会标注在数字旁。",
     "last30Days": "过去 30 天",
     "lastUpdated": "最后更新 {datetime} · 追踪始于 2026 年 10 月",
     "learned": "我的经验总结",
     "learnedCdn": "CDN 请求不等于页面浏览量。",
-    "learnedCdnBody": "在真实追踪上线前，CloudWatch 显示六个月内约有 56 万次请求。但那统计了每一张图片、每一个脚本、样式表和机器人。真实的人类页面加载只是其中的一小部分。这个看板把两种度量明确分开，因为混为一谈是不诚实的。",
+    "learnedCdnBody": "在页面浏览跟踪出现之前，CloudWatch 显示六个月内约有 56 万次请求。但这包括每张图片、脚本、样式表和机器人。真人页面加载只是其中一部分。仪表盘将两种测量明确分开，因为混为一谈并不诚实。",
     "learnedDescription": "运营自己网站分析的心得",
     "learnedHomepage": "几乎所有流量都来自首页。",
     "learnedHomepageBody": "上面的分页面表格说明了一切。这个网站的任务就是：在同一个页面被找到、被阅读、被联系。",
-    "learnedPrivacy": "尊重隐私的分析已是成熟方案。",
-    "learnedPrivacyBody": "一张 DynamoDB 表、加盐的每日哈希，不用 Cookie、不存原始 IP。而这个看板依然能回答我关于流量的每一个实际问题。",
+    "learnedPrivacy": "注重隐私的分析仍然可以很有用。",
+    "learnedPrivacyBody": "一张 DynamoDB 表、永久保存的加盐哈希、无 Cookie，应用不保存原始 IP 地址。仪表盘能回答我最常查看的流量问题，并把局限性标注在数字旁。",
     "methodology": "统计方法",
     "methodologyDescription": "这些数字是什么（以及不是什么）",
     "methodologyHistorical": "历史估算",
     "methodologyHistoricalBody": "是更早期的独立度量：页面浏览追踪上线前 AWS CloudWatch 的月度 CDN 请求量近似值。它包括图片、脚本、样式表和机器人，因此不是页面浏览量，无法与追踪数字相比较。",
-    "methodologyNoCookies": "不设置 Cookie，不存储原始 IP 地址。所有记录永久保存。",
+    "methodologyNoCookies": "不设置 Cookie，应用不保存原始 IP 地址。所有记录永久保存。",
     "methodologyTracked": "追踪到的页面浏览量",
-    "methodologyTrackedBody": "是浏览器中真实的页面加载，自 2026 年 10 月起记录。图片、脚本和样式表不计入，只统计页面本身。已知的机器人和爬虫在计数前会被过滤掉。",
-    "methodologyUniques": "独立访客",
-    "methodologyUniquesBody": "是真实的人，一生只计数一次：每次访问都会被哈希（IP + 浏览器，加盐且不可逆），哈希保存在永久集合中。一年后回访的访客仍然只计一次，浏览多个页面的访客也只计一次。共享网络可能少计，IP 变化可能多计。真正的独立访客计数始于 2026 年 10 月；更早的访问使用按天哈希，无法转换。",
+    "methodologyTrackedBody": "自 2026 年 10 月起记录，在浏览器中按每个浏览会话每页只计一次。图片、脚本和样式表不计，只计页面本身。已知机器人和爬虫会在计数前过滤。",
+    "methodologyUniques": "估算独立访客",
+    "methodologyUniquesBody": "根据 IP 地址和浏览器用户代理的加盐 SHA-256 哈希永久集合估算，访客滚动页面后才会加入。同一哈希日后返回仍只计一次。共享网络可能把不同的人少计为一人；IP 地址或浏览器变化可能把一人多计为数人。计数始于 2026 年 10 月。",
     "noViews": "暂无页面浏览记录。有人访问后，统计会显示在这里。",
     "notConfigured": "此构建尚未配置分析功能，敬请稍后再来。",
     "pageViews": "页面浏览量",
     "perDay": "每日页面浏览量",
     "title": "数据统计",
     "tracked": "追踪到的页面浏览量",
-    "trackedDescription": "真实的页面加载，自 2026 年 10 月起统计。",
-    "uniqueVisitors": "独立访客"
+    "trackedDescription": "自 2026 年 10 月起，每个浏览会话每页计一次，已过滤已知机器人。",
+    "uniqueVisitors": "估算独立访客"
   },
   "blog": {
     "backToBlog": "返回博客",
@@ -86,7 +86,7 @@
       "intro": "我在 Justworks 工作得很开心。暂时不考虑新的职位，但我很乐意和同行、后辈以及会议组织者交流。坐标 NYC Metro（美国东部时间），混合办公。",
       "items": [
         {
-          "description": "和其他工程经理聊聊行内事：player-coach 的日常、前端领导力、培养工程师。",
+          "description": "与其他工程经理交流：前端领导力、工程师成长，以及保持技术能力。",
           "title": "工程经理咖啡闲聊"
         },
         {
@@ -94,7 +94,7 @@
           "title": "前端指导"
         },
         {
-          "description": "分享作为 player-coach 带领前端团队的经验。",
+          "description": "关于领导前端团队同时保持写代码的演讲。",
           "title": "会议演讲"
         },
         {
@@ -271,7 +271,7 @@
       "eyebrow": "05 · 常见问题",
       "items": [
         {
-          "answer": "我是 player-coach 型的工程经理，带领一个 4 人团队。我为团队坚持每周一对一沟通和个人发展计划。我制定技术方向、评审团队代码，自己也写生产代码。",
+          "answer": "我是 Justworks 的工程经理，领导一个 4 人团队。我为团队安排每周一对一会议和发展计划。我制定技术方向、审查团队代码，并且仍亲自编写生产代码。",
           "question": "你在 Justworks 做什么？"
         },
         {
@@ -279,11 +279,11 @@
           "question": "你考虑新的工作机会吗？"
         },
         {
-          "answer": "7 年以上 Web 开发经验，起步于路易斯安那州的 Stuller，后来北上：Leaflink、Cyclei（创始前端工程师），再到 Justworks，从软件工程师一路成长为高级工程师再到工程经理。做高级工程师时，我构建了全公司的类型化 fetch 库和共享前端配置库，并帮助把客户流量从大约一半迁移到约四分之三到新应用。核心技术栈是 Vue、TypeScript 和 Ruby on Rails，Go、Node.js、Vitest、Playwright 和 GitHub Actions 也在日常轮换中使用。AI 工具用得很顺手：Cursor 和 Claude Code 是日常主力，还在整个前端组织推广了 Claude PR 评审。",
+          "answer": "7 年以上 Web 开发经验，起步于路易斯安那州（Gemvision，然后 Stuller），之后北上：Leaflink、Cyclei（创始前端工程师）和 Justworks，在那里我从软件工程师成长为高级工程师，再到工程经理。作为高级工程师，我构建了全组织使用的类型化 fetch 库和共享前端配置库，并帮助将客户流量从约一半提升到约四分之三迁移到新应用。核心技术栈是 Vue、TypeScript 和 Ruby on Rails，Go、Node.js、Vitest、Playwright 和 GitHub Actions 也经常使用。非常熟悉 AI 工具：Cursor 和 Claude Code 是日常工具，我还在前端组织中推广了 Claude PR 审查。",
           "question": "你的技术背景是什么？"
         },
         {
-          "answer": "我住在新泽西，在纽约市办公（美国东部时间），混合办公。",
+          "answer": "我位于纽约都会区（东部时间），采用混合办公。",
           "question": "你在哪里？"
         },
         {
@@ -294,8 +294,8 @@
       "title": "常见问题"
     },
     "hero": {
-      "contactMe": "联系我",
-      "contactViaEmail": "通过邮件联系",
+      "contactMe": "发邮件聊聊",
+      "contactViaEmail": "发邮件聊聊同行交流、导师指导或演讲",
       "eyebrow": "Donray Williams · 纽约都会区",
       "greeting": "你好，我是 Donray",
       "headshotAlt": "Donray Williams 抱着他的儿子",
@@ -423,11 +423,11 @@
     "label": "语言"
   },
   "liveStats": {
-    "caption": "全部时间，数据来自 {source}。",
-    "captionWithLink": "全部时间，数据来自 {source} 的<link>公开分析</link>。",
+    "caption": "全部时间。独立访客为估算值；局限性见分析页面。",
+    "captionWithLink": "全部时间，来自 {source} 的<link>公开分析</link>。独立访客为估算值。",
     "pageViews": "页面浏览量",
     "title": "实时数据",
-    "uniqueVisitors": "独立访客",
+    "uniqueVisitors": "估算独立访客",
     "signups": "注册用户"
   },
   "metadata": {
@@ -440,16 +440,16 @@
     "label": "切换主题"
   },
   "pageViewsByPage": {
-    "description": "全部时间，按浏览量排序",
+    "description": "全部时间，浏览量最高在前。独立访客为估算值。",
     "path": "页面",
     "title": "分页面浏览量",
     "views": "页面浏览量",
-    "visitors": "独立访客",
-    "caption": "按页面路径统计的页面浏览量和独立访客，按浏览量降序排列"
+    "visitors": "估算独立访客",
+    "caption": "按页面路径统计的页面浏览量和估算独立访客，浏览量最高在前"
   },
   "principles": {
-    "description": "Donray Williams 的管理原则：作为 player-coach 带领团队时总结出的行事准则。",
-    "intro": "我是 Justworks 的工程经理。作为 player-coach 带领一个四人团队：我负责用户引导和账单的前端工作，自己写代码，也评审团队的代码。这些是我真正遵循的准则，每一条都是用教训换来的。",
+    "description": "Donray Williams 的管理原则：他作为领导前端团队的工程经理所遵循的规则。",
+    "intro": "我是 Justworks 的工程经理。我领导一个四人团队：负责入职和计费的前端，我仍在写代码，也仍在审查团队的代码。这些是我实际遵循的规则。每一条都是来之不易的经验。",
     "items": [
       {
         "body": [
@@ -494,8 +494,8 @@
         "title": "人是靠更大的事成长的，不是靠更多建议"
       }
     ],
-    "lookingFor": "我在寻找什么样的团队",
-    "lookingForBody": "我想要这样的团队：ownership 是真的，工作对业务有意义，工程师被信任去啃硬骨头。如果这听起来像你们的团队，<link>聊聊吧</link>。",
+    "lookingFor": "欢迎交流",
+    "lookingForBody": "我在 Justworks 很满意，并不在寻找新职位。我欢迎同行交流、导师指导和演讲邀请。如果其中一项合适，<link>我们聊聊</link>。",
     "title": "我的管理之道"
   },
   "privacy": {
@@ -505,7 +505,7 @@
     "sections": [
       {
         "body": [
-          "donray.dev 运行自己的第一方分析。加载页面时，网站会记录页面路径、访问时间，以及你的 IP 地址与浏览器 user agent 字符串组合后加盐的 SHA-256 哈希。独立访客就是这样计数的：它让网站认出回访者，但从不存储你是谁。",
+          "donray.dev 运行自己的第一方分析，始于 2026 年 10 月。页面浏览量在你的浏览器中按每个浏览会话每页计一次，并过滤已知机器人。当你滚动页面时，本站还会记录你的 IP 地址与浏览器用户代理字符串组合后的加盐 SHA-256 哈希。该哈希保存在永久集合中，用于估算独立访客：同一哈希日后返回只计一次，但共享网络可能把不同的人少计为一人，IP 地址或浏览器变化可能把一人多计为数人。跟踪开始前的历史 CDN 请求数是单独的测量，不是页面浏览量。",
           "仅此而已。没有用户账号，没有登录，没有评论，没有订阅，没有联系表单，也没有电商。点击邮件链接会打开你自己的邮件客户端；网站本身不会从这次交互中收集任何东西。"
         ],
         "title": "本站收集什么"
@@ -518,13 +518,13 @@
       },
       {
         "body": [
-          "分析只有一个目的：了解读者。这些数字支撑着 /analytics 上的公开看板，展示每个页面的总浏览量和独立访客。没有任何数据用于广告，也不出售或分享给数据中介。"
+          "分析存在的唯一原因是了解读者情况。这些计数用于 /analytics 的公开仪表盘，显示总页面浏览量和每页的估算独立访客，并把局限性标注在数字旁。不为广告收集任何数据，也不向数据经纪商出售或共享任何数据。"
         ],
         "title": "为什么收集"
       },
       {
         "body": [
-          "访客哈希永久保存。这正是独立计数诚实的原因：一年后回访的访客仍然只计一次，因为他的哈希还在集合里。页面浏览总量也永久保存。如果你希望从集合中删除你的哈希，请通过下面的邮箱联系我，我会删除能识别出的部分；注意哈希不可逆，如果你能描述大概的访问时间和页面，删除会更顺利。"
+          "访客哈希永久保存在一个集合中，估算独立访客数正是基于此：同一哈希一年后返回仍只计一次。页面浏览总量也永久保存。如果你希望从集合中移除你的哈希，请通过下方邮箱联系我，我会移除可识别的部分；请注意，由于哈希不可逆，如果你能说明访问的大致时间和页面，移除效果最好。"
         ],
         "title": "保存多久"
       },
@@ -617,8 +617,8 @@
       "description": "个人作品集网站和博客。静态优先的 Next.js，带公开的、尊重隐私的分析看板，把无障碍作为 CI 门禁，还有面向人类访客和 AI 引擎的完整发现层。",
       "details": [
         "就是这个网站。静态优先的 Next.js 16（App Router）+ React 19 + TypeScript，Tailwind CSS v4 和 shadcn/ui 做样式，Framer Motion 做动画，托管在 AWS Amplify。项目、经历和博客部分由 MDX 渲染，带代码高亮、标题锚点链接、自动目录和阅读时长估算。",
-        "分析公开且尊重隐私：带限流的 /api/track 端点和 DynamoDB 支撑的 /analytics 看板，按浏览会话统计每页一次页面加载，过滤机器人，用 IP、user agent 和日期的加盐 SHA-256 哈希估算每日独立访客。不存储原始 IP，没有 Cookie，看板公开统计方法，而不是把估算值当精确数字呈现。",
-        "无障碍是 CI 门禁而非愿景：每个 PR 都会用 axe-core 按 WCAG 2.2 AA 标准扫描每一页，扫描通过才能合并。发布流水线自动 bump 版本，每次发布都经 Amplify 部署；sitemap、robots.txt、Person 和 FAQPage JSON-LD、Open Graph 卡片、llms.txt 构成的发现层同时服务搜索引擎和 AI 爬虫。"
+        "分析是公开且注重隐私的：一个限速的 /api/track 端点和一个由 DynamoDB 支持的 /analytics 仪表盘。页面浏览量在浏览器中按每个浏览会话每页计一次，并过滤已知机器人。独立访客根据 IP 地址和浏览器用户代理的加盐 SHA-256 哈希永久集合估算，访客滚动后才加入；共享网络可能少计，IP 地址或浏览器变化可能多计。应用不保存原始 IP 地址，无 Cookie，跟踪始于 2026 年 10 月，历史 CDN 请求单独展示，仪表盘把这些局限性标注在数字旁。",
+        "无障碍是 CI 门禁，而不只是愿景：核心英文页面（首页、博客、分析、Uses、原则、隐私、条款、版本和两个项目页）在每个拉取请求的 CI 中用 axe-core 按 WCAG 2.2 AA 扫描，扫描通过前禁止合并。该覆盖尚未包括每个页面或每种语言。发布流水线会自动提升版本并通过 Amplify 部署每次发布；站点地图、robots.txt、Person 和 FAQPage JSON-LD、Open Graph 卡片和 llms.txt 组成的发现层同时服务于搜索引擎和 AI 爬虫。"
       ],
       "faq": [
         {
@@ -626,18 +626,18 @@
           "question": "donray.dev 用什么技术构建？"
         },
         {
-          "answer": "带限流的 /api/track 端点按浏览会话记录每页一次页面加载，过滤机器人，计数存入 DynamoDB。每日独立访客用 IP、user agent 和日期的加盐 SHA-256 哈希估算。不存储原始 IP，没有 Cookie。",
+          "answer": "一个限速的 /api/track 端点记录页面浏览量，在浏览器中按每个浏览会话每页计一次并过滤已知机器人，计数存入 DynamoDB。独立访客根据 IP 地址和浏览器用户代理的加盐 SHA-256 哈希永久集合估算，访客滚动后才加入；共享网络可能少计，IP 地址或浏览器变化可能多计。应用不保存原始 IP 地址，无 Cookie。跟踪始于 2026 年 10 月；历史 CDN 请求单独展示。",
           "question": "公开分析是怎么工作的？"
         },
         {
-          "answer": "每个 PR 都会用 axe-core 按 WCAG 2.2 AA 标准扫描每一页，扫描通过才能合并。",
+          "answer": "核心英文页面（首页、博客、分析、Uses、原则、隐私、条款、版本和两个项目页）在每个拉取请求的 CI 中用 axe-core 按 WCAG 2.2 AA 扫描，扫描通过前禁止合并。尚未覆盖每个页面或每种语言。",
           "question": "无障碍 CI 门禁检查什么？"
         }
       ],
       "features": [
         "项目、经历和博客部分由 MDX 渲染，带代码高亮和阅读时长",
-        "公开的分析看板，统计方法公开，独立访客计数保护隐私",
-        "每个 PR 必跑的 axe-core WCAG 2.2 AA 无障碍扫描",
+        "公开分析仪表盘，披露方法并估算独立访客",
+        "对核心英文页面进行 axe-core WCAG 2.2 AA 扫描，作为每个拉取请求的必需 CI 检查",
         "发现层：sitemap、robots.txt、Person 和 FAQPage JSON-LD、Open Graph 卡片、llms.txt",
         "自动版本 bump，每次发布都经 Amplify 部署",
         "带限流和防滥用的追踪端点"
@@ -879,7 +879,11 @@
         "items": [
           {
             "name": "Vue",
-            "note": "主力框架：Justworks 和本站。"
+            "note": "Justworks 的主力框架。"
+          },
+          {
+            "name": "Next.js / React",
+            "note": "驱动本站和我的个人项目。"
           },
           {
             "name": "Vite",

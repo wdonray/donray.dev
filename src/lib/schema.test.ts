@@ -19,6 +19,12 @@ describe("getPersonJsonLd", () => {
     });
   });
 
+  it("uses NYC Metro location granularity, matching the visible site", () => {
+    const { address } = getPersonJsonLd();
+    expect(address.addressLocality).toBe("NYC Metro");
+    expect(address).not.toHaveProperty("addressRegion");
+  });
+
   it("links the public profiles via sameAs", () => {
     const { sameAs } = getPersonJsonLd();
     expect(sameAs).toContain("https://github.com/wdonray");

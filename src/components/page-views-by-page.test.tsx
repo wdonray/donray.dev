@@ -25,14 +25,18 @@ describe("PageViewsByPage", () => {
     );
 
     expect(screen.getByText("Page views by page")).toBeVisible();
-    expect(screen.getByText("All time, most viewed first")).toBeVisible();
+    expect(
+      screen.getByText(
+        "All time, most viewed first. Unique visitors are estimated.",
+      ),
+    ).toBeVisible();
 
     const table = screen.getByRole("table");
     const headers = within(table).getAllByRole("columnheader");
     expect(headers.map((h) => h.textContent)).toEqual([
       "Page",
       "Page views",
-      "Unique visitors",
+      "Estimated unique visitors",
     ]);
 
     const rows = within(table).getAllByRole("row");
