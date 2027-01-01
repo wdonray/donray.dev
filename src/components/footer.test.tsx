@@ -74,6 +74,8 @@ describe("Footer", () => {
     );
     expect(coffee).toHaveAttribute("target", "_blank");
     expect(coffee).toHaveAttribute("rel", "noopener noreferrer");
+    // The reason is visible text, not only an icon or aria-label.
+    expect(coffee).toHaveTextContent("Buy me a coffee");
   });
 
   it("marks the current footer page", () => {

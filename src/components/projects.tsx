@@ -161,14 +161,6 @@ export function ProjectCard({
               className="absolute inset-0 opacity-50 [background-image:radial-gradient(circle,var(--border)_1px,transparent_1px)] [background-size:24px_24px]"
               aria-hidden="true"
             />
-            <div
-              className="absolute right-10 bottom-0 left-10 flex h-48 items-end gap-4 opacity-25 sm:right-16 sm:left-16"
-              aria-hidden="true"
-            >
-              <span className="h-[52%] flex-1 rounded-t-3xl bg-[#4d7c0f]" />
-              <span className="h-full flex-1 rounded-t-3xl bg-[#eab308]" />
-              <span className="h-[68%] flex-1 rounded-t-3xl bg-[#0284c7]" />
-            </div>
             {project.image && (
               <div className="relative h-44 w-44 sm:h-56 sm:w-56">
                 <Image
@@ -187,19 +179,19 @@ export function ProjectCard({
       ) : (
         <>
           {project.image ? (
-            <div className="relative mb-8 h-20 w-20 overflow-hidden rounded-2xl bg-card">
+            <div className="relative mb-8 flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl border border-border bg-card">
               <Image
                 src={project.image}
                 alt={project.imageAlt || project.title}
                 fill
-                className="object-contain p-2"
+                className="object-contain p-3"
                 quality={100}
                 sizes="80px"
               />
             </div>
           ) : (
             <div
-              className="mb-8 flex h-20 w-20 items-center justify-center rounded-2xl bg-muted font-display text-4xl font-medium"
+              className="mb-8 flex h-20 w-20 items-center justify-center rounded-2xl border border-border bg-muted font-display text-4xl font-medium text-khaki"
               aria-hidden="true"
             >
               {project.title.charAt(0).toLowerCase()}.

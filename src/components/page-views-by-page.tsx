@@ -1,12 +1,5 @@
 import { getTranslations, getLocale } from "next-intl/server";
 import type { PageStat } from "@/lib/analytics";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 
 /**
  * Per-page breakdown of all-time tracked stats, most viewed first.
@@ -20,12 +13,20 @@ export async function PageViewsByPage({ pages }: { pages: PageStat[] }) {
   const locale = await getLocale();
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-base">{t("title")}</CardTitle>
-        <CardDescription>{t("description")}</CardDescription>
-      </CardHeader>
-      <CardContent>
+    <section
+      aria-labelledby="page-views-by-page-heading"
+      className="border-t border-border pt-8"
+    >
+      <div className="mb-5 space-y-1">
+        <h3
+          id="page-views-by-page-heading"
+          className="font-display text-2xl leading-tight font-medium tracking-[-0.02em]"
+        >
+          {t("title")}
+        </h3>
+        <p className="text-sm text-muted-foreground">{t("description")}</p>
+      </div>
+      <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <caption className="sr-only">{t("caption")}</caption>
           <thead>
@@ -57,7 +58,7 @@ export async function PageViewsByPage({ pages }: { pages: PageStat[] }) {
             ))}
           </tbody>
         </table>
-      </CardContent>
-    </Card>
+      </div>
+    </section>
   );
 }

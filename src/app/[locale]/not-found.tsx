@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { PageHeader, PageShell } from "@/components/page-header";
 
 /**
  * Branded, localized 404. Rendered inside the locale layout, so the
@@ -9,15 +10,12 @@ export default async function NotFound() {
   const t = await getTranslations("notFound");
 
   return (
-    <div className="mx-auto max-w-3xl px-6 pt-24 pb-16 lg:px-8">
-      <div className="space-y-2">
-        <div className="h-1 w-10 rounded-full bg-primary" aria-hidden="true" />
-        <p className="font-mono text-xs font-medium tracking-[0.16em] text-khaki uppercase">
-          404
-        </p>
-        <h1 className="text-3xl font-bold tracking-tight">{t("title")}</h1>
-        <p className="text-muted-foreground">{t("description")}</p>
-      </div>
+    <PageShell>
+      <PageHeader
+        eyebrow="404"
+        title={t("title")}
+        description={t("description")}
+      />
       <nav
         aria-label={t("title")}
         className="mt-8 flex flex-wrap gap-x-6 gap-y-2"
@@ -41,6 +39,6 @@ export default async function NotFound() {
           {t("blog")}
         </Link>
       </nav>
-    </div>
+    </PageShell>
   );
 }

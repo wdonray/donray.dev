@@ -11,7 +11,7 @@ interface SocialLink {
   name: string;
   url: string;
   icon: ComponentType<{ className?: string }>;
-  ariaLabelKey?: "buyMeACoffee" | "contactViaEmail";
+  ariaLabelKey?: "contactViaEmail";
   external: boolean;
 }
 
@@ -35,13 +35,6 @@ const socialLinks: SocialLink[] = [
     icon: Linkedin,
     external: true,
   },
-  {
-    name: "Buy me a coffee",
-    url: "https://buymeacoffee.com/donrayxwils",
-    icon: Coffee,
-    ariaLabelKey: "buyMeACoffee",
-    external: true,
-  },
 ];
 
 const footerNavKeys = [
@@ -59,7 +52,11 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-border bg-background" role="contentinfo">
+    <footer
+      data-print="hide"
+      className="border-t border-border bg-background"
+      role="contentinfo"
+    >
       <div className="mx-auto w-full max-w-7xl px-6 py-10 lg:px-10">
         <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <p className="font-display text-3xl font-medium tracking-[-0.02em]">
@@ -107,7 +104,7 @@ export default function Footer() {
                     key={social.name}
                     variant="outline"
                     size="icon"
-                    className="cursor-pointer size-11"
+                    className="cursor-pointer"
                     asChild
                   >
                     <Link
@@ -126,6 +123,20 @@ export default function Footer() {
                 ))}
               </div>
             </nav>
+            {/* Coffee is a labeled link, not a mystery icon among the
+                social profiles: the visible text says what it is and
+                the accessible name starts with that same text. */}
+            <Button variant="outline" className="cursor-pointer" asChild>
+              <Link
+                href="https://buymeacoffee.com/donrayxwils"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${t("buyMeACoffee")} ${tc("opensInNewTab")}`}
+              >
+                <Coffee className="size-4" aria-hidden="true" />
+                {t("buyMeACoffee")}
+              </Link>
+            </Button>
           </div>
         </div>
       </div>

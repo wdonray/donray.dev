@@ -43,7 +43,8 @@
     "chartTable": "Visitas diarias en una tabla",
     "chartDate": "Fecha",
     "goHome": "Ir a la página principal",
-    "readBlog": "Leer el blog"
+    "readBlog": "Leer el blog",
+    "eyebrow": "Estadísticas públicas"
   },
   "blog": {
     "backToBlog": "Volver al blog",
@@ -57,7 +58,10 @@
     "metaTitle": "Blog: notas de gestión de ingeniería y frontend",
     "metaDescription": "Notas de Donray Williams sobre gestión de ingeniería, arquitectura frontend, revisión de código y desarrollo web. Los artículos están en inglés.",
     "keepReading": "Seguir leyendo",
-    "viewProjects": "Ver proyectos"
+    "viewProjects": "Ver proyectos",
+    "eyebrow": "Textos",
+    "scrollableTable": "Tabla desplazable",
+    "scrollableCode": "Bloque de código desplazable"
   },
   "footer": {
     "buyMeACoffee": "Invítame un café",
@@ -333,9 +337,9 @@
     },
     "projects": {
       "active": "Proyectos activos",
-      "archivedSite": "Sitio archivado",
-      "details": "Detalles →",
-      "detailsLabel": "Detalles de {title}",
+      "archivedSite": "Ver sitio archivado",
+      "details": "Detalles del proyecto",
+      "detailsLabel": "Detalles del proyecto: {title}",
       "eyebrow": "01 · Trabajo seleccionado",
       "featured": "Proyecto destacado",
       "past": "Proyectos anteriores",
@@ -481,7 +485,8 @@
     "lookingForBody": "Estoy contento en Justworks y no busco un nuevo puesto. Estoy abierto a conversaciones entre pares, mentoría e invitaciones a hablar. Si algo de eso encaja, <link>hablemos</link>.",
     "title": "Cómo lidero",
     "metaTitle": "Cómo lidero: principios de gestión",
-    "metaDescription": "Los principios de gestión con los que trabaja Donray Williams mientras lidera el frontend de onboarding y facturación en Justworks."
+    "metaDescription": "Los principios de gestión con los que trabaja Donray Williams mientras lidera el frontend de onboarding y facturación en Justworks.",
+    "eyebrow": "Liderazgo"
   },
   "privacy": {
     "description": "Cómo donray.dev maneja tus datos: qué se recopila, qué no, y tus derechos.",
@@ -541,7 +546,8 @@
     "title": "Política de privacidad",
     "metaTitle": "Política de privacidad de donray.dev",
     "metaDescription": "Qué recopila donray.dev para su analítica pública, qué no recopila, cuánto se conservan los registros y cuáles son tus derechos.",
-    "languageNote": "Esta política se publica en inglés, español, chino simplificado y tagalo. Si una traducción difiere de la versión en inglés, prevalece la versión en inglés."
+    "languageNote": "Esta política se publica en inglés, español, chino simplificado y tagalo. Si una traducción difiere de la versión en inglés, prevalece la versión en inglés.",
+    "eyebrow": "Legal"
   },
   "projectPage": {
     "discontinued": "Descontinuado",
@@ -782,7 +788,8 @@
     ],
     "title": "Términos de uso",
     "metaTitle": "Términos de uso de donray.dev",
-    "metaDescription": "Términos para usar donray.dev: propiedad del contenido, uso aceptable, descargos y límites de responsabilidad."
+    "metaDescription": "Términos para usar donray.dev: propiedad del contenido, uso aceptable, descargos y límites de responsabilidad.",
+    "eyebrow": "Legal"
   },
   "uses": {
     "description": "Las herramientas que usa Donray Williams para construir: editores, lenguajes, frameworks e infraestructura.",
@@ -888,7 +895,8 @@
     "title": "Herramientas",
     "intro": "Las herramientas que uso para crear y lanzar software.",
     "metaTitle": "Herramientas para construir software",
-    "metaDescription": "Editores, lenguajes, frameworks e infraestructura que usa Donray Williams para construir y publicar software."
+    "metaDescription": "Editores, lenguajes, frameworks e infraestructura que usa Donray Williams para construir y publicar software.",
+    "eyebrow": "Herramientas"
   },
   "version": {
     "title": "Versión",
@@ -901,7 +909,9 @@
     "noReleases": "No se encontraron versiones.",
     "releaseNotesLabel": "Notas de la versión v{version} (se abre en una pestaña nueva)",
     "metaTitle": "Versión: historial de despliegues de donray.dev",
-    "metaDescription": "Historial de versiones de donray.dev, del despliegue más reciente al más antiguo, con la versión en vivo."
+    "metaDescription": "Historial de versiones de donray.dev, del despliegue más reciente al más antiguo, con la versión en vivo.",
+    "eyebrow": "Historial de despliegues",
+    "retry": "Reintentar cargar las versiones"
   },
   "versionReload": {
     "dismiss": "Descartar",

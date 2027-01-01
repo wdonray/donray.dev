@@ -38,7 +38,7 @@ export default function LanguageSwitcher({
         <Button
           variant="ghost"
           size="icon"
-          className={cn("cursor-pointer size-11", className)}
+          className={cn("cursor-pointer", className)}
           aria-label={t("chooseLanguage")}
         >
           <Globe className="size-5" aria-hidden="true" />

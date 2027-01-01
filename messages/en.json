@@ -43,7 +43,8 @@
     "chartTable": "Daily page views as a table",
     "chartDate": "Date",
     "goHome": "Go to homepage",
-    "readBlog": "Read the blog"
+    "readBlog": "Read the blog",
+    "eyebrow": "Public stats"
   },
   "blog": {
     "backToBlog": "Back to blog",
@@ -57,7 +58,10 @@
     "metaTitle": "Blog: engineering management and frontend notes",
     "metaDescription": "Notes by Donray Williams on engineering management, frontend architecture, code review, and building for the web. Posts are in English.",
     "keepReading": "Keep reading",
-    "viewProjects": "View projects"
+    "viewProjects": "View projects",
+    "eyebrow": "Writing",
+    "scrollableTable": "Scrollable table",
+    "scrollableCode": "Scrollable code block"
   },
   "footer": {
     "buyMeACoffee": "Buy me a coffee",
@@ -117,7 +121,7 @@
       "companyDetails": "{company} details",
       "current": "Current",
       "earlierLabel": "Earlier professional experience",
-      "hideEarlier": "Hide Earlier Experience",
+      "hideEarlier": "Hide earlier experience",
       "jobs": [
         {
           "company": "Justworks",
@@ -268,7 +272,7 @@
       "technologiesAt": "Technologies used at {company}",
       "timelineLabel": "Professional experience timeline",
       "title": "Experience",
-      "viewEarlier": "View Earlier Experience"
+      "viewEarlier": "View earlier experience"
     },
     "faq": {
       "eyebrow": "05 · Questions",
@@ -333,16 +337,16 @@
     },
     "projects": {
       "active": "Active projects",
-      "archivedSite": "Archived Site",
-      "details": "Details →",
-      "detailsLabel": "Details about {title}",
+      "archivedSite": "View archived site",
+      "details": "Project details",
+      "detailsLabel": "Project details: {title}",
       "eyebrow": "01 · Selected work",
       "featured": "Featured project",
       "past": "Past projects",
       "technologies": "Technologies used in {title}",
       "title": "Projects",
       "viewOnGitHub": "View on GitHub",
-      "visitSite": "Visit Site",
+      "visitSite": "Visit site",
       "discontinued": "Discontinued",
       "maintenance": "Maintenance mode"
     },
@@ -481,7 +485,8 @@
     "lookingForBody": "I'm happily at Justworks and not looking for a new role. I am open to peer conversations, mentorship, and speaking invitations. If one of those fits, <link>let's talk</link>.",
     "title": "How I Lead",
     "metaTitle": "How I Lead: management principles",
-    "metaDescription": "The management principles Donray Williams operates by while leading frontend for onboarding and billing at Justworks."
+    "metaDescription": "The management principles Donray Williams operates by while leading frontend for onboarding and billing at Justworks.",
+    "eyebrow": "Leadership"
   },
   "privacy": {
     "description": "How donray.dev handles your data: what is collected, what is not, and your rights.",
@@ -541,7 +546,8 @@
     "title": "Privacy Policy",
     "metaTitle": "Privacy Policy for donray.dev",
     "metaDescription": "What donray.dev collects for its public analytics, what it does not collect, how long records are kept, and your rights.",
-    "languageNote": "This policy is published in English, Spanish, Simplified Chinese, and Tagalog. If a translation differs from the English version, the English version prevails."
+    "languageNote": "This policy is published in English, Spanish, Simplified Chinese, and Tagalog. If a translation differs from the English version, the English version prevails.",
+    "eyebrow": "Legal"
   },
   "projectPage": {
     "discontinued": "Discontinued",
@@ -782,7 +788,8 @@
     ],
     "title": "Terms of Use",
     "metaTitle": "Terms of Use for donray.dev",
-    "metaDescription": "Terms for using donray.dev: content ownership, acceptable use, disclaimers, and limits of liability."
+    "metaDescription": "Terms for using donray.dev: content ownership, acceptable use, disclaimers, and limits of liability.",
+    "eyebrow": "Legal"
   },
   "uses": {
     "description": "The tools Donray Williams uses to build: editors, languages, frameworks, and infrastructure.",
@@ -888,7 +895,8 @@
     "title": "Uses",
     "intro": "The tools I reach for to build and ship software.",
     "metaTitle": "Uses: tools for building software",
-    "metaDescription": "Editors, languages, frameworks, and infrastructure Donray Williams uses to build and ship software."
+    "metaDescription": "Editors, languages, frameworks, and infrastructure Donray Williams uses to build and ship software.",
+    "eyebrow": "Toolkit"
   },
   "version": {
     "title": "Version",
@@ -901,7 +909,9 @@
     "noReleases": "No releases found.",
     "releaseNotesLabel": "v{version} release notes (opens in new tab)",
     "metaTitle": "Version: donray.dev deploy history",
-    "metaDescription": "Release history for donray.dev, most recent deploy first, with the version currently live."
+    "metaDescription": "Release history for donray.dev, most recent deploy first, with the version currently live.",
+    "eyebrow": "Deploy history",
+    "retry": "Retry loading releases"
   },
   "versionReload": {
     "dismiss": "Dismiss",

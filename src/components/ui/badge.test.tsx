@@ -8,6 +8,13 @@ describe("Badge", () => {
     expect(screen.getByText("New").tagName).toBe("SPAN");
   });
 
+  it("wraps long localized labels instead of clipping them", () => {
+    render(<Badge>Maintenance mode</Badge>);
+    const badge = screen.getByText("Maintenance mode");
+    expect(badge.className).toContain("whitespace-normal");
+    expect(badge.className).not.toContain("whitespace-nowrap");
+  });
+
   it("renders as child slot when asChild", () => {
     render(
       <Badge asChild>

@@ -5,12 +5,10 @@ import type { Metadata } from "next";
 import { getAnalyticsSummary } from "@/lib/analytics";
 import { PageViewsByPage } from "@/components/page-views-by-page";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+  PageHeader,
+  PageSectionHeading,
+  PageShell,
+} from "@/components/page-header";
 import { Eye, Users } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { routing, isAppLocale, LOCALE_LANG } from "@/i18n/routing";
@@ -125,113 +123,101 @@ export default async function AnalyticsPage({
   );
 
   return (
-    <div className="w-full max-w-4xl mx-auto px-4 md:px-8 pt-24 pb-16 space-y-8">
-      {/* Heading: mirrors the SectionHeader accent bar + title */}
-      <div className="space-y-2">
-        <div className="h-1 w-10 rounded-full bg-primary" aria-hidden="true" />
-        <h1 className="text-3xl font-bold tracking-tight">{t("title")}</h1>
-        <p className="text-muted-foreground">{t("intro")}</p>
-      </div>
+    <PageShell width="wide" className="space-y-12">
+      <PageHeader
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        description={t("intro")}
+      />
 
       {!summary ? (
-        <Card>
-          <CardContent className="space-y-4 py-12 text-center text-muted-foreground">
-            <p>{t("notConfigured")}</p>
-            <p className="flex flex-wrap justify-center gap-x-6">
-              <Link
-                href="/"
-                className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4 hover:opacity-80"
-              >
-                {t("goHome")}
-              </Link>
-              <Link
-                href="/blog"
-                className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4 hover:opacity-80"
-              >
-                {t("readBlog")}
-              </Link>
-            </p>
-          </CardContent>
-        </Card>
+        <div className="space-y-4 border-y border-border py-12 text-center text-muted-foreground">
+          <p>{t("notConfigured")}</p>
+          <p className="flex flex-wrap justify-center gap-x-6">
+            <Link
+              href="/"
+              className="inline-flex min-h-11 items-center font-medium underline decoration-khaki/60 underline-offset-8 transition-colors hover:text-khaki hover:decoration-khaki"
+            >
+              {t("goHome")}
+            </Link>
+            <Link
+              href="/blog"
+              className="inline-flex min-h-11 items-center font-medium underline decoration-khaki/60 underline-offset-8 transition-colors hover:text-khaki hover:decoration-khaki"
+            >
+              {t("readBlog")}
+            </Link>
+          </p>
+        </div>
       ) : summary.totalViews === 0 ? (
-        <Card>
-          <CardContent className="space-y-4 py-12 text-center text-muted-foreground">
-            <p>{t("noViews")}</p>
-            <p className="flex flex-wrap justify-center gap-x-6">
-              <Link
-                href="/"
-                className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4 hover:opacity-80"
-              >
-                {t("goHome")}
-              </Link>
-              <Link
-                href="/blog"
-                className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4 hover:opacity-80"
-              >
-                {t("readBlog")}
-              </Link>
-            </p>
-          </CardContent>
-        </Card>
+        <div className="space-y-4 border-y border-border py-12 text-center text-muted-foreground">
+          <p>{t("noViews")}</p>
+          <p className="flex flex-wrap justify-center gap-x-6">
+            <Link
+              href="/"
+              className="inline-flex min-h-11 items-center font-medium underline decoration-khaki/60 underline-offset-8 transition-colors hover:text-khaki hover:decoration-khaki"
+            >
+              {t("goHome")}
+            </Link>
+            <Link
+              href="/blog"
+              className="inline-flex min-h-11 items-center font-medium underline decoration-khaki/60 underline-offset-8 transition-colors hover:text-khaki hover:decoration-khaki"
+            >
+              {t("readBlog")}
+            </Link>
+          </p>
+        </div>
       ) : (
         <>
           {/* Real tracking: the database-backed page views */}
           <section aria-labelledby="tracked-heading" className="space-y-6">
             <div className="space-y-1">
-              <h2
-                id="tracked-heading"
-                className="text-xl font-semibold tracking-tight"
-              >
+              <PageSectionHeading id="tracked-heading">
                 {t("tracked")}
-              </h2>
+              </PageSectionHeading>
               <p className="text-sm text-muted-foreground">
                 {t("trackedDescription")}
               </p>
             </div>
             {/* Headline stats */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <Card>
-                <CardHeader className="pb-2">
-                  <CardTitle className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
-                    <Eye className="size-4 text-primary" aria-hidden="true" />
-                    {t("pageViews")}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="text-3xl font-bold">
-                    {summary.totalViews.toLocaleString(activeLocale)}
-                  </div>
-                  <CardDescription className="mt-1">
-                    {t("allTimeBotsFiltered")}
-                  </CardDescription>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardHeader className="pb-2">
-                  <CardTitle className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
-                    <Users className="size-4 text-primary" aria-hidden="true" />
-                    {t("uniqueVisitors")}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="text-3xl font-bold">
-                    {summary.totalUniques.toLocaleString(activeLocale)}
-                  </div>
-                  <CardDescription className="mt-1">
-                    {t("allTimeBotsFiltered")}
-                  </CardDescription>
-                </CardContent>
-              </Card>
+            <div className="grid grid-cols-1 divide-y divide-border border-y border-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+              <div className="py-6 sm:pr-8">
+                <p className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+                  <Eye className="size-4 text-khaki" aria-hidden="true" />
+                  {t("pageViews")}
+                </p>
+                <p className="mt-2 font-display text-5xl leading-none font-medium tracking-[-0.03em] tabular-nums">
+                  {summary.totalViews.toLocaleString(activeLocale)}
+                </p>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {t("allTimeBotsFiltered")}
+                </p>
+              </div>
+              <div className="py-6 sm:pl-8">
+                <p className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+                  <Users className="size-4 text-khaki" aria-hidden="true" />
+                  {t("uniqueVisitors")}
+                </p>
+                <p className="mt-2 font-display text-5xl leading-none font-medium tracking-[-0.03em] tabular-nums">
+                  {summary.totalUniques.toLocaleString(activeLocale)}
+                </p>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {t("allTimeBotsFiltered")}
+                </p>
+              </div>
             </div>
 
             {/* Daily chart */}
             {summary.dailyTotals.length > 0 && (
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-base">{t("perDay")}</CardTitle>
-                  <CardDescription>{t("last30Days")}</CardDescription>
-                </CardHeader>
-                <CardContent>
+              <section className="border-t border-border pt-8">
+                <div className="mb-5 space-y-1">
+                  <h3 className="font-display text-2xl leading-tight font-medium tracking-[-0.02em]">
+                    {t("perDay")}
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    {t("last30Days")}
+                  </p>
+                </div>
+                <div>
                   <div
                     className="flex items-end gap-1 h-32 border-b border-border"
                     role="img"
@@ -291,7 +277,7 @@ export default async function AnalyticsPage({
                     </p>
                   )}
                   <details className="mt-3">
-                    <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-medium text-primary underline underline-offset-4 hover:opacity-80">
+                    <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-medium underline decoration-khaki/60 underline-offset-8 transition-colors hover:text-khaki hover:decoration-khaki">
                       {t("chartTable")}
                     </summary>
                     <table className="mt-2 w-full text-sm">
@@ -328,8 +314,8 @@ export default async function AnalyticsPage({
                       </tbody>
                     </table>
                   </details>
-                </CardContent>
-              </Card>
+                </div>
+              </section>
             )}
             {/* Per-page breakdown: all-time views and uniques per path */}
             <PageViewsByPage pages={summary.pages} />
@@ -338,28 +324,25 @@ export default async function AnalyticsPage({
           {/* Historical estimates: a different, older measurement */}
           <section aria-labelledby="historical-heading" className="space-y-6">
             <div className="space-y-1">
-              <h2
-                id="historical-heading"
-                className="text-xl font-semibold tracking-tight"
-              >
+              <PageSectionHeading id="historical-heading">
                 {t("historical")}
-              </h2>
+              </PageSectionHeading>
               <p className="text-sm text-muted-foreground">
                 {t("historicalDescription")}
               </p>
             </div>
 
             {/* Historical traffic (estimated) */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-base">
+            <section className="border-t border-border pt-8">
+              <div className="mb-5 space-y-1">
+                <h3 className="font-display text-2xl leading-tight font-medium tracking-[-0.02em]">
                   {t("historicalTraffic")}
-                </CardTitle>
-                <CardDescription>
+                </h3>
+                <p className="text-sm text-muted-foreground">
                   {t("historicalTrafficDescription")}
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
+                </p>
+              </div>
+              <div>
                 <div className="space-y-2.5">
                   {(() => {
                     const max = Math.max(
@@ -396,17 +379,21 @@ export default async function AnalyticsPage({
                 <p className="mt-4 text-xs text-muted-foreground">
                   {t("historicalFootnote")}
                 </p>
-              </CardContent>
-            </Card>
+              </div>
+            </section>
           </section>
 
           {/* Methodology: the honesty section */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-base">{t("methodology")}</CardTitle>
-              <CardDescription>{t("methodologyDescription")}</CardDescription>
-            </CardHeader>
-            <CardContent>
+          <section className="border-t border-border pt-8">
+            <div className="mb-5 space-y-1">
+              <h3 className="font-display text-2xl leading-tight font-medium tracking-[-0.02em]">
+                {t("methodology")}
+              </h3>
+              <p className="text-sm text-muted-foreground">
+                {t("methodologyDescription")}
+              </p>
+            </div>
+            <div>
               <ul className="list-disc pl-5 space-y-2 text-sm text-muted-foreground">
                 <li>
                   <strong className="text-foreground">
@@ -435,16 +422,20 @@ export default async function AnalyticsPage({
                   })}
                 </time>
               </p>
-            </CardContent>
-          </Card>
+            </div>
+          </section>
 
           {/* What the numbers taught me */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-base">{t("learned")}</CardTitle>
-              <CardDescription>{t("learnedDescription")}</CardDescription>
-            </CardHeader>
-            <CardContent>
+          <section className="border-t border-border pt-8">
+            <div className="mb-5 space-y-1">
+              <h3 className="font-display text-2xl leading-tight font-medium tracking-[-0.02em]">
+                {t("learned")}
+              </h3>
+              <p className="text-sm text-muted-foreground">
+                {t("learnedDescription")}
+              </p>
+            </div>
+            <div>
               <ul className="list-disc pl-5 space-y-2 text-sm text-muted-foreground">
                 <li>
                   <strong className="text-foreground">{t("learnedCdn")}</strong>{" "}
@@ -463,10 +454,10 @@ export default async function AnalyticsPage({
                   {t("learnedPrivacyBody")}
                 </li>
               </ul>
-            </CardContent>
-          </Card>
+            </div>
+          </section>
         </>
       )}
-    </div>
+    </PageShell>
   );
 }

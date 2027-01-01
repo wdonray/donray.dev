@@ -79,11 +79,11 @@ export function LiveStats({
       >
         <h2
           id="live-stats-heading"
-          className="text-2xl font-bold tracking-tight mb-4"
+          className="mb-5 font-display text-3xl leading-tight font-medium tracking-[-0.02em]"
         >
           {t("title")}
         </h2>
-        <div className="flex min-h-36 items-center rounded-xl border p-4 text-sm text-muted-foreground">
+        <div className="flex min-h-36 items-center border-y border-border py-6 text-sm text-muted-foreground">
           <p role="status">
             {state.status === "loading" ? t("loading") : t("unavailable")}
           </p>
@@ -99,38 +99,38 @@ export function LiveStats({
     <section aria-labelledby="live-stats-heading">
       <h2
         id="live-stats-heading"
-        className="text-2xl font-bold tracking-tight mb-4"
+        className="mb-5 font-display text-3xl leading-tight font-medium tracking-[-0.02em]"
       >
         {t("title")}
       </h2>
       <div
-        className={`grid gap-4 ${showSignups ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-2"}`}
+        className={`grid divide-x divide-border border-y border-border ${showSignups ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-2"}`}
       >
-        <div className="rounded-xl border p-4">
+        <div className="px-4 py-6 first:pl-0 sm:px-6 sm:first:pl-0">
           <p className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
-            <Eye className="size-4 text-primary" aria-hidden="true" />
+            <Eye className="size-4 text-khaki" aria-hidden="true" />
             {t("pageViews")}
           </p>
-          <p className="mt-1 text-2xl font-bold tabular-nums">
+          <p className="mt-2 font-display text-4xl leading-none font-medium tracking-[-0.03em] tabular-nums">
             {pageViews.toLocaleString(locale)}
           </p>
         </div>
-        <div className="rounded-xl border p-4">
+        <div className="px-4 py-6 first:pl-0 sm:px-6 sm:first:pl-0">
           <p className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
-            <Users className="size-4 text-primary" aria-hidden="true" />
+            <Users className="size-4 text-khaki" aria-hidden="true" />
             {t("uniqueVisitors")}
           </p>
-          <p className="mt-1 text-2xl font-bold tabular-nums">
+          <p className="mt-2 font-display text-4xl leading-none font-medium tracking-[-0.03em] tabular-nums">
             {uniqueVisitors.toLocaleString(locale)}
           </p>
         </div>
         {showSignups && (
-          <div className="rounded-xl border p-4">
+          <div className="col-span-2 border-t border-border px-0 py-6 sm:col-span-1 sm:border-t-0 sm:px-6">
             <p className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
-              <UserPlus className="size-4 text-primary" aria-hidden="true" />
+              <UserPlus className="size-4 text-khaki" aria-hidden="true" />
               {t("signups")}
             </p>
-            <p className="mt-1 text-2xl font-bold tabular-nums">
+            <p className="mt-2 font-display text-4xl leading-none font-medium tracking-[-0.03em] tabular-nums">
               {signups.toLocaleString(locale)}
             </p>
           </div>
@@ -150,7 +150,7 @@ export function LiveStats({
                       "aria-label": `${chunks} ${tc("opensInNewTab")}`,
                     }
                   : {})}
-                className="inline-flex min-h-11 items-center align-middle text-primary underline underline-offset-4 hover:opacity-80"
+                className="inline-flex min-h-11 items-center align-middle font-medium underline decoration-khaki/60 underline-offset-8 transition-colors hover:text-khaki hover:decoration-khaki"
               >
                 {chunks}
               </a>

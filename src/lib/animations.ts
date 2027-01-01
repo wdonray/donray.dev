@@ -1,12 +1,15 @@
 // Motion is intentionally fast and subtle: short travel, quick easing, no
-// compounding per-item delays. Reduced-motion is handled globally via
-// <MotionConfig reducedMotion="user">, transforms are dropped and only
-// opacity remains for users who request reduced motion.
+// compounding per-item delays. Content is never hidden by animation:
+// every initial/hidden state keeps opacity 1 and only offsets transform,
+// so print, no-JS, reduced-motion, and full-page screenshots taken
+// before scrolling (IntersectionObserver never fired) still show all
+// content. Reduced-motion is also handled globally via
+// <MotionConfig reducedMotion="user">, which drops transforms.
 
 const DURATION = 0.25;
 
 export const containerVariants = {
-  hidden: { opacity: 0 },
+  hidden: { opacity: 1 },
   visible: {
     opacity: 1,
     transition: {
@@ -16,48 +19,48 @@ export const containerVariants = {
 };
 
 export const itemVariants = {
-  hidden: { opacity: 0, y: 8 },
+  hidden: { opacity: 1, y: 8 },
   visible: { opacity: 1, y: 0, transition: { duration: DURATION } },
 };
 
 export const fadeInUp = {
-  initial: { opacity: 0, y: 8 },
+  initial: { opacity: 1, y: 8 },
   animate: { opacity: 1, y: 0 },
   transition: { duration: DURATION },
 };
 
 export const fadeInUpWithDelay = (delay: number) => ({
-  initial: { opacity: 0, y: 8 },
+  initial: { opacity: 1, y: 8 },
   animate: { opacity: 1, y: 0 },
   transition: { duration: DURATION, delay },
 });
 
 export const scaleIn = {
-  initial: { opacity: 0, scale: 0.96 },
+  initial: { opacity: 1, scale: 0.96 },
   animate: { opacity: 1, scale: 1 },
   transition: { duration: DURATION },
 };
 
 export const scaleInWithDelay = (delay: number) => ({
-  initial: { opacity: 0, scale: 0.96 },
+  initial: { opacity: 1, scale: 0.96 },
   animate: { opacity: 1, scale: 1 },
   transition: { duration: DURATION, delay },
 });
 
 export const slideInLeft = {
-  initial: { opacity: 0, x: -8 },
+  initial: { opacity: 1, x: -8 },
   animate: { opacity: 1, x: 0 },
   transition: { duration: DURATION },
 };
 
 export const slideInLeftWithDelay = (delay: number) => ({
-  initial: { opacity: 0, x: -8 },
+  initial: { opacity: 1, x: -8 },
   animate: { opacity: 1, x: 0 },
   transition: { duration: DURATION, delay },
 });
 
 export const imageScale = {
-  initial: { opacity: 0, scale: 0.96 },
+  initial: { opacity: 1, scale: 0.96 },
   animate: { opacity: 1, scale: 1 },
   transition: { duration: DURATION },
 };

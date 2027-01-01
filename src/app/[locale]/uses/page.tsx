@@ -4,6 +4,11 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing, isAppLocale, LOCALE_LANG } from "@/i18n/routing";
 import { localeAlternates } from "@/i18n/metadata";
+import {
+  PageHeader,
+  PageSectionHeading,
+  PageShell,
+} from "@/components/page-header";
 
 export async function generateMetadata({
   params,
@@ -59,29 +64,32 @@ export default async function UsesPage({
   }[];
 
   return (
-    <div className="max-w-3xl mx-auto px-6 lg:px-8 pt-24 pb-16">
-      <div className="space-y-2">
-        <div className="h-1 w-10 rounded-full bg-primary" aria-hidden="true" />
-        <h1 className="text-3xl font-bold tracking-tight">{t("title")}</h1>
-        <p className="text-muted-foreground">{t("intro")}</p>
-      </div>
-      <div className="mt-10 space-y-10">
+    <PageShell>
+      <PageHeader
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        description={t("intro")}
+      />
+      <div className="mt-12 space-y-12">
         {groups.map((group, index) => (
           <section
             key={group.title}
             aria-labelledby={`uses-${index + 1}-heading`}
           >
-            <h2
+            <PageSectionHeading
               id={`uses-${index + 1}-heading`}
-              className="text-xl font-bold tracking-tight mb-4"
+              className="mb-5"
             >
               {group.title}
-            </h2>
-            <dl className="divide-y divide-border rounded-xl border bg-card">
+            </PageSectionHeading>
+            <dl className="divide-y divide-border border-y border-border">
               {group.items.map((item) => (
-                <div key={item.name} className="px-6 py-4">
+                <div
+                  key={item.name}
+                  className="grid gap-1 py-4 sm:grid-cols-[12rem_1fr] sm:gap-6"
+                >
                   <dt className="font-semibold">{item.name}</dt>
-                  <dd className="text-sm text-muted-foreground mt-1">
+                  <dd className="text-sm leading-6 text-muted-foreground">
                     {item.note}
                   </dd>
                 </div>
@@ -90,6 +98,6 @@ export default async function UsesPage({
           </section>
         ))}
       </div>
-    </div>
+    </PageShell>
   );
 }

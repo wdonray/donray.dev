@@ -14,7 +14,8 @@ import {
 } from "@/lib/blog";
 import { serializeJsonLd } from "@/lib/schema";
 import TableOfContents from "@/components/table-of-contents";
-import { mdxComponents } from "@/components/mdx-components";
+import { createMdxComponents } from "@/components/mdx-components";
+import { PageHeader, PageShell } from "@/components/page-header";
 import ViewCount from "@/components/view-count";
 import { routing, isAppLocale } from "@/i18n/routing";
 import { englishAlternates } from "@/i18n/metadata";
@@ -109,7 +110,7 @@ export default async function BlogPostPage({
     POSTS.length > 1 ? POSTS[(postIndex + 1) % POSTS.length] : undefined;
 
   return (
-    <div className="max-w-3xl mx-auto px-6 lg:px-8 pt-24 pb-16">
+    <PageShell>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -126,7 +127,7 @@ export default async function BlogPostPage({
       )}
       <Link
         href="/blog"
-        className="inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-4 hover:opacity-80"
+        className="inline-flex min-h-11 items-center text-sm font-medium underline decoration-khaki/60 underline-offset-8 transition-colors hover:text-khaki hover:decoration-khaki"
       >
         {t("backToBlog")}
       </Link>
@@ -136,7 +137,7 @@ export default async function BlogPostPage({
         </p>
       )}
       <div className="mt-8">
-        <header className="space-y-4">
+        <PageHeader eyebrow={t("eyebrow")} title={post.title} titleLang="en">
           <p className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
             <time dateTime={post.date}>
               {new Date(post.date + "T12:00:00").toLocaleDateString(
@@ -155,16 +156,16 @@ export default async function BlogPostPage({
             </span>
             <ViewCount path={`/blog/${slug}`} />
           </p>
-          <h1 lang="en" className="text-4xl font-bold tracking-tight">
-            {post.title}
-          </h1>
-        </header>
+        </PageHeader>
         <TableOfContents headings={headings} />
         <article lang="en" className="mt-4">
           <MDXRemote
             source={mdxSource}
             options={mdxOptions}
-            components={mdxComponents}
+            components={createMdxComponents({
+              scrollableTable: t("scrollableTable"),
+              scrollableCode: t("scrollableCode"),
+            })}
           />
         </article>
       </div>
@@ -178,7 +179,7 @@ export default async function BlogPostPage({
           </p>
           <Link
             href={`/blog/${nextPost.slug}`}
-            className="mt-2 inline-flex min-h-11 items-center gap-2 text-lg font-semibold underline decoration-khaki/60 underline-offset-8 hover:decoration-khaki"
+            className="mt-2 inline-flex min-h-11 items-center gap-2 font-display text-2xl font-medium underline decoration-khaki/60 underline-offset-8 hover:decoration-khaki"
           >
             <span lang="en">{nextPost.title}</span>
             <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
@@ -186,13 +187,13 @@ export default async function BlogPostPage({
           <p className="mt-2">
             <Link
               href="/#projects"
-              className="inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-4 hover:opacity-80"
+              className="inline-flex min-h-11 items-center text-sm font-medium underline decoration-khaki/60 underline-offset-8 transition-colors hover:text-khaki hover:decoration-khaki"
             >
               {t("viewProjects")}
             </Link>
           </p>
         </nav>
       )}
-    </div>
+    </PageShell>
   );
 }

@@ -74,7 +74,10 @@ export function getMdxOptions() {
       remarkPlugins: [remarkGfm],
       rehypePlugins: [
         rehypeSlug,
-        [rehypePrettyCode, { theme: "github-light" }],
+        [
+          rehypePrettyCode,
+          { theme: { light: "github-light", dark: "github-dark" } },
+        ],
         [rehypeAutolinkHeadings, { behavior: "append" }],
       ] as never[],
     },

@@ -88,7 +88,11 @@ export async function generateMetadata({
 }
 
 export const viewport: Viewport = {
-  themeColor: "#f7f3e8",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f3e8" },
+    { media: "(prefers-color-scheme: dark)", color: "#211d18" },
+  ],
+  colorScheme: "light dark",
 };
 
 export default async function LocaleLayout({
@@ -114,6 +118,11 @@ export default async function LocaleLayout({
             __html: serializeJsonLd(getPersonJsonLd()),
           }}
         />
+        {/* Without JavaScript, animation initial states must not hide
+            content: force everything in main fully visible. */}
+        <noscript>
+          <style>{`main *, main { opacity: 1 !important; transform: none !important; }`}</style>
+        </noscript>
         <NextIntlClientProvider messages={messages}>
           <ClientLayout>{children}</ClientLayout>
         </NextIntlClientProvider>

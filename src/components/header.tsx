@@ -110,6 +110,7 @@ export default function Header() {
 
   return (
     <motion.header
+      data-print="hide"
       animate={{ y: hidden ? "-100%" : "0%" }}
       transition={{ duration: 0.25, ease: "easeInOut" }}
       className={`fixed top-0 left-0 right-0 z-50 border-b border-border pt-[env(safe-area-inset-top)] ${
@@ -169,7 +170,7 @@ export default function Header() {
                 key={social.name}
                 variant="ghost"
                 size="icon"
-                className="cursor-pointer hover:text-khaki size-11"
+                className="cursor-pointer hover:text-khaki"
                 asChild
               >
                 <a
@@ -189,18 +190,17 @@ export default function Header() {
           </div>
 
           <LanguageSwitcher />
-          <ModeToggle className="size-11" />
+          <ModeToggle />
         </nav>
 
         <div className="flex items-center gap-2 lg:hidden" id="mobile-menu">
           <LanguageSwitcher />
-          <ModeToggle className="size-11" />
+          <ModeToggle />
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger asChild>
               <Button
                 variant="outline"
                 size="icon"
-                className="size-11"
                 aria-label={t("openMenu")}
                 aria-expanded={menuOpen}
               >
@@ -251,7 +251,7 @@ export default function Header() {
                       key={social.name}
                       variant="outline"
                       size="icon"
-                      className="cursor-pointer size-11"
+                      className="cursor-pointer"
                       asChild
                     >
                       <a

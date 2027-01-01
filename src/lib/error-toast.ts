@@ -31,8 +31,14 @@ export function subscribeToToasts(listener: ToastListener): () => void {
   };
 }
 
-/** Show an error toast. Newest appears on top; at most 3 are visible. */
+/**
+ * Show an error toast. Newest appears on top; at most 3 are visible.
+ * An identical message already on screen is not stacked again: the
+ * existing toast id is returned and the stack is left untouched.
+ */
 export function toastError(message: string): number {
+  const existing = toasts.find((toast) => toast.message === message);
+  if (existing) return existing.id;
   const id = nextId++;
   toasts = [{ id, message }, ...toasts].slice(0, MAX_TOASTS);
   emit();

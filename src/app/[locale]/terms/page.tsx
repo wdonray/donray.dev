@@ -5,6 +5,11 @@ import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { routing, isAppLocale, LOCALE_LANG } from "@/i18n/routing";
 import { localeAlternates } from "@/i18n/metadata";
+import {
+  PageHeader,
+  PageSectionHeading,
+  PageShell,
+} from "@/components/page-header";
 
 const CONTACT_EMAIL = "donrayxwilliams@gmail.com";
 
@@ -59,37 +64,36 @@ export default async function TermsPage({
   const sections = t.raw("sections") as { title: string; body: string[] }[];
 
   return (
-    <div className="max-w-3xl mx-auto px-6 lg:px-8 pt-24 pb-16">
-      <div className="space-y-2">
-        <div className="h-1 w-10 rounded-full bg-primary" aria-hidden="true" />
-        <h1 className="text-3xl font-bold tracking-tight">{t("title")}</h1>
-        <p className="text-muted-foreground">
-          {t.rich("intro", {
-            date: t("effectiveDate"),
-            email: CONTACT_EMAIL,
-            link: (chunks) => (
-              <Link
-                href={`mailto:${CONTACT_EMAIL}`}
-                className="underline underline-offset-4 hover:text-foreground"
-              >
-                {chunks}
-              </Link>
-            ),
-          })}
-        </p>
-      </div>
-      <div className="mt-10 space-y-10">
+    <PageShell>
+      <PageHeader
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        description={t.rich("intro", {
+          date: t("effectiveDate"),
+          email: CONTACT_EMAIL,
+          link: (chunks) => (
+            <Link
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="underline underline-offset-4 hover:text-foreground"
+            >
+              {chunks}
+            </Link>
+          ),
+        })}
+      ></PageHeader>
+      <div className="mt-12 space-y-12">
         {sections.map((section, index) => (
           <section
             key={section.title}
             aria-labelledby={`terms-${index + 1}-heading`}
+            className="border-t border-border pt-10"
           >
-            <h2
+            <PageSectionHeading
               id={`terms-${index + 1}-heading`}
-              className="text-xl font-bold tracking-tight mb-4"
+              className="mb-5"
             >
               {section.title}
-            </h2>
+            </PageSectionHeading>
             <div className="space-y-3">
               {section.body.map((paragraph, index) => (
                 <p
@@ -103,6 +107,6 @@ export default async function TermsPage({
           </section>
         ))}
       </div>
-    </div>
+    </PageShell>
   );
 }

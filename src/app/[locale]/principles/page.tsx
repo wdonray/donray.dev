@@ -5,6 +5,11 @@ import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { routing, isAppLocale, LOCALE_LANG } from "@/i18n/routing";
 import { localeAlternates } from "@/i18n/metadata";
+import {
+  PageHeader,
+  PageSectionHeading,
+  PageShell,
+} from "@/components/page-header";
 
 export async function generateMetadata({
   params,
@@ -57,24 +62,25 @@ export default async function PrinciplesPage({
   const items = t.raw("items") as { title: string; body: string[] }[];
 
   return (
-    <div className="max-w-3xl mx-auto px-6 lg:px-8 pt-24 pb-16">
-      <div className="space-y-2">
-        <div className="h-1 w-10 rounded-full bg-primary" aria-hidden="true" />
-        <h1 className="text-3xl font-bold tracking-tight">{t("title")}</h1>
-        <p className="text-muted-foreground">{t("intro")}</p>
-      </div>
-      <div className="mt-10 space-y-10">
+    <PageShell>
+      <PageHeader
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        description={t("intro")}
+      />
+      <div className="mt-12 space-y-12">
         {items.map((principle, index) => (
           <section
             key={principle.title}
             aria-labelledby={`principle-${index + 1}-heading`}
+            className="border-t border-border pt-10"
           >
-            <h2
+            <PageSectionHeading
               id={`principle-${index + 1}-heading`}
-              className="text-xl font-bold tracking-tight mb-4"
+              className="mb-5"
             >
               {principle.title}
-            </h2>
+            </PageSectionHeading>
             <div className="space-y-3">
               {principle.body.map((paragraph, index) => (
                 <p
@@ -87,13 +93,13 @@ export default async function PrinciplesPage({
             </div>
           </section>
         ))}
-        <section aria-labelledby="what-i-am-looking-for">
-          <h2
-            id="what-i-am-looking-for"
-            className="text-xl font-bold tracking-tight mb-4"
-          >
+        <section
+          aria-labelledby="what-i-am-looking-for"
+          className="border-t border-border pt-10"
+        >
+          <PageSectionHeading id="what-i-am-looking-for" className="mb-5">
             {t("lookingFor")}
-          </h2>
+          </PageSectionHeading>
           <p className="text-muted-foreground leading-relaxed">
             {t.rich("lookingForBody", {
               link: (chunks) => (
@@ -108,6 +114,6 @@ export default async function PrinciplesPage({
           </p>
         </section>
       </div>
-    </div>
+    </PageShell>
   );
 }

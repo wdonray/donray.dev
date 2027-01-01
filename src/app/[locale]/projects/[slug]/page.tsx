@@ -10,6 +10,11 @@ import { Badge } from "@/components/ui/badge";
 import { getProject, PROJECTS } from "@/lib/projects";
 import { getFaqJsonLd, serializeJsonLd } from "@/lib/schema";
 import { LiveStats } from "@/components/live-stats";
+import {
+  PageHeader,
+  PageSectionHeading,
+  PageShell,
+} from "@/components/page-header";
 import { routing, isAppLocale, LOCALE_LANG } from "@/i18n/routing";
 import { localeAlternates } from "@/i18n/metadata";
 
@@ -112,31 +117,32 @@ export default async function ProjectPage({
     | undefined;
 
   return (
-    <div className="max-w-3xl mx-auto px-6 lg:px-8 pt-24 pb-16">
+    <PageShell>
       <Link
         href="/#projects"
-        className="mb-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary underline underline-offset-4 hover:opacity-80"
+        className="mb-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium underline decoration-khaki/60 underline-offset-8 transition-colors hover:text-khaki hover:decoration-khaki"
       >
         <ArrowLeft className="size-4" aria-hidden="true" />
         {tc("backToProjects")}
       </Link>
       <article className="space-y-8">
-        <header>
-          <div className="flex items-start gap-6">
-            <div className="flex-1 space-y-4">
-              <p className="text-sm font-medium text-primary uppercase tracking-wide">
-                {tc("project")} · {t(`${slug}.role`)}
-              </p>
-              {project.status === "discontinued" && (
-                <Badge variant="outline">{tc("discontinued")}</Badge>
-              )}
-              {project.status === "maintenance" && (
-                <Badge variant="outline">{tc("maintenance")}</Badge>
-              )}
-              {!project.status && <Badge variant="outline">{tc("live")}</Badge>}
-              <h1 className="text-4xl font-bold tracking-tight">{title}</h1>
-              <p className="text-lg text-muted-foreground">
-                {t(`${slug}.subtitle`)}
+        <div className="flex items-start gap-6">
+          <div className="min-w-0 flex-1">
+            <PageHeader
+              eyebrow={`${tc("project")} · ${t(`${slug}.role`)}`}
+              title={title}
+              description={t(`${slug}.subtitle`)}
+            >
+              <p>
+                {project.status === "discontinued" && (
+                  <Badge variant="outline">{tc("discontinued")}</Badge>
+                )}
+                {project.status === "maintenance" && (
+                  <Badge variant="outline">{tc("maintenance")}</Badge>
+                )}
+                {!project.status && (
+                  <Badge variant="outline">{tc("live")}</Badge>
+                )}
               </p>
               <ul
                 className="flex flex-wrap gap-2"
@@ -155,7 +161,7 @@ export default async function ProjectPage({
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${tc("visitLiveSite")}: ${title} ${tCommon("opensInNewTab")}`}
-                    className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary underline underline-offset-4 hover:opacity-80"
+                    className="inline-flex min-h-11 items-center gap-2 font-medium underline decoration-khaki/60 underline-offset-8 transition-colors hover:text-khaki hover:decoration-khaki"
                   >
                     <ExternalLink className="size-4" aria-hidden="true" />
                     {tc("visitLiveSite")}
@@ -167,7 +173,7 @@ export default async function ProjectPage({
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${tc("viewArchivedSite")}: ${title} ${tCommon("opensInNewTab")}`}
-                    className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary underline underline-offset-4 hover:opacity-80"
+                    className="inline-flex min-h-11 items-center gap-2 font-medium underline decoration-khaki/60 underline-offset-8 transition-colors hover:text-khaki hover:decoration-khaki"
                   >
                     <ExternalLink className="size-4" aria-hidden="true" />
                     {tc("viewArchivedSite")}
@@ -179,30 +185,37 @@ export default async function ProjectPage({
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${tc("viewOnGitHub")}: ${title} ${tCommon("opensInNewTab")}`}
-                    className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary underline underline-offset-4 hover:opacity-80"
+                    className="inline-flex min-h-11 items-center gap-2 font-medium underline decoration-khaki/60 underline-offset-8 transition-colors hover:text-khaki hover:decoration-khaki"
                   >
                     <Github className="size-4" aria-hidden="true" />
                     {tc("viewOnGitHub")}
                   </a>
                 )}
               </div>
-            </div>
-            {project.image && (
-              <div className="relative w-24 h-24 sm:w-32 sm:h-32 flex-shrink-0 overflow-hidden rounded-xl border shadow-sm">
-                <Image
-                  src={project.image}
-                  alt={t(`${slug}.imageAlt`) || title}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 640px) 96px, 128px"
-                />
-              </div>
-            )}
+            </PageHeader>
           </div>
-        </header>
+          {project.image ? (
+            <div className="relative flex size-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-border bg-card sm:size-32">
+              <Image
+                src={project.image}
+                alt={t(`${slug}.imageAlt`) || title}
+                fill
+                className="object-contain p-4"
+                sizes="(max-width: 640px) 96px, 128px"
+              />
+            </div>
+          ) : (
+            <div
+              className="flex size-24 shrink-0 items-center justify-center rounded-2xl border border-border bg-muted font-display text-5xl font-medium text-khaki sm:size-32"
+              aria-hidden="true"
+            >
+              {title.charAt(0).toLowerCase()}.
+            </div>
+          )}
+        </div>
 
         {project.screenshot && (
-          <figure className="overflow-hidden rounded-xl border shadow-sm">
+          <figure className="overflow-hidden rounded-xl border border-border">
             <Image
               src={project.screenshot}
               alt={t(`${slug}.screenshotAlt`) || tc("screenshotAlt", { title })}
@@ -224,12 +237,9 @@ export default async function ProjectPage({
 
         {features && features.length > 0 && (
           <section aria-labelledby="features-heading">
-            <h2
-              id="features-heading"
-              className="text-2xl font-bold tracking-tight mb-4"
-            >
+            <PageSectionHeading id="features-heading" className="mb-5">
               {tc("features")}
-            </h2>
+            </PageSectionHeading>
             <ul className="list-disc pl-6 space-y-2 text-muted-foreground leading-relaxed">
               {features.map((feature, i) => (
                 <li key={i}>{feature}</li>
@@ -259,12 +269,9 @@ export default async function ProjectPage({
 
         {faq && faq.length > 0 && (
           <section aria-labelledby="faq-heading">
-            <h2
-              id="faq-heading"
-              className="text-2xl font-bold tracking-tight mb-4"
-            >
+            <PageSectionHeading id="faq-heading" className="mb-5">
               {tc("faq")}
-            </h2>
+            </PageSectionHeading>
             <div className="space-y-6">
               {faq.map((item, i) => (
                 <div key={i}>
@@ -309,6 +316,6 @@ export default async function ProjectPage({
           <ArrowRight className="size-4" aria-hidden="true" />
         </Link>
       </nav>
-    </div>
+    </PageShell>
   );
 }

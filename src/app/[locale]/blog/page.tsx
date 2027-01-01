@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { ArrowRight } from "lucide-react";
 import { POSTS } from "@/lib/blog";
 import ViewCount from "@/components/view-count";
+import { PageHeader, PageShell } from "@/components/page-header";
 import { routing, isAppLocale, LOCALE_LANG } from "@/i18n/routing";
 import { localeAlternates } from "@/i18n/metadata";
 
@@ -60,23 +61,21 @@ export default async function BlogIndexPage({
   const activeLocale = await getLocale();
 
   return (
-    <div className="max-w-3xl mx-auto px-6 lg:px-8 pt-24 pb-16">
-      <div className="space-y-2">
-        <div className="h-1 w-10 rounded-full bg-primary" aria-hidden="true" />
-        <h1 className="text-3xl font-bold tracking-tight">{t("title")}</h1>
-        <p className="text-muted-foreground">{t("description")}</p>
+    <PageShell>
+      <PageHeader
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        description={t("description")}
+      >
         {locale !== "en" && (
           <p className="text-sm text-muted-foreground italic">
             {t("englishOnly")}
           </p>
         )}
-      </div>
-      <div className="mt-10 space-y-6">
+      </PageHeader>
+      <div className="mt-12 divide-y divide-border border-y border-border">
         {POSTS.map((post) => (
-          <article
-            key={post.slug}
-            className="rounded-xl border bg-card p-6 shadow-sm"
-          >
+          <article key={post.slug} className="py-8 first:pt-8">
             <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
               <span>
                 <time dateTime={post.date}>
@@ -93,7 +92,10 @@ export default async function BlogIndexPage({
               </span>
               <ViewCount path={`/blog/${post.slug}`} />
             </p>
-            <h2 lang="en" className="mt-2 text-xl font-bold tracking-tight">
+            <h2
+              lang="en"
+              className="mt-3 font-display text-3xl leading-tight font-medium tracking-[-0.02em] text-balance"
+            >
               <Link
                 href={`/blog/${post.slug}`}
                 className="inline-flex min-h-11 items-center transition-colors hover:text-primary"
@@ -101,13 +103,16 @@ export default async function BlogIndexPage({
                 {post.title}
               </Link>
             </h2>
-            <p lang="en" className="mt-2 text-sm text-muted-foreground">
+            <p
+              lang="en"
+              className="mt-3 max-w-2xl leading-7 text-muted-foreground"
+            >
               {post.excerpt}
             </p>
             <Link
               href={`/blog/${post.slug}`}
               aria-label={`${t("readPost")}: ${post.title}`}
-              className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary underline underline-offset-4 hover:opacity-80"
+              className="mt-3 inline-flex min-h-11 items-center gap-2 font-medium underline decoration-khaki/60 underline-offset-8 transition-colors hover:text-khaki hover:decoration-khaki"
             >
               {t("readPost")}
               <ArrowRight className="size-4" aria-hidden="true" />
@@ -115,6 +120,6 @@ export default async function BlogIndexPage({
           </article>
         ))}
       </div>
-    </div>
+    </PageShell>
   );
 }

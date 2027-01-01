@@ -112,6 +112,15 @@ describe("toast store", () => {
     collector.unsubscribe();
   });
 
+  it("does not stack a duplicate message", () => {
+    const collector = collectToasts();
+    const a = toastError("same failure");
+    const b = toastError("same failure");
+    expect(b).toBe(a);
+    expect(collector.getToasts()).toHaveLength(1);
+    collector.unsubscribe();
+  });
+
   it("returns unique ids", () => {
     const collector = collectToasts();
     const a = toastError("a");

@@ -43,7 +43,8 @@
     "chartTable": "以表格查看每日页面浏览量",
     "chartDate": "日期",
     "goHome": "返回首页",
-    "readBlog": "阅读博客"
+    "readBlog": "阅读博客",
+    "eyebrow": "公开统计"
   },
   "blog": {
     "backToBlog": "返回博客",
@@ -57,7 +58,10 @@
     "metaTitle": "博客：工程管理与前端笔记",
     "metaDescription": "Donray Williams 关于工程管理、前端架构、代码审查和 Web 构建的笔记。文章为英文。",
     "keepReading": "继续阅读",
-    "viewProjects": "查看项目"
+    "viewProjects": "查看项目",
+    "eyebrow": "文章",
+    "scrollableTable": "可滚动表格",
+    "scrollableCode": "可滚动代码块"
   },
   "footer": {
     "buyMeACoffee": "请我喝杯咖啡",
@@ -333,9 +337,9 @@
     },
     "projects": {
       "active": "进行中的项目",
-      "archivedSite": "归档站点",
-      "details": "详情 →",
-      "detailsLabel": "详情：{title}",
+      "archivedSite": "查看归档站点",
+      "details": "项目详情",
+      "detailsLabel": "项目详情：{title}",
       "eyebrow": "01 · 精选项目",
       "featured": "精选项目",
       "past": "过往项目",
@@ -481,7 +485,8 @@
     "lookingForBody": "我在 Justworks 很满意，并不在寻找新职位。我欢迎同行交流、导师指导和演讲邀请。如果其中一项合适，<link>我们聊聊</link>。",
     "title": "我的管理之道",
     "metaTitle": "我的管理之道：管理原则",
-    "metaDescription": "Donray Williams 在 Justworks 负责用户引导和账单前端时所遵循的管理原则。"
+    "metaDescription": "Donray Williams 在 Justworks 负责用户引导和账单前端时所遵循的管理原则。",
+    "eyebrow": "领导力"
   },
   "privacy": {
     "description": "donray.dev 如何处理你的数据：收集什么、不收集什么，以及你的权利。",
@@ -541,7 +546,8 @@
     "title": "隐私政策",
     "metaTitle": "donray.dev 隐私政策",
     "metaDescription": "donray.dev 为公开统计收集什么、不收集什么、记录保留多久，以及你的权利。",
-    "languageNote": "本政策以英文、西班牙文、简体中文和他加禄文发布。如果译文与英文版不一致，以英文版为准。"
+    "languageNote": "本政策以英文、西班牙文、简体中文和他加禄文发布。如果译文与英文版不一致，以英文版为准。",
+    "eyebrow": "法律"
   },
   "projectPage": {
     "discontinued": "已停止运营",
@@ -780,7 +786,8 @@
     ],
     "title": "使用条款",
     "metaTitle": "donray.dev 使用条款",
-    "metaDescription": "使用 donray.dev 的条款：内容归属、合理使用、免责声明和责任限制。"
+    "metaDescription": "使用 donray.dev 的条款：内容归属、合理使用、免责声明和责任限制。",
+    "eyebrow": "法律"
   },
   "uses": {
     "description": "Donray Williams 用来构建的工具：编辑器、语言、框架和基础设施。",
@@ -886,7 +893,8 @@
     "title": "工具",
     "intro": "我构建和交付软件时顺手用的工具。",
     "metaTitle": "工具：构建软件所用的工具",
-    "metaDescription": "Donray Williams 用来构建和交付软件的编辑器、语言、框架和基础设施。"
+    "metaDescription": "Donray Williams 用来构建和交付软件的编辑器、语言、框架和基础设施。",
+    "eyebrow": "工具箱"
   },
   "version": {
     "title": "版本",
@@ -899,7 +907,9 @@
     "noReleases": "未找到版本。",
     "releaseNotesLabel": "v{version} 发布说明（在新标签页中打开）",
     "metaTitle": "版本：donray.dev 部署历史",
-    "metaDescription": "donray.dev 的发布历史，最新的部署在前，并标明当前线上版本。"
+    "metaDescription": "donray.dev 的发布历史，最新的部署在前，并标明当前线上版本。",
+    "eyebrow": "部署记录",
+    "retry": "重新加载版本记录"
   },
   "versionReload": {
     "dismiss": "关闭",

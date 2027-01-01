@@ -32,12 +32,13 @@ export default function VersionReloadToast() {
     <div
       role="status"
       aria-live="polite"
-      className="fixed right-4 bottom-4 z-50 flex max-w-[calc(100vw-2rem)] items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 text-sm text-card-foreground shadow-lg"
+      data-print="hide"
+      className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex max-w-[calc(100vw-2rem)] items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 text-sm text-card-foreground shadow-lg"
     >
       <p className="leading-snug">{t("message")}</p>
       <Button
         type="button"
-        className="min-h-11 shrink-0"
+        className="shrink-0"
         onClick={() => window.location.reload()}
       >
         {t("reload")}

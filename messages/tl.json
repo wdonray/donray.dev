@@ -43,7 +43,8 @@
     "chartTable": "Pang-araw-araw na page views bilang talahanayan",
     "chartDate": "Petsa",
     "goHome": "Pumunta sa homepage",
-    "readBlog": "Basahin ang blog"
+    "readBlog": "Basahin ang blog",
+    "eyebrow": "Pampublikong stats"
   },
   "blog": {
     "backToBlog": "Bumalik sa blog",
@@ -57,7 +58,10 @@
     "metaTitle": "Blog: mga tala sa engineering management at frontend",
     "metaDescription": "Mga tala ni Donray Williams tungkol sa engineering management, frontend architecture, code review, at pagbuo para sa web. Nasa Ingles ang mga post.",
     "keepReading": "Ipagpatuloy ang pagbabasa",
-    "viewProjects": "Tingnan ang mga proyekto"
+    "viewProjects": "Tingnan ang mga proyekto",
+    "eyebrow": "Mga sulatin",
+    "scrollableTable": "Table na maaaring i-scroll",
+    "scrollableCode": "Code block na maaaring i-scroll"
   },
   "footer": {
     "buyMeACoffee": "Bilhan mo ako ng kape",
@@ -117,7 +121,7 @@
       "companyDetails": "Mga detalye ng {company}",
       "current": "Kasalukuyan",
       "earlierLabel": "Mas maagang propesyonal na karanasan",
-      "hideEarlier": "Itago ang Mas Maagang Experience",
+      "hideEarlier": "Itago ang mas maagang karanasan",
       "jobs": [
         {
           "company": "Justworks",
@@ -268,7 +272,7 @@
       "technologiesAt": "Mga teknolohiyang ginamit sa {company}",
       "timelineLabel": "Timeline ng propesyonal na karanasan",
       "title": "Karanasan",
-      "viewEarlier": "Tingnan ang Mas Maagang Experience"
+      "viewEarlier": "Tingnan ang mas maagang karanasan"
     },
     "faq": {
       "eyebrow": "05 · Mga tanong",
@@ -333,16 +337,16 @@
     },
     "projects": {
       "active": "Aktibong projects",
-      "archivedSite": "Naka-archive na Site",
-      "details": "Mga detalye →",
-      "detailsLabel": "Mga detalye tungkol sa {title}",
+      "archivedSite": "Tingnan ang archived site",
+      "details": "Mga detalye ng proyekto",
+      "detailsLabel": "Mga detalye ng proyekto: {title}",
       "eyebrow": "01 · Piling trabaho",
       "featured": "Tampok na proyekto",
       "past": "Mga nakaraang projects",
       "technologies": "Mga teknolohiyang ginamit sa {title}",
       "title": "Mga Proyekto",
       "viewOnGitHub": "Tingnan sa GitHub",
-      "visitSite": "Bisitahin ang Site",
+      "visitSite": "Bisitahin ang site",
       "discontinued": "Itinigil na",
       "maintenance": "Naka-maintenance mode"
     },
@@ -481,7 +485,8 @@
     "lookingForBody": "Masaya ako sa Justworks at hindi naghahanap ng bagong role. Bukas ako sa peer conversations, mentorship, at speaking invitations. Kung akma ang isa sa mga iyon, <link>mag-usap tayo</link>.",
     "title": "Paano Ako Namumuno",
     "metaTitle": "Paano Ako Namumuno: mga prinsipyo sa pamamahala",
-    "metaDescription": "Ang mga prinsipyo sa pamamahala na sinusunod ni Donray Williams habang pinamumunuan ang frontend para sa onboarding at billing sa Justworks."
+    "metaDescription": "Ang mga prinsipyo sa pamamahala na sinusunod ni Donray Williams habang pinamumunuan ang frontend para sa onboarding at billing sa Justworks.",
+    "eyebrow": "Pamumuno"
   },
   "privacy": {
     "description": "Paano hinahawakan ng donray.dev ang data mo: ano ang kinokolekta, ano ang hindi, at ang mga karapatan mo.",
@@ -541,7 +546,8 @@
     "title": "Patakaran sa Pagkapribado",
     "metaTitle": "Patakaran sa Pagkapribado ng donray.dev",
     "metaDescription": "Ano ang kinokolekta ng donray.dev para sa pampublikong analytics nito, ano ang hindi, gaano katagal iniingatan ang mga record, at ang mga karapatan mo.",
-    "languageNote": "Inilalathala ang patakarang ito sa Ingles, Espanyol, Simplified Chinese, at Tagalog. Kung naiiba ang isang salin sa bersyong Ingles, ang bersyong Ingles ang mananaig."
+    "languageNote": "Inilalathala ang patakarang ito sa Ingles, Espanyol, Simplified Chinese, at Tagalog. Kung naiiba ang isang salin sa bersyong Ingles, ang bersyong Ingles ang mananaig.",
+    "eyebrow": "Legal"
   },
   "projectPage": {
     "discontinued": "Itinigil na",
@@ -782,7 +788,8 @@
     ],
     "title": "Mga Tuntunin sa Paggamit",
     "metaTitle": "Mga Tuntunin sa Paggamit ng donray.dev",
-    "metaDescription": "Mga tuntunin sa paggamit ng donray.dev: pagmamay-ari ng content, katanggap-tanggap na paggamit, mga disclaimer, at limitasyon ng pananagutan."
+    "metaDescription": "Mga tuntunin sa paggamit ng donray.dev: pagmamay-ari ng content, katanggap-tanggap na paggamit, mga disclaimer, at limitasyon ng pananagutan.",
+    "eyebrow": "Legal"
   },
   "uses": {
     "description": "Ang mga tools na ginagamit ni Donray Williams sa pagbuo: editors, languages, frameworks, at infrastructure.",
@@ -888,7 +895,8 @@
     "title": "Mga Ginagamit",
     "intro": "Ang mga tools na inaabot ko para bumuo at mag-ship ng software.",
     "metaTitle": "Mga Ginagamit: mga tool sa pagbuo ng software",
-    "metaDescription": "Mga editor, language, framework, at infrastructure na ginagamit ni Donray Williams sa pagbuo at pag-ship ng software."
+    "metaDescription": "Mga editor, language, framework, at infrastructure na ginagamit ni Donray Williams sa pagbuo at pag-ship ng software.",
+    "eyebrow": "Mga gamit"
   },
   "version": {
     "title": "Bersyon",
@@ -901,7 +909,9 @@
     "noReleases": "Walang nahanap na releases.",
     "releaseNotesLabel": "Mga tala ng release na v{version} (magbubukas sa bagong tab)",
     "metaTitle": "Bersyon: kasaysayan ng deploy ng donray.dev",
-    "metaDescription": "Kasaysayan ng mga release ng donray.dev, pinakabagong deploy muna, kasama ang bersyong live ngayon."
+    "metaDescription": "Kasaysayan ng mga release ng donray.dev, pinakabagong deploy muna, kasama ang bersyong live ngayon.",
+    "eyebrow": "Kasaysayan ng deploy",
+    "retry": "Subukang i-load ulit ang mga release"
   },
   "versionReload": {
     "dismiss": "I-dismiss",

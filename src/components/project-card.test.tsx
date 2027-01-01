@@ -60,11 +60,11 @@ describe("ProjectCard branches", () => {
     expect(link).toHaveAttribute("target", "_blank");
   });
 
-  it("still renders the Details link with no external url or github", () => {
+  it("still renders the project details link with no external url or github", () => {
     render(<ProjectCard project={base} index={0} />);
     expect(
       screen.getByRole("link", {
-        name: /details about test project/i,
+        name: /project details: test project/i,
       }),
     ).toHaveAttribute("href", "/projects/test");
   });
@@ -92,7 +92,7 @@ describe("ProjectCard branches", () => {
     );
     expect(
       screen.getByRole("link", {
-        name: "Visit Site: Test Project (opens in new tab)",
+        name: "Visit site: Test Project (opens in new tab)",
       }),
     ).toHaveAttribute("target", "_blank");
   });
