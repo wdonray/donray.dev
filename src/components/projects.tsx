@@ -179,7 +179,7 @@ export function ProjectCard({
       ) : (
         <>
           {project.image ? (
-            <div className="relative mb-8 flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl border border-border bg-card">
+            <div className="relative mb-8 flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl border border-border bg-muted">
               <Image
                 src={project.image}
                 alt={project.imageAlt || project.title}

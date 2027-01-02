@@ -39,17 +39,8 @@ export default function ViewCount({ path }: { path: string }) {
   }, [path]);
 
   if (views === null) {
-    return (
-      <span
-        className="inline-flex min-w-36 items-center gap-3"
-        aria-hidden={!unavailable}
-      >
-        <span aria-hidden="true">·</span>
-        {unavailable ? (
-          <span className="sr-only">{t("unavailable")}</span>
-        ) : null}
-      </span>
-    );
+    if (unavailable) return <span className="sr-only">{t("unavailable")}</span>;
+    return <span className="inline-flex min-w-36" aria-hidden="true" />;
   }
 
   return (

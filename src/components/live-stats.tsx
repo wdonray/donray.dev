@@ -83,7 +83,7 @@ export function LiveStats({
         >
           {t("title")}
         </h2>
-        <div className="flex min-h-36 items-center border-y border-border py-6 text-sm text-muted-foreground">
+        <div className="flex min-h-24 items-center border-y border-border py-6 text-sm text-muted-foreground">
           <p role="status">
             {state.status === "loading" ? t("loading") : t("unavailable")}
           </p>
