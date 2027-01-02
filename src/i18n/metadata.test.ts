@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { localeAlternates, absoluteLocaleUrls } from "./metadata";
+import {
+  localeAlternates,
+  absoluteLocaleUrls,
+  englishAlternates,
+} from "./metadata";
 
 describe("localeAlternates", () => {
   it("builds hreflang alternates for a path", () => {
@@ -47,5 +51,17 @@ describe("absoluteLocaleUrls", () => {
       "https://www.donray.dev/zh",
       "https://www.donray.dev/tl",
     ]);
+  });
+});
+
+describe("englishAlternates", () => {
+  it("canonicalizes English-only content to the English URL", () => {
+    expect(englishAlternates("/blog/review-to-learn")).toEqual({
+      canonical: "/blog/review-to-learn",
+      languages: {
+        "x-default": "/blog/review-to-learn",
+        en: "/blog/review-to-learn",
+      },
+    });
   });
 });

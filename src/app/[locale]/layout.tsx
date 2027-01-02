@@ -54,7 +54,7 @@ export async function generateMetadata({
       },
     },
     openGraph: {
-      title: "Donray Williams | Frontend Engineering Manager",
+      title: t("title"),
       description: t("ogDescription"),
       url: alternates.canonical,
       siteName: t("siteName"),
@@ -68,19 +68,19 @@ export async function generateMetadata({
           url: "/og-image.png",
           width: 1200,
           height: 630,
-          alt: "Donray Williams | Frontend Engineering Manager",
+          alt: t("ogImageAlt"),
         },
         {
           url: "/search-portrait.jpg",
           width: 1200,
           height: 1200,
-          alt: "Donray Williams, Frontend Engineering Manager",
+          alt: t("portraitAlt"),
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: "Donray Williams | Frontend Engineering Manager",
+      title: t("title"),
       description: t("ogDescription"),
       images: ["/og-image.png"],
     },
@@ -88,7 +88,11 @@ export async function generateMetadata({
 }
 
 export const viewport: Viewport = {
-  themeColor: "#f7f3e8",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f3e8" },
+    { media: "(prefers-color-scheme: dark)", color: "#211d18" },
+  ],
+  colorScheme: "light dark",
 };
 
 export default async function LocaleLayout({
@@ -114,6 +118,11 @@ export default async function LocaleLayout({
             __html: serializeJsonLd(getPersonJsonLd()),
           }}
         />
+        {/* Without JavaScript, animation initial states must not hide
+            content: force everything in main fully visible. */}
+        <noscript>
+          <style>{`main *, main { opacity: 1 !important; transform: none !important; }`}</style>
+        </noscript>
         <NextIntlClientProvider messages={messages}>
           <ClientLayout>{children}</ClientLayout>
         </NextIntlClientProvider>

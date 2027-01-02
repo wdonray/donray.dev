@@ -4,9 +4,10 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { version } from "../../../../package.json";
 import VersionInfo from "@/components/version-info";
+import { PageShell } from "@/components/page-header";
 import { RELEASES_API, toRelease, type Release } from "@/lib/version";
 import { reportError } from "@/lib/report-error";
-import { routing, isAppLocale } from "@/i18n/routing";
+import { routing, isAppLocale, LOCALE_LANG } from "@/i18n/routing";
 import { localeAlternates } from "@/i18n/metadata";
 
 export async function generateMetadata({
@@ -17,11 +18,33 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isAppLocale(locale)) return {};
   const t = await getTranslations({ locale, namespace: "version" });
+  const tm = await getTranslations({ locale, namespace: "metadata" });
   const alternates = localeAlternates("/version", locale);
   return {
-    title: t("title"),
-    description: t("description"),
+    title: t("metaTitle"),
+    description: t("metaDescription"),
     alternates,
+    openGraph: {
+      title: t("metaTitle"),
+      description: t("metaDescription"),
+      url: alternates.canonical,
+      siteName: tm("siteName"),
+      locale: LOCALE_LANG[locale],
+      images: [
+        {
+          url: "/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: tm("ogImageAlt"),
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("metaTitle"),
+      description: t("metaDescription"),
+      images: ["/og-image.png"],
+    },
   };
 }
 
@@ -65,8 +88,8 @@ export default async function VersionPage({
   const initialReleases = await getRecentReleases();
 
   return (
-    <div className="min-h-screen flex items-start justify-center px-4 md:px-16 pt-24 pb-16">
+    <PageShell>
       <VersionInfo currentVersion={version} initialReleases={initialReleases} />
-    </div>
+    </PageShell>
   );
 }

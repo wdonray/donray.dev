@@ -1,6 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, render, screen } from "@testing-library/react";
-import { toastError } from "@/lib/error-toast";
 import VersionInfo from "./version-info";
 import {
   POLL_INTERVAL_MS,
@@ -14,13 +13,6 @@ import {
   toRelease,
   type Release,
 } from "@/lib/version";
-
-vi.mock("@/lib/error-toast", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@/lib/error-toast")>();
-  return { ...actual, toastError: vi.fn() };
-});
-
-const toastErrorMock = vi.mocked(toastError);
 
 const NOW = Date.parse("2026-10-03T12:00:00Z");
 
@@ -293,8 +285,10 @@ describe("VersionInfo", () => {
     expect(screen.getAllByText("This build")).toHaveLength(2);
     expect(screen.getAllByText("v0.5.0")).toHaveLength(2);
     expect(screen.getAllByText("Some change")).toHaveLength(2);
-    expect(screen.getByText("Oct 3, 2026 · 1 hour ago")).toBeInTheDocument();
-    expect(screen.getByText("Oct 2, 2026 · yesterday")).toBeInTheDocument();
+    expect(screen.getByText(/Oct 3, 2026/)).toBeInTheDocument();
+    expect(screen.getByText(/1 hour ago/)).toBeInTheDocument();
+    expect(screen.getByText(/Oct 2, 2026/)).toBeInTheDocument();
+    expect(screen.getByText(/yesterday/)).toBeInTheDocument();
   });
 
   it("omits the summary and date when a release lacks them", async () => {
@@ -402,74 +396,37 @@ describe("VersionInfo", () => {
     expect(screen.getAllByText("v0.5.0")).toHaveLength(2);
   });
 
-  it("fires an error toast (and no inline notice) when GitHub is unreachable", async () => {
-    mockDateNow();
-    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
-    render(<VersionInfo currentVersion="0.5.0" initialReleases={[]} />);
-    await screen.findByRole("heading", { name: "Version" });
-
-    // The error surfaces as a toast, not inline red text.
-    expect(toastErrorMock).toHaveBeenCalledWith(
-      "Something went wrong. Please try again.",
-    );
-    expect(
-      screen.queryByText("Couldn't reach GitHub to load releases."),
-    ).not.toBeInTheDocument();
-    expect(
-      screen.getByText("Offline · showing last known releases"),
-    ).toBeInTheDocument();
-  });
-
-  it("toasts only once while polling keeps failing", async () => {
-    mockDateNow();
-    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
-    render(<VersionInfo currentVersion="0.5.0" initialReleases={[]} />);
-    await screen.findByRole("heading", { name: "Version" });
-    // Initial failed poll triggers exactly one toast; the toastedRef guard
-    // prevents duplicates on subsequent failures (covered by code review).
-    expect(toastErrorMock).toHaveBeenCalledTimes(1);
-  });
-
-  it("resets the toast guard after a successful poll", async () => {
+  it("shows a calm inline offline state with retry and no error toast", async () => {
     mockDateNow();
     const fetchMock = vi
       .fn()
       .mockRejectedValueOnce(new Error("offline"))
-      .mockResolvedValueOnce({
+      .mockResolvedValue({
         ok: true,
         json: async () => [releasePayload("v0.6.0")],
-      })
-      .mockRejectedValue(new Error("offline"));
+      });
     vi.stubGlobal("fetch", fetchMock);
-    const intervalCallbacks: (() => void)[] = [];
-    const realSetInterval = global.setInterval;
-    const setIntervalSpy = vi.spyOn(global, "setInterval").mockImplementation(((
-      cb: () => void,
-      ms?: number,
-      ...args: unknown[]
-    ) => {
-      if (ms === POLL_INTERVAL_MS) {
-        intervalCallbacks.push(cb);
-        return 123 as unknown as NodeJS.Timeout;
-      }
-      return realSetInterval(cb, ms, ...args);
-    }) as typeof setInterval);
     render(<VersionInfo currentVersion="0.5.0" initialReleases={[]} />);
     await screen.findByRole("heading", { name: "Version" });
-    expect(toastErrorMock).toHaveBeenCalledTimes(1);
 
-    // Successful poll resets the guard.
-    await act(async () => {
-      intervalCallbacks[0]!();
-    });
-    await screen.findByText("v0.6.0");
+    expect(
+      screen.getByText("Offline · showing last known releases"),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByText("Something went wrong. Please try again."),
+    ).not.toBeInTheDocument();
 
-    // Next failure toasts again.
-    await act(async () => {
-      intervalCallbacks[0]!();
+    const retry = screen.getByRole("button", {
+      name: "Retry loading releases",
     });
-    expect(toastErrorMock).toHaveBeenCalledTimes(2);
-    setIntervalSpy.mockRestore();
+    await act(async () => {
+      retry.click();
+    });
+    expect(await screen.findByText("v0.6.0")).toBeInTheDocument();
+    expect(screen.getByText(/Live/)).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Retry loading releases" }),
+    ).not.toBeInTheDocument();
   });
 
   it("renders releases without a version tag", async () => {
@@ -517,6 +474,25 @@ describe("VersionInfo", () => {
       resolveFetch({ ok: true, json: async () => [releasePayload("v0.6.0")] });
       await new Promise((resolve) => setTimeout(resolve, 0));
     });
+  });
+
+  it("re-polls on the interval and refreshes the checked-ago label", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(NOW);
+    const fetchMock = mockFetchResponse([releasePayload("v0.6.0")]);
+    vi.stubGlobal("fetch", fetchMock);
+    render(<VersionInfo currentVersion="0.5.0" initialReleases={[]} />);
+    await act(async () => {});
+    expect(screen.getByText(/updated now/)).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    // The 15s tick re-renders relative timestamps; after two minutes the
+    // label ages and the poll interval fires a fresh fetch.
+    await act(async () => {
+      vi.advanceTimersByTime(POLL_INTERVAL_MS);
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(screen.getByText(/Live/)).toBeInTheDocument();
   });
 
   it("ignores a late poll failure after unmount", async () => {

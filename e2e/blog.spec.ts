@@ -8,19 +8,18 @@ test.describe("blog post page", () => {
     // fine, so assert on the body content itself.
     await page.goto("/blog/review-to-learn");
 
-    const article = page.locator("article");
-    await expect(article.getByRole("heading", { level: 1 })).toContainText(
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(
       "proved me wrong",
     );
 
-    const body = article.locator("div.mt-4");
-    await expect(body).not.toBeEmpty();
-    await expect(body).toContainText(
+    const article = page.locator("article");
+    await expect(article).not.toBeEmpty();
+    await expect(article).toContainText(
       "Should engineering managers stay in code review",
     );
     // Body headings should render as real headings with anchors.
     await expect(
-      body.getByRole("heading", {
+      article.getByRole("heading", {
         name: "What does a review catch that nothing else does?",
       }),
     ).toBeVisible();
@@ -29,7 +28,10 @@ test.describe("blog post page", () => {
   test("blog index links to the post", async ({ page }) => {
     await page.goto("/blog");
 
-    const link = page.getByRole("link", { name: /proved me wrong/i });
+    const link = page.getByRole("link", {
+      name: "The best code review I did as a manager proved me wrong",
+      exact: true,
+    });
     await expect(link).toBeVisible();
     await expect(link).toHaveAttribute("href", "/blog/review-to-learn");
   });

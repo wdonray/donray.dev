@@ -27,4 +27,26 @@ describe("Card", () => {
     expect(screen.getByText("Action")).toBeInTheDocument();
     expect(screen.getByText("Body")).toBeInTheDocument();
   });
+
+  it("renders the title as a real heading by default", () => {
+    render(
+      <Card>
+        <CardHeader>
+          <CardTitle>Card heading</CardTitle>
+          <CardDescription>Card description</CardDescription>
+        </CardHeader>
+      </Card>,
+    );
+    expect(
+      screen.getByRole("heading", { level: 3, name: "Card heading" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Card description").tagName).toBe("P");
+  });
+
+  it("allows choosing the heading level", () => {
+    render(<CardTitle as="h2">Section card</CardTitle>);
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Section card" }),
+    ).toBeInTheDocument();
+  });
 });

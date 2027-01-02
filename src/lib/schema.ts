@@ -22,8 +22,9 @@ export interface PersonSchema {
   knowsAbout: string[];
   address: {
     "@type": "PostalAddress";
+    // Human-facing location granularity is "NYC Metro" (see AGENTS.md);
+    // do not publish a finer-grained home locality here.
     addressLocality: string;
-    addressRegion: string;
     addressCountry: string;
   };
 }
@@ -56,23 +57,18 @@ export function getPersonJsonLd(): PersonSchema {
       "JavaScript",
       "TypeScript",
       "Vue",
+      "Next.js",
+      "React",
       "Ruby on Rails",
       "Go",
-      "HTML",
-      "CSS",
-      "REST APIs",
-      "MySQL",
       "Vitest",
       "Playwright",
-      "Git",
       "GitHub Actions",
       "AWS",
-      "Datadog",
     ],
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Hamburg",
-      addressRegion: "NJ",
+      addressLocality: "NYC Metro",
       addressCountry: "US",
     },
   };

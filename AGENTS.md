@@ -5,8 +5,12 @@ he decides, you execute. He verifies your work as a habit — be precise.
 
 ## Workflow
 
-- **One PR per task.** Small, focused PRs. Merge once CI is green — no
-  extra review pass needed from Donray.
+- **One PR per task.** Small, focused PRs. Merge once CI is green, no
+  extra review pass needed from Donray. Exception: the Jan 1, 2027
+  design audit is one giant PR, approved by Donray. That PR stays draft
+  and must not merge without his explicit visual approval of
+  before/after desktop and 390px screenshots. See
+  `docs/design-audit-2027-01-01.md`.
 - **Run formatting before the first push:** `npx oxfmt .`
 - **PR bodies must follow `.github/pull_request_template.md`** (What / Why /
   How). The API does not auto-apply the template the way the web UI does,
@@ -21,7 +25,88 @@ he decides, you execute. He verifies your work as a habit — be precise.
   (44px minimum, Apple HIG).
 - **Page rhythm:** content pages use `pt-24 pb-16` below the fixed header;
   homepage sections use `gap-20 sm:gap-24 lg:gap-28` with `pb-20 lg:pb-24`
-  at the end.
+  at the end. Secondary pages get this from `PageShell`
+  (`src/components/page-header.tsx`); do not hand-roll containers.
+
+## Design system (locked Jan 1, 2027 audit)
+
+Full spec and checklist: `docs/design-audit-2027-01-01.md`. Rules that
+must not revert:
+
+- **One secondary-page system.** Blog, principles, uses, analytics,
+  version, privacy, terms, project, and 404 pages use `PageShell` +
+  `PageHeader` (mono khaki eyebrow with dot and hairline, display serif
+  title, quiet description) and `PageSectionHeading` for sections.
+  `wide` shell is only for genuinely wide data (analytics). No accent
+  bars, no per-page header variants, no giant highlight boxes.
+- **Editorial over cards.** Lists and stats use hairline rules
+  (`divide-y`/`border-y`) instead of boxed cards where scanability
+  holds: blog index, uses, analytics, version, live stats. `Card`
+  remains only for genuinely grouped panels, shadowless, and
+  `CardTitle` is a real heading (choose the level with `as`).
+- **Homepage editorial language is the reference:** display serif
+  headings, mono khaki eyebrows, hairlines, warm neutral palette.
+  Decorative elements must mean something: no unexplained bars or
+  blank tiles. Project icons sit centered (`object-contain`) in
+  bordered tiles; a project without an image gets an intentional
+  initials mark, never an empty tile.
+- **CTA labels:** sentence case, destination-specific ("Visit site",
+  "Project details", "View archived site"), in every locale. Visible
+  label and accessible name agree; the accessible name starts with the
+  visible text. Icon-only links are only for universally recognized
+  destinations (email, GitHub, LinkedIn). Anything else, like the
+  footer coffee link, carries a visible text label.
+- **Component defaults encode accessibility.** Every `Button` size is
+  at least 44px tall (icon is 44x44); call sites must not shrink them.
+  `Badge` wraps long localized labels instead of clipping. Unused
+  primitives are deleted, not kept "just in case" (drawer, separator,
+  tooltip, and section-subheader were removed in the audit; re-add
+  from shadcn if a real need appears).
+- **Content is never hidden by animation.** Headings do not animate.
+  Motion initial states keep opacity 1 and only offset transform, so
+  print, no-JS, reduced motion, and full-page screenshots taken before
+  scrolling show everything. Do not reintroduce opacity-0 entrances
+  or IntersectionObserver-gated visibility.
+- **Calm failure states.** A failed background fetch (version
+  releases, live stats) is a quiet inline status with a retry action
+  where feasible, never a duplicate alarming error toast on top of
+  inline status. Error toasts dedupe identical messages, cap at 3,
+  and respect safe-area insets; the version reload toast sits below
+  them in stacking order.
+- **Print and forced colors are basics, not extras.** Print is light,
+  chrome and toasts hidden, content fully visible. Forced-colors mode
+  keeps borders and focus visible. Theme-color and color-scheme cover
+  dark as well as light. Code blocks use dual Shiki themes
+  (github-light/github-dark) switched by the `.dark` class.
+- **Scrollable regions are reachable.** MDX tables and code blocks
+  scroll inside focusable, labelled regions (`createMdxComponents`
+  takes localized labels); table headers carry `scope="col"`.
+
+## Copy, analytics, locale, orientation rules
+
+- **Truthful positioning.** Father-and-son hero stays visible with its
+  natural soft warm grade. Search/social snippet stays plain with no
+  player-coach claim there; on-site player-coach only where
+  substantiated. Headline stays minimalist role plus company, no
+  project metrics. Human-facing location is "NYC Metro" everywhere,
+  including schema and llms.txt.
+- **Analytics honesty.** One methodology everywhere; unique visitors
+  are always labeled estimated, with limits stated beside the numbers,
+  not buried. Historical CDN requests are never presented as page
+  views or compared with tracked numbers.
+- **Locale completeness.** Every user-facing string ships in en, es,
+  zh, and tl with no English placeholders and no em dashes. Blog
+  bodies stay English with `lang="en"` on localized routes, and the
+  English-only note is hidden on English pages. Eyebrows, retry
+  labels, and scroll-region labels are strings too.
+- **Orientation.** Nav order matches homepage order; header works at
+  768px and 200% zoom in all locales with a visible current-location
+  state. Project pages have back and next actions and show
+  discontinued or maintenance status on cards and detail pages.
+  Unknown routes and blog slugs are real, branded, localized 404s.
+- **No Bombadil.** Do not add a Bombadil package or CI check to this
+  repo. Accessibility CI is axe-core WCAG 2.2 AA plus the unit tests
+  that lock the defaults above.
 
 ## Stack
 
@@ -74,14 +159,15 @@ enforced rules.
 Posts live in `src/content/blog/*.mdx` with frontmatter (`title`, `date`,
 `excerpt`). They render via `next-mdx-remote` with:
 
-- **Syntax highlighting** via `rehype-pretty-code` (Shiki, `github-light` theme)
+- **Syntax highlighting** via `rehype-pretty-code` (Shiki, dual `github-light`/`github-dark` themes)
 - **Anchor links** on h2/h3 via `rehype-slug` + `rehype-autolink-headings`
 - **Table of contents** via `getHeadings()` in `src/lib/blog.ts`
 - **Reading time** via the `reading-time` package
 
 To add a post: create the `.mdx` file, no code changes needed. The index,
 RSS feed, sitemap, and JSON-LD pick it up automatically. Element styling
-lives in `src/components/mdx-components.tsx`.
+lives in `src/components/mdx-components.tsx` (`createMdxComponents`
+with localized scroll-region labels).
 
 **Posts are written through the `blog-writer` skill**
 (`~/workspace/skills/blog-writer/SKILL.md`): it interviews Donray to extract

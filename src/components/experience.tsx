@@ -161,20 +161,10 @@ export default function Experience() {
   const recentExperiences = experiences.slice(0, 4);
   const olderExperiences = experiences.slice(4);
 
+  // No forced scroll on expand: focus stays on the toggle and the new
+  // content follows it in reading order.
   const toggleOlderExperiences = () => {
     setShowOlderExperiences(!showOlderExperiences);
-    if (!showOlderExperiences) {
-      // Wait for the animation to start before scrolling
-      setTimeout(() => {
-        const element = document.getElementById("older-experiences");
-        if (element) {
-          element.scrollIntoView({
-            behavior: "smooth",
-            block: "start",
-          });
-        }
-      }, 300);
-    }
   };
 
   return (
@@ -214,12 +204,15 @@ export default function Experience() {
         {olderExperiences.length > 0 && (
           <div className="space-y-12">
             <button
+              type="button"
               onClick={toggleOlderExperiences}
               className="mx-auto flex min-h-11 cursor-pointer items-center gap-2 font-medium underline decoration-border underline-offset-8 transition-colors hover:text-khaki hover:decoration-khaki"
               aria-expanded={showOlderExperiences}
+              aria-controls="older-experiences"
             >
               <ChevronDown
-                className={`size-4 transition-transform duration-300 ${
+                aria-hidden="true"
+                className={`size-4 transition-transform duration-300 motion-reduce:transition-none ${
                   showOlderExperiences ? "rotate-180" : ""
                 }`}
               />
@@ -232,11 +225,11 @@ export default function Experience() {
               {showOlderExperiences && (
                 <motion.div
                   id="older-experiences"
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
-                  exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.3, ease: "easeInOut" }}
-                  className="space-y-12 overflow-hidden"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2, ease: "easeInOut" }}
+                  className="space-y-12"
                   role="list"
                   aria-label={t("earlierLabel")}
                 >

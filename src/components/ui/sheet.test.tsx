@@ -30,6 +30,16 @@ describe("Sheet primitives", () => {
     expect(screen.getByText("Footer")).toBeInTheDocument();
   });
 
+  it("uses a localized close label when provided", () => {
+    render(
+      <Sheet open>
+        <SheetContent closeLabel="Cerrar menú">Content</SheetContent>
+      </Sheet>,
+    );
+    const close = screen.getByRole("button", { name: "Cerrar menú" });
+    expect(close.className).toContain("size-11");
+  });
+
   it("renders trigger", () => {
     render(
       <Sheet>

@@ -85,6 +85,22 @@ describe("Projects", () => {
     expect(screen.getAllByText(/Tailwind CSS/)).toHaveLength(3);
   });
 
+  it("labels discontinued projects on their cards", () => {
+    render(<Projects />);
+    expect(screen.getAllByText("Discontinued")).toHaveLength(2);
+  });
+
+  it("uses list semantics for project cards", () => {
+    render(<Projects />);
+    expect(
+      screen.getByRole("list", { name: "Active projects" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("list", { name: "Past projects" }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByRole("listitem").length).toBeGreaterThanOrEqual(5);
+  });
+
   it("renders project subtitles", () => {
     render(<Projects />);
     expect(

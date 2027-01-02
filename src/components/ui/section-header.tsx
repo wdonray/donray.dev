@@ -1,27 +1,21 @@
-import { motion } from "framer-motion";
-
 interface SectionHeaderProps {
   id: string;
   title: string;
   eyebrow?: string;
-  isInView: boolean;
+  /**
+   * Kept for call-site compatibility. Headings no longer animate:
+   * they must be visible in print, without JavaScript, with reduced
+   * motion, and in full-page screenshots taken before scrolling, so
+   * visibility never depends on IntersectionObserver or opacity.
+   */
+  isInView?: boolean;
 }
 
-export function SectionHeader({
-  id,
-  title,
-  eyebrow,
-  isInView,
-}: SectionHeaderProps) {
+export function SectionHeader({ id, title, eyebrow }: SectionHeaderProps) {
   return (
     <div className="space-y-4">
       {eyebrow && (
-        <motion.div
-          className="flex items-center gap-4"
-          initial={{ opacity: 0, y: 8 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
-          transition={{ duration: 0.35 }}
-        >
+        <p className="flex items-center gap-4">
           <span
             className="size-2 shrink-0 -translate-y-0.5 rounded-full bg-khaki"
             aria-hidden="true"
@@ -30,17 +24,14 @@ export function SectionHeader({
             {eyebrow}
           </span>
           <span className="h-px flex-1 bg-border" aria-hidden="true" />
-        </motion.div>
+        </p>
       )}
-      <motion.h2
+      <h2
         id={id}
         className="font-display text-4xl leading-none font-medium tracking-[-0.025em] text-balance sm:text-5xl"
-        initial={{ opacity: 0, y: 16 }}
-        animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-        transition={{ duration: 0.45, delay: 0.08 }}
       >
         {title}
-      </motion.h2>
+      </h2>
     </div>
   );
 }

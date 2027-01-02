@@ -6,7 +6,10 @@ import dynamic from "next/dynamic";
 import { routing } from "@/i18n/routing";
 
 const sectionPlaceholder = () => (
-  <div className="min-h-96 animate-pulse border-y border-border" />
+  <div
+    aria-hidden="true"
+    className="min-h-96 animate-pulse border-y border-border motion-reduce:animate-none"
+  />
 );
 
 const Projects = dynamic(() => import("@/components/projects"), {

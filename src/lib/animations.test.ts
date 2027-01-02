@@ -20,8 +20,8 @@ describe("animation variants", () => {
     expect(imageScale.transition).toMatchObject({ duration: 0.25 });
   });
 
-  it("fadeInUp rises 8px while fading in", () => {
-    expect(fadeInUp.initial).toEqual({ opacity: 0, y: 8 });
+  it("fadeInUp rises 8px without hiding content", () => {
+    expect(fadeInUp.initial).toEqual({ opacity: 1, y: 8 });
     expect(fadeInUp.animate).toEqual({ opacity: 1, y: 0 });
   });
 
@@ -33,14 +33,14 @@ describe("animation variants", () => {
   });
 
   it("containerVariants staggers children subtly", () => {
-    expect(containerVariants.hidden).toEqual({ opacity: 0 });
+    expect(containerVariants.hidden).toEqual({ opacity: 1 });
     expect(containerVariants.visible.transition).toMatchObject({
       staggerChildren: 0.05,
     });
   });
 
   it("itemVariants matches the fade-up shape with a transition", () => {
-    expect(itemVariants.hidden).toEqual({ opacity: 0, y: 8 });
+    expect(itemVariants.hidden).toEqual({ opacity: 1, y: 8 });
     expect(itemVariants.visible).toEqual({
       opacity: 1,
       y: 0,
@@ -49,7 +49,7 @@ describe("animation variants", () => {
   });
 
   it("scale variants start at 0.96 scale", () => {
-    expect(scaleIn.initial).toEqual({ opacity: 0, scale: 0.96 });
+    expect(scaleIn.initial).toEqual({ opacity: 1, scale: 0.96 });
     expect(scaleIn.animate).toEqual({ opacity: 1, scale: 1 });
     expect(scaleInWithDelay(0.2).transition).toMatchObject({
       duration: 0.25,
@@ -58,7 +58,7 @@ describe("animation variants", () => {
   });
 
   it("slideInLeft moves horizontally", () => {
-    expect(slideInLeft.initial).toEqual({ opacity: 0, x: -8 });
+    expect(slideInLeft.initial).toEqual({ opacity: 1, x: -8 });
     expect(slideInLeft.animate).toEqual({ opacity: 1, x: 0 });
     expect(slideInLeftWithDelay(0.3).transition).toMatchObject({
       duration: 0.25,
@@ -68,5 +68,24 @@ describe("animation variants", () => {
 
   it("imageScale reuses the scale-in variant", () => {
     expect(imageScale).toEqual(scaleIn);
+  });
+});
+
+describe("animation visibility floor", () => {
+  it("never hides content behind animation opacity", () => {
+    const initials = [
+      containerVariants.hidden,
+      itemVariants.hidden,
+      fadeInUp.initial,
+      fadeInUpWithDelay(0.1).initial,
+      scaleIn.initial,
+      scaleInWithDelay(0.1).initial,
+      slideInLeft.initial,
+      slideInLeftWithDelay(0.1).initial,
+      imageScale.initial,
+    ];
+    for (const initial of initials) {
+      expect(initial.opacity).toBe(1);
+    }
   });
 });

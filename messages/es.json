@@ -1,42 +1,50 @@
 {
   "analytics": {
-    "allTimeBotsFiltered": "Histórico · bots filtrados",
+    "allTimeBotsFiltered": "Histórico · bots conocidos filtrados",
     "chartLabel": "Gráfico de barras de visitas por día de los últimos {days} días",
     "chartPoint": "{date}: {views} visitas",
-    "description": "Estadísticas de tráfico públicas y respetuosas con la privacidad de donray.dev.",
+    "description": "Estadísticas públicas de tráfico de donray.dev que respetan la privacidad, con visitantes únicos estimados y límites indicados.",
     "historical": "Antes de que comenzara el seguimiento",
     "historicalDescription": "Estimaciones de solicitudes CDN de antes de que existiera el seguimiento de visitas: una medición distinta, no son visitas, y no son comparables con los números rastreados de arriba.",
     "historicalFootnote": "* Octubre de 2026 cubre solo el 1 y 2 de octubre. Fuente: AWS CloudWatch (solicitudes de Amplify Hosting), consultado el 2 de octubre de 2026. El seguimiento de visitas comenzó en octubre de 2026.",
     "historicalTraffic": "Tráfico histórico (estimado)",
     "historicalTrafficDescription": "Solicitudes CDN por mes: incluye cargas de página, imágenes, scripts, hojas de estilo y bots. No son visitas; aproximado, solo para tener una idea de la escala.",
-    "intro": "Estadísticas de tráfico públicas y respetuosas con la privacidad de donray.dev. Sin cookies, sin direcciones IP almacenadas. Nunca.",
+    "intro": "Estadísticas públicas de tráfico de donray.dev que respetan la privacidad. Sin cookies y sin direcciones IP sin procesar guardadas por la aplicación. Los visitantes únicos son estimados; los límites se indican junto a las cifras.",
     "last30Days": "Últimos 30 días",
     "lastUpdated": "Última actualización {datetime} · El seguimiento comenzó en octubre de 2026",
     "learned": "Lo que he aprendido",
     "learnedCdn": "Las solicitudes CDN no son visitas.",
-    "learnedCdnBody": "Antes de que existiera el seguimiento real, CloudWatch mostraba unas 560K solicitudes en seis meses. Pero eso cuenta cada imagen, script, hoja de estilo y bot. Las cargas reales de páginas por humanos son una fracción de eso. El panel mantiene las dos mediciones visiblemente separadas porque mezclarlas sería deshonesto.",
+    "learnedCdnBody": "Antes de que existiera el seguimiento de vistas de página, CloudWatch mostraba unas 560 mil solicitudes en seis meses. Pero eso cuenta cada imagen, script, hoja de estilos y bot. Las cargas de página de personas son solo una parte. El panel mantiene ambas mediciones visiblemente separadas porque mezclarlas sería deshonesto.",
     "learnedDescription": "Notas de ejecutar mis propias analíticas",
     "learnedHomepage": "Casi todo el tráfico es la página principal.",
     "learnedHomepageBody": "La tabla por página de arriba lo deja claro. El trabajo del sitio es que lo encuentren, lo lean y me contacten desde una sola página.",
-    "learnedPrivacy": "Las analíticas respetuosas con la privacidad son un problema resuelto.",
-    "learnedPrivacyBody": "Una tabla de DynamoDB, hashes diarios con sal, sin cookies, sin IPs. Y el panel sigue respondiendo cada pregunta que realmente tengo sobre mi tráfico.",
+    "learnedPrivacy": "La analítica que respeta la privacidad aún puede ser útil.",
+    "learnedPrivacyBody": "Una tabla de DynamoDB, hashes permanentes con sal, sin cookies y sin direcciones IP sin procesar guardadas por la aplicación. El panel responde las preguntas de tráfico que más reviso, con sus límites indicados junto a las cifras.",
     "methodology": "Cómo se mide",
     "methodologyDescription": "Qué son (y qué no son) estos números",
     "methodologyHistorical": "Estimaciones históricas",
     "methodologyHistoricalBody": "son una medición separada y más antigua: conteos mensuales aproximados de solicitudes CDN de AWS CloudWatch, de antes de que existiera el seguimiento de visitas. Incluyen imágenes, scripts, hojas de estilo y bots, así que no son visitas y no se pueden comparar con los números rastreados.",
-    "methodologyNoCookies": "No se establecen cookies ni se almacenan direcciones IP. Todos los registros se conservan permanentemente.",
+    "methodologyNoCookies": "No se establecen cookies y la aplicación no guarda direcciones IP sin procesar. Todos los registros se conservan permanentemente.",
     "methodologyTracked": "Visitas rastreadas",
-    "methodologyTrackedBody": "son cargas reales de páginas en un navegador, registradas desde octubre de 2026. Las imágenes, scripts y hojas de estilo no cuentan. Solo la página. Los bots y rastreadores conocidos se filtran antes de contar.",
-    "methodologyUniques": "Visitantes únicos",
-    "methodologyUniquesBody": "son personas reales, contadas una sola vez: cada visita se convierte en hash (IP + navegador, con sal e irreversible) y el hash se guarda en un conjunto permanente. Un visitante que regresa un año después sigue contando una vez, y un visitante que lee varias páginas cuenta una vez. Las redes compartidas pueden subcontar; las IPs cambiantes pueden sobrecontar. El conteo único real comenzó en octubre de 2026; las visitas anteriores usaban hashes diarios que no se pueden convertir.",
+    "methodologyTrackedBody": "se cuentan una vez por página y por sesión de navegación en el navegador, registrados desde octubre de 2026. Las imágenes, los scripts y las hojas de estilos no cuentan, solo la página. Los bots y rastreadores conocidos se filtran antes de contar.",
+    "methodologyUniques": "Visitantes únicos estimados",
+    "methodologyUniquesBody": "se estiman a partir de un conjunto permanente de hashes SHA-256 con sal de la dirección IP y el agente de usuario del navegador, agregados solo después de que un visitante se desplaza por la página. El mismo hash que vuelve más tarde sigue contando una vez. Las redes compartidas pueden contar a varias personas como una; una IP o un navegador que cambia puede contar a una persona como varias. El conteo empezó en octubre de 2026.",
     "noViews": "Aún no se han registrado visitas. Las estadísticas aparecen aquí cuando la gente empiece a visitar.",
     "notConfigured": "Las analíticas aún no están configuradas en esta compilación. Vuelve pronto.",
     "pageViews": "Visitas",
     "perDay": "Visitas por día",
     "title": "Analíticas",
     "tracked": "Visitas rastreadas",
-    "trackedDescription": "Cargas reales de páginas, medidas desde octubre de 2026.",
-    "uniqueVisitors": "Visitantes únicos"
+    "trackedDescription": "Contadas una vez por página y por sesión de navegación, con bots conocidos filtrados, desde octubre de 2026.",
+    "uniqueVisitors": "Visitantes únicos estimados",
+    "metaTitle": "Analíticas: estadísticas públicas de donray.dev",
+    "metaDescription": "Visitas públicas y visitantes únicos estimados de donray.dev, con respeto por la privacidad y con la metodología y sus límites indicados.",
+    "chartSummary": "En este periodo: {total} visitas. El día con más tráfico fue el {peakDate}, con {peakViews} visitas. {zeroDays} días no tuvieron visitas.",
+    "chartTable": "Visitas diarias en una tabla",
+    "chartDate": "Fecha",
+    "goHome": "Ir a la página principal",
+    "readBlog": "Leer el blog",
+    "eyebrow": "Estadísticas públicas"
   },
   "blog": {
     "backToBlog": "Volver al blog",
@@ -47,7 +55,13 @@
     "tableOfContents": "En esta página",
     "title": "Blog",
     "readPost": "Leer artículo",
-    "postNotFound": "Artículo no encontrado"
+    "metaTitle": "Blog: notas de gestión de ingeniería y frontend",
+    "metaDescription": "Notas de Donray Williams sobre gestión de ingeniería, arquitectura frontend, revisión de código y desarrollo web. Los artículos están en inglés.",
+    "keepReading": "Seguir leyendo",
+    "viewProjects": "Ver proyectos",
+    "eyebrow": "Textos",
+    "scrollableTable": "Tabla desplazable",
+    "scrollableCode": "Bloque de código desplazable"
   },
   "footer": {
     "buyMeACoffee": "Invítame un café",
@@ -61,11 +75,13 @@
     },
     "pathQuote": "Marco el camino; ellos se encargan de la ejecución.",
     "socialLinks": "Enlaces sociales",
-    "visitProfile": "Visitar el perfil de {name}"
+    "visitProfile": "Visitar el perfil de {name}",
+    "footerNav": "Navegación del pie de página",
+    "contactViaEmail": "Contactar por correo electrónico"
   },
   "header": {
     "contactVia": "Contactar por {name}",
-    "homeLabel": "Ir a la página principal",
+    "homeLabel": "donray.dev, inicio",
     "mainNav": "Navegación principal",
     "mobileNav": "Navegación móvil",
     "nav": {
@@ -76,9 +92,8 @@
       "skills": "Habilidades"
     },
     "openMenu": "Abrir menú",
-    "toggleMenu": "Alternar menú",
-    "viewSection": "Ver la sección {label}",
-    "visitProfile": "Visitar el perfil de {name}"
+    "visitProfile": "Visitar el perfil de {name}",
+    "closeMenu": "Cerrar menú"
   },
   "home": {
     "conversations": {
@@ -86,24 +101,16 @@
       "intro": "Estoy feliz en Justworks. No busco un nuevo puesto, pero siempre estoy dispuesto a tener buenas conversaciones con colegas, aprendices y organizadores de conferencias. Vivo en el área metropolitana de NYC (ET) y trabajo en modalidad híbrida.",
       "items": [
         {
-          "description": "Hablar de trabajo con otros gerentes de ingeniería: la vida de jugador-entrenador, liderazgo frontend, formar ingenieros.",
-          "title": "Cafés con EMs"
+          "title": "Conversaciones con pares",
+          "description": "Hablar del oficio con otros gerentes de ingeniería: liderazgo frontend, contratación, salud del equipo y mantenerse técnico."
         },
         {
-          "description": "Ayudar a desarrolladores a subir de nivel en Vue, TypeScript y desarrollo a escala.",
-          "title": "Mentoría frontend"
+          "title": "Mentoría frontend",
+          "description": "Ayudar a desarrolladores a subir de nivel en Vue, TypeScript y construcción a escala."
         },
         {
-          "description": "Charlas sobre liderar equipos frontend como jugador-entrenador.",
-          "title": "Charlas en conferencias"
-        },
-        {
-          "description": "Conversaciones sobre gestión de ingeniería, arquitectura frontend y lanzar productos reales.",
-          "title": "Invitado en pódcasts"
-        },
-        {
-          "description": "Comparar notas con otros EMs sobre contratación, salud del equipo y mantenerse técnico mientras se gestiona.",
-          "title": "Conversaciones entre colegas"
+          "title": "Charlas y pódcasts",
+          "description": "Charlas y conversaciones sobre liderar equipos frontend sin dejar el código."
         }
       ],
       "sayHello": "Escríbeme",
@@ -271,19 +278,19 @@
       "eyebrow": "05 · Preguntas",
       "items": [
         {
-          "answer": "Soy un Gerente de ingeniería jugador-entrenador que lidera un equipo de 4 personas. Realizo reuniones semanales 1:1 y planes de desarrollo para el equipo. Defino la dirección técnica, reviso el código del equipo y sigo escribiendo código de producción yo mismo.",
+          "answer": "Soy gerente de ingeniería en Justworks. Hago reuniones semanales 1:1 y planes de desarrollo, defino la dirección técnica, reviso el código del equipo y sigo escribiendo código de producción.",
           "question": "¿Qué haces en Justworks?"
         },
         {
-          "answer": "No. Estoy feliz en Justworks y no busco un nuevo puesto. Estoy abierto a conversaciones: cafés con EMs, mentoría frontend, charlas en conferencias e invitaciones a pódcasts.",
+          "answer": "No. Estoy feliz en Justworks y no busco un nuevo puesto. Estoy abierto a conversaciones con pares, mentoría frontend e invitaciones a hablar en público.",
           "question": "¿Estás abierto a nuevos puestos?"
         },
         {
-          "answer": "Más de 7 años desarrollando para la web, empezando en Stuller en Luisiana antes de mudarme al norte: Leaflink, Cyclei (ingeniero frontend fundador) y Justworks, donde crecí de Ingeniero de software a Senior y luego a Gerente de ingeniería. Como senior construí la librería tipada de fetch de toda la organización y las librerías compartidas de configuración frontend, y ayudé a mover el tráfico de clientes de aproximadamente la mitad a aproximadamente tres cuartos hacia la nueva app. Mi stack principal es Vue, TypeScript y Ruby on Rails, con Go, Node.js, Vitest, Playwright y GitHub Actions en rotación regular. Muy cómodo con herramientas de IA: Cursor y Claude Code son mis herramientas diarias, y desplegué la revisión de PRs con Claude en toda nuestra organización frontend.",
+          "answer": "Más de 7 años creando para la web, empezando en Luisiana (Gemvision, luego Stuller) antes de mudarme al norte: Leaflink, Cyclei (ingeniero frontend fundador) y Justworks, donde crecí de ingeniero de software a senior y a gerente de ingeniería. Como senior construí la biblioteca tipada de fetch para toda la organización y las bibliotecas compartidas de configuración frontend, y ayudé a pasar el tráfico de clientes de aproximadamente la mitad a unas tres cuartas partes a la nueva aplicación. La pila principal es Vue, TypeScript y Ruby on Rails, con Go, Node.js, Vitest, Playwright y GitHub Actions en rotación regular. Muy cómodo con herramientas de IA: Cursor y Claude Code son de uso diario, y desplegué la revisión de PR con Claude en nuestra organización frontend.",
           "question": "¿Cuál es tu experiencia técnica?"
         },
         {
-          "answer": "Vivo en Nueva Jersey y trabajo desde la ciudad de Nueva York (hora del Este), en modalidad híbrida.",
+          "answer": "Estoy en el área metropolitana de Nueva York (hora del Este), trabajando en formato híbrido.",
           "question": "¿Dónde vives?"
         },
         {
@@ -294,12 +301,11 @@
       "title": "Preguntas frecuentes"
     },
     "hero": {
-      "contactMe": "Contáctame",
-      "contactViaEmail": "Contactar por correo",
+      "contactMe": "Escríbeme para conversar",
       "eyebrow": "Donray Williams · Área metropolitana de NYC",
       "greeting": "Hola, soy Donray",
       "headshotAlt": "Donray Williams sosteniendo a su hijo",
-      "intro": "Lidero el frontend de onboarding y facturación en Justworks, como jugador-entrenador de un equipo de 4 personas guiado por <principles>principios</principles> que he perfeccionado durante <years>{count}+ años</years> convirtiendo ideas en productos pulidos.",
+      "intro": "Lidero el frontend de onboarding y facturación en Justworks, guiado por <principles>principios</principles> que he perfeccionado durante <years>{count}+ años</years> convirtiendo ideas en productos pulidos.",
       "proof": [
         {
           "label": "ingenieros en mi equipo",
@@ -320,8 +326,8 @@
       ],
       "proofLabel": "Pruebas seleccionadas",
       "role": "Gerente de ingeniería",
-      "valueProposition": "Liderazgo frontend como jugador-entrenador para onboarding y facturación.",
-      "viewResume": "Ver CV"
+      "valueProposition": "Liderazgo frontend para onboarding y facturación, sin dejar el código.",
+      "viewResume": "Ver currículum"
     },
     "principlesTeaser": {
       "description": "Doy al equipo objetivos concretos, buena documentación y tickets bien definidos. Después, el trabajo es suyo. Sigo revisando código, entregando correcciones pequeñas y haciendo visible su trabajo para poder defenderlo.",
@@ -331,17 +337,18 @@
     },
     "projects": {
       "active": "Proyectos activos",
-      "archivedSite": "Sitio archivado",
-      "details": "Detalles →",
-      "detailsLabel": "Ver detalles de {title}",
+      "archivedSite": "Ver sitio archivado",
+      "details": "Detalles del proyecto",
+      "detailsLabel": "Detalles del proyecto: {title}",
       "eyebrow": "01 · Trabajo seleccionado",
       "featured": "Proyecto destacado",
       "past": "Proyectos anteriores",
       "technologies": "Tecnologías usadas en {title}",
       "title": "Proyectos",
       "viewOnGitHub": "Ver en GitHub",
-      "viewOnGitHubLabel": "Ver {title} en GitHub",
-      "visitSite": "Visitar sitio"
+      "visitSite": "Visitar sitio",
+      "discontinued": "Descontinuado",
+      "maintenance": "Modo de mantenimiento"
     },
     "skills": {
       "groups": [
@@ -371,46 +378,19 @@
         },
         {
           "category": "Pruebas y calidad",
-          "items": [
-            "Vitest",
-            "Playwright",
-            "Testing Library",
-            "Pruebas unitarias",
-            "Pruebas E2E",
-            "Automatización de pruebas"
-          ]
+          "items": ["Vitest", "Playwright", "Testing Library"]
         },
         {
           "category": "Plataforma y DevOps",
-          "items": [
-            "GitHub Actions",
-            "Datadog",
-            "AWS S3",
-            "CI/CD",
-            "Git",
-            "Gestión de paquetes"
-          ]
+          "items": ["GitHub Actions", "Datadog", "AWS S3", "CI/CD", "Git"]
         },
         {
           "category": "UI y estándares web",
-          "items": [
-            "Tailwind CSS",
-            "CSS/SASS",
-            "HTML5",
-            "Diseño responsivo",
-            "Accesibilidad",
-            "Librerías de componentes"
-          ]
+          "items": ["Tailwind CSS", "Accesibilidad", "Librerías de componentes"]
         },
         {
           "category": "Liderazgo y oficio",
-          "items": [
-            "Liderazgo de equipos",
-            "Mentoría",
-            "Diseño de arquitectura",
-            "Revisión de código",
-            "Redacción técnica"
-          ]
+          "items": ["Mentoría", "Revisión de código", "Redacción técnica"]
         }
       ],
       "eyebrow": "04 · Capacidades",
@@ -420,36 +400,43 @@
   },
   "languageSwitcher": {
     "chooseLanguage": "Elige un idioma",
-    "label": "Idioma"
+    "label": "Idioma",
+    "current": "(idioma actual)"
   },
   "liveStats": {
-    "caption": "Histórico, de {source}.",
-    "captionWithLink": "Histórico, de las <link>analíticas públicas</link> de {source}.",
+    "caption": "Histórico. Los visitantes únicos son estimados; consulta los límites en la página de analítica.",
+    "captionWithLink": "Histórico, desde la <link>analítica pública</link> de {source}. Los visitantes únicos son estimados.",
     "pageViews": "Visitas",
     "title": "Estadísticas en vivo",
-    "uniqueVisitors": "Visitantes únicos",
-    "signups": "Registros"
+    "uniqueVisitors": "Visitantes únicos estimados",
+    "signups": "Registros",
+    "loading": "Cargando estadísticas en vivo",
+    "unavailable": "Las estadísticas en vivo no están disponibles ahora."
   },
   "metadata": {
-    "description": "Donray Williams es gerente de ingeniería en Justworks. Lidera un equipo de cuatro personas que desarrolla el frontend de onboarding y facturación, y sigue revisando y escribiendo código.",
-    "ogDescription": "Donray Williams es gerente de ingeniería en Justworks. Lidera un equipo de cuatro personas que desarrolla el frontend de onboarding y facturación, y sigue revisando y escribiendo código.",
+    "description": "Donray Williams es gerente de ingeniería en Justworks. Lidera el frontend de onboarding y facturación, y sigue revisando y escribiendo código.",
+    "ogDescription": "Donray Williams es gerente de ingeniería en Justworks. Lidera el frontend de onboarding y facturación, y sigue revisando y escribiendo código.",
     "siteName": "donray.dev",
-    "title": "Donray Williams | Gerente de ingeniería frontend"
+    "title": "Donray Williams | Gerente de ingeniería frontend",
+    "ogImageAlt": "Donray Williams, gerente de ingeniería frontend en Justworks",
+    "portraitAlt": "Retrato de Donray Williams, gerente de ingeniería frontend"
   },
   "modeToggle": {
-    "label": "Cambiar tema"
+    "label": "Cambiar tema",
+    "switchToDark": "Cambiar al tema oscuro",
+    "switchToLight": "Cambiar al tema claro"
   },
   "pageViewsByPage": {
-    "description": "Histórico, más vistas primero",
+    "description": "Histórico, las más vistas primero. Los visitantes únicos son estimados.",
     "path": "Página",
     "title": "Visitas por página",
     "views": "Visitas",
-    "visitors": "Visitantes únicos",
-    "caption": "Visitas y visitantes únicos por ruta de página, más vistas primero"
+    "visitors": "Visitantes únicos estimados",
+    "caption": "Vistas de página y visitantes únicos estimados por ruta, las más vistas primero"
   },
   "principles": {
-    "description": "Los principios de gestión de Donray Williams: las reglas con las que opera como gerente de ingeniería, aprendidas liderando un equipo como jugador-entrenador.",
-    "intro": "Soy gerente de ingeniería en Justworks. Lidero un equipo de cuatro como jugador-entrenador: soy dueño del frontend de onboarding y facturación, sigo escribiendo código y sigo revisando el código del equipo. Estas son las reglas con las que realmente opero. Cada una me costó aprenderla.",
+    "description": "Los principios de gestión de Donray Williams: las reglas con las que trabaja como gerente de ingeniería que lidera un equipo de frontend.",
+    "intro": "Soy gerente de ingeniería en Justworks. Soy responsable del frontend de incorporación y facturación, sigo escribiendo código y sigo revisando el código del equipo. Estas son las reglas con las que realmente trabajo. Cada una se ganó a la mala.",
     "items": [
       {
         "body": [
@@ -494,9 +481,12 @@
         "title": "La gente crece con trabajo más grande, no con más consejos"
       }
     ],
-    "lookingFor": "Lo que busco",
-    "lookingForBody": "Quiero equipos donde la responsabilidad sea real, el trabajo importe para el negocio y se confíe a los ingenieros problemas difíciles. Si eso suena como tu equipo, <link>hablemos</link>.",
-    "title": "Cómo lidero"
+    "lookingFor": "Abierto a conversar",
+    "lookingForBody": "Estoy contento en Justworks y no busco un nuevo puesto. Estoy abierto a conversaciones entre pares, mentoría e invitaciones a hablar. Si algo de eso encaja, <link>hablemos</link>.",
+    "title": "Cómo lidero",
+    "metaTitle": "Cómo lidero: principios de gestión",
+    "metaDescription": "Los principios de gestión con los que trabaja Donray Williams mientras lidera el frontend de onboarding y facturación en Justworks.",
+    "eyebrow": "Liderazgo"
   },
   "privacy": {
     "description": "Cómo donray.dev maneja tus datos: qué se recopila, qué no, y tus derechos.",
@@ -505,7 +495,7 @@
     "sections": [
       {
         "body": [
-          "donray.dev ejecuta sus propias analíticas de primera parte. Cuando cargas una página, el sitio registra la ruta de la página, la hora de la visita y un hash SHA-256 con sal de tu dirección IP combinada con la cadena del agente de usuario de tu navegador. Ese hash es cómo se cuentan los visitantes únicos: permite reconocer a un visitante que regresa sin almacenar nunca quién es.",
+          "donray.dev ejecuta su propia analítica de primera parte, iniciada en octubre de 2026. Las vistas de página se cuentan una vez por página y por sesión de navegación en tu navegador, y los bots conocidos se filtran. Cuando te desplazas por la página, el sitio también registra un hash SHA-256 con sal de tu dirección IP combinado con el agente de usuario de tu navegador. Ese hash, guardado en un conjunto permanente, es como se estiman los visitantes únicos: el mismo hash que vuelve cuenta una vez, pero las redes compartidas pueden contar a varias personas como una, y una IP o un navegador que cambia puede contar a una persona como varias. Los conteos históricos de solicitudes CDN de antes del seguimiento son una medición separada, no vistas de página.",
           "Eso es todo. No hay cuentas de usuario, ni inicio de sesión, ni comentarios, ni boletín, ni formularios de contacto, ni comercio electrónico. Hacer clic en un enlace de correo abre tu propio cliente de correo; el sitio no recopila nada de esa interacción."
         ],
         "title": "Qué recopila este sitio"
@@ -518,13 +508,13 @@
       },
       {
         "body": [
-          "Las analíticas existen por una razón: entender la audiencia. Los conteos alimentan el panel público en /analytics, que muestra el total de visitas y visitantes únicos por página. Nada se recopila para publicidad, y nada se vende ni se comparte con corredores de datos."
+          "La analítica existe por una razón: entender la audiencia. Los conteos alimentan el panel público en /analytics, que muestra el total de vistas de página y los visitantes únicos estimados por página, con los límites indicados junto a las cifras. Nada se recopila para publicidad y nada se vende ni se comparte con intermediarios de datos."
         ],
         "title": "Por qué se recopila"
       },
       {
         "body": [
-          "Los hashes de visitantes se conservan permanentemente. Eso es lo que hace honesto el conteo único: un visitante que regresa un año después sigue contando una vez, porque su hash sigue en el conjunto. Los totales de visitas también se conservan permanentemente. Si quieres que tu hash se elimine del conjunto, contáctame al correo de abajo y eliminaré lo que se pueda identificar; nota que como los hashes no se pueden revertir, la eliminación funciona mejor cuando puedes describir el momento aproximado y las páginas de tus visitas."
+          "Los hashes de visitantes se guardan permanentemente en un conjunto, y en eso se basa el conteo estimado de visitantes únicos: el mismo hash que vuelve un año después sigue contando una vez. Los totales de vistas de página también se guardan permanentemente. Si quieres que tu hash se elimine del conjunto, escríbeme al correo de abajo y eliminaré lo que se pueda identificar; ten en cuenta que, como los hashes no se pueden revertir, la eliminación funciona mejor si puedes describir la hora aproximada y las páginas de tus visitas."
         ],
         "title": "Cuánto tiempo se conserva"
       },
@@ -553,7 +543,11 @@
         "title": "Cambios a esta política"
       }
     ],
-    "title": "Política de privacidad"
+    "title": "Política de privacidad",
+    "metaTitle": "Política de privacidad de donray.dev",
+    "metaDescription": "Qué recopila donray.dev para su analítica pública, qué no recopila, cuánto se conservan los registros y cuáles son tus derechos.",
+    "languageNote": "Esta política se publica en inglés, español, chino simplificado y tagalo. Si una traducción difiere de la versión en inglés, prevalece la versión en inglés.",
+    "eyebrow": "Legal"
   },
   "projectPage": {
     "discontinued": "Descontinuado",
@@ -566,11 +560,14 @@
     "technologies": "Tecnologías usadas en {title}",
     "viewArchivedSite": "Ver sitio archivado",
     "viewOnGitHub": "Ver en GitHub",
-    "visitLiveSite": "Visitar sitio en vivo"
+    "visitLiveSite": "Visitar sitio en vivo",
+    "backToProjects": "Volver a los proyectos",
+    "nextProject": "Proyecto siguiente",
+    "projectNav": "Navegación de proyectos"
   },
   "projects": {
     "cyclei": {
-      "description": "App web para clientes de un servicio de recogida de empaques reutilizables. Cubre el ciclo completo: registro y activación, seguimiento de bolsas, panel de impacto, billetera de recompensas con pagos y gestión de cuenta.",
+      "description": "App web descontinuada para clientes de un servicio de recogida de empaques reutilizables: registro, seguimiento de bolsas, impacto, pagos de recompensas y gestión de cuenta.",
       "details": [
         "Cyclei combina la recolección en acera de contenedores reutilizables con la recogida regular de basura. Los clientes se registran, pagan una tarifa única de activación, compran en negocios asociados que ofrecen empaques reutilizables, llenan una bolsa Cyclei y la enganchan al asa de su contenedor de reciclaje el día de la basura. Una bolsa nueva de devolución llega a su puerta, y la cuenta muestra los reutilizables devueltos más depósitos o recompensas.",
         "Como ingeniero frontend fundador, Donray construyó la app web para clientes: registro multi-paso con validación de dirección e intenciones de configuración de Stripe, un panel con rastreador de impacto que cuenta los contenedores de un solo uso evitados y una tarjeta de saldo de billetera, seguimiento de bolsas en estados recolectada, clasificada y perdida, pago con cupones y facturas, pagos de billetera con estados pendiente, pagado y fallido, y gestión de cuenta con pausa y reanudación de recogidas.",
@@ -586,25 +583,14 @@
           "question": "¿Cómo seguían los clientes su impacto ambiental?"
         },
         {
-          "answer": "Sí. La sección de pagos permitía a los usuarios solicitar pagos de su saldo de billetera a un destino elegido, con estados de solicitud pendiente, pagado o fallido.",
-          "question": "¿Podían los clientes retirar sus recompensas?"
-        },
-        {
-          "answer": "Vue 3 y Vite con TypeScript, GraphQL vía Apollo Client, Stripe para pagos, formularios vee-validate y una librería publicada de componentes Vue, con pruebas unitarias Vitest y compuertas ESLint/Stylelint.",
-          "question": "¿Con qué se construyó la app?"
-        },
-        {
           "answer": "No, el servicio ha sido descontinuado.",
           "question": "¿Cyclei sigue operando?"
         }
       ],
       "features": [
         "Registro multi-paso: correo, validación de dirección, confirmación, pago con Stripe",
-        "Panel con rastreador de impacto (contenedores de un solo uso evitados) y saldo de billetera",
         "Seguimiento de bolsas en estados recolectada, clasificada, perdida, asignada y entregada",
-        "Pago con tarifas de activación, códigos de cupón y facturas",
         "Pagos de billetera con estados pendiente, pagado y fallido",
-        "Gestión de cuenta: configuración, direcciones, pausa y reanudación de recogidas",
         "Sección de administración con gestión de rutas y escaneo de bolsas con código QR"
       ],
       "imageAlt": "Logo de Cyclei",
@@ -617,29 +603,23 @@
       "description": "Sitio personal de portafolio y blog. Next.js estático con un panel de analíticas público y respetuoso con la privacidad, accesibilidad como compuerta de CI y una capa completa de descubrimiento para visitantes humanos y motores de IA.",
       "details": [
         "Este sitio. Next.js 16 estático con App Router, React 19 y TypeScript, estilizado con Tailwind CSS v4 y shadcn/ui, animado con Framer Motion, alojado en AWS Amplify. Las secciones de proyectos, experiencia y blog se renderizan desde MDX con resaltado de sintaxis, enlaces de ancla en encabezados, tabla de contenidos automática y estimaciones de tiempo de lectura.",
-        "Las analíticas son públicas y respetuosas con la privacidad: un endpoint /api/track con límite de tasa y un panel /analytics respaldado por DynamoDB cuentan una carga de página por página por sesión de navegación, filtran bots y estiman visitantes únicos diarios con un hash SHA-256 con sal de IP, agente de usuario y día. Las IPs nunca se almacenan, no hay cookies, y el panel divulga su metodología en lugar de presentar estimaciones como cifras exactas.",
-        "La accesibilidad es una compuerta de CI en lugar de una aspiración: cada página se escanea con axe-core contra WCAG 2.2 AA en cada pull request, y la fusión se bloquea hasta que el escaneo pasa. El pipeline de lanzamientos incrementa versiones automáticamente y despliega a través de Amplify en cada lanzamiento, y una capa de descubrimiento de sitemap, robots.txt, JSON-LD de Persona y FAQPage, tarjetas Open Graph y llms.txt sirve tanto a motores de búsqueda como a rastreadores de IA."
+        "La analítica es pública y respeta la privacidad: un endpoint /api/track con límite de velocidad y un panel /analytics respaldado por DynamoDB. El panel indica cómo se cuentan las visitas y los visitantes únicos estimados, y los límites de ambos, junto a los números.",
+        "La accesibilidad es una puerta de CI, no una aspiración: las páginas principales en inglés (inicio, blog, analítica, usos, principios, privacidad, términos, versión y dos páginas de proyectos) se escanean con axe-core contra WCAG 2.2 AA en CI en cada pull request, y la fusión se bloquea hasta que el escaneo pasa. Esa cobertura aún no incluye todas las páginas ni idiomas. El pipeline de lanzamiento sube versiones automáticamente y despliega mediante Amplify en cada lanzamiento, y una capa de descubrimiento de sitemap, robots.txt, JSON-LD de Person y FAQPage, tarjetas Open Graph y llms.txt sirve tanto a buscadores como a rastreadores de IA."
       ],
       "faq": [
         {
-          "answer": "Next.js 16 (App Router, estático), React 19, TypeScript, Tailwind CSS v4, shadcn/ui y Framer Motion, alojado en AWS Amplify.",
-          "question": "¿Con qué está construido donray.dev?"
-        },
-        {
-          "answer": "Un endpoint /api/track con límite de tasa registra una carga de página por página por sesión de navegación, filtra bots y almacena conteos en DynamoDB. Los visitantes únicos diarios se estiman con un hash SHA-256 con sal de IP, agente de usuario y día. Las IPs nunca se almacenan y no hay cookies.",
+          "answer": "Un endpoint /api/track con límite de velocidad registra vistas de página contadas una vez por página y por sesión de navegación en el navegador, con bots conocidos filtrados, y guarda los conteos en DynamoDB. Los visitantes únicos se estiman a partir de un conjunto permanente de hashes SHA-256 con sal de la dirección IP y el agente de usuario del navegador, agregados solo después de que un visitante se desplaza; las redes compartidas pueden contar de menos, y una IP o un navegador que cambia puede contar de más. La aplicación no guarda direcciones IP sin procesar y no hay cookies. El seguimiento empezó en octubre de 2026; las solicitudes CDN históricas se muestran por separado.",
           "question": "¿Cómo funcionan las analíticas públicas?"
         },
         {
-          "answer": "Cada página se escanea con axe-core contra WCAG 2.2 AA en cada pull request, y la fusión se bloquea hasta que el escaneo pasa.",
+          "answer": "Las páginas principales en inglés (inicio, blog, analítica, usos, principios, privacidad, términos, versión y dos páginas de proyectos) se escanean con axe-core contra WCAG 2.2 AA en CI en cada pull request, y la fusión se bloquea hasta que el escaneo pasa. Aún no están cubiertas todas las páginas ni idiomas.",
           "question": "¿Qué verifica la compuerta de accesibilidad de CI?"
         }
       ],
       "features": [
-        "Secciones de proyectos, experiencia y blog renderizadas desde MDX con resaltado de código y tiempo de lectura",
-        "Panel de analíticas público con metodología divulgada y conteo único que preserva la privacidad",
-        "Escaneos de accesibilidad axe-core WCAG 2.2 AA como verificación requerida de CI en cada pull request",
+        "Panel público de analítica con metodología divulgada y visitantes únicos estimados",
+        "Escaneos axe-core WCAG 2.2 AA de las páginas principales en inglés como verificación de CI obligatoria en cada pull request",
         "Capa de descubrimiento: sitemap, robots.txt, JSON-LD de Persona y FAQPage, tarjetas Open Graph, llms.txt",
-        "Incrementos de versión automatizados con despliegues de Amplify en cada lanzamiento",
         "Endpoint de seguimiento con límite de tasa y protección contra abuso"
       ],
       "role": "Creador",
@@ -651,7 +631,6 @@
       "details": [
         "Hide Zero Cards convierte cualquier número entero de 1 a mil millones en un conjunto de tarjetas arrastrables, una por dígito, cada una etiquetada con el valor real del dígito. Escribe 5,432 y obtienes tarjetas que dicen 5,000, 400, 30 y 2, codificadas por color por grupo de posición: rojos para unidades hasta centenas, amarillo para miles, verde para millones, azul para miles de millones. Arrastrar las tarjetas separa físicamente un número en sus componentes de valor posicional.",
         "La interacción que da nombre al proyecto es el interruptor de cero. Un dígito cero se convierte en una tarjeta de marcador que dice 0,000 en lugar de una tarjeta de valor, y el botón Cero de la barra de herramientas oculta o muestra esos marcadores, enmarcando la diferencia entre no tener dígito y tener un dígito cero. Un botón de dados genera números aleatorios con un rango ajustable y un modo de enfoque en cero que sigue generando hasta que el número contiene un cero, para que la práctica ejercite deliberadamente el concepto.",
-        "Un diálogo de Formas numéricas renderiza el mismo número de cuatro maneras: Estándar, Palabra (a través de un convertidor propio de número a palabras), Unidad (5 miles, 4 centenas, 3 decenas, 2 unidades) y Expandida (5,000 + 400 + 30 + 2). Una guía dentro de la app agrega cinco actividades de aula y verificaciones de evaluación, con un diálogo de bienvenida en la primera visita y un toast de celebración cuando un estudiante construye su primer número.",
         "Construido con Next.js 15, React 19, TypeScript y shadcn/ui. El arrastre es un hook propio sobre Pointer Events con captura de puntero en lugar de una librería de arrastrar y soltar, para que las tarjetas respondan igual a mouse, tacto y lápiz. El código fuente completo es público en GitHub."
       ],
       "faq": [
@@ -664,27 +643,16 @@
           "question": "¿Con qué tamaño de números pueden trabajar los estudiantes?"
         },
         {
-          "answer": "El diálogo de Formas numéricas muestra el mismo número de cuatro maneras: forma Estándar (5,432), forma Palabra (cinco mil cuatrocientos treinta y dos, producida por un convertidor integrado), forma Unidad (5 miles, 4 centenas, 3 decenas, 2 unidades) y forma Expandida (5,000 + 400 + 30 + 2).",
-          "question": "¿Cuáles son las cuatro formas numéricas?"
-        },
-        {
-          "answer": "El arrastre está construido sobre Pointer Events con captura de puntero en lugar de una librería de arrastrar y soltar, para que las tarjetas respondan igual a mouse, tacto y lápiz. Las tarjetas se mueven con transformaciones CSS y un orden de apilamiento calculado.",
-          "question": "¿Cómo funciona la interacción de arrastre?"
-        },
-        {
           "answer": "Sí, el sitio está en vivo en hidezerocards.org, y el código fuente completo es público en GitHub.",
           "question": "¿Hide Zero Cards sigue disponible?"
         }
       ],
       "features": [
-        "Entrada de números de 1 a 1,000,000,000 con teclado numérico móvil y separadores de miles",
         "Una tarjeta arrastrable por dígito, etiquetada con el valor real del dígito y codificada por color por grupo de posición",
         "Tarjetas de marcador de cero con interruptor para mostrar u ocultar e investigar los dígitos cero",
-        "El botón Mezclar dispersa las tarjetas a posiciones aleatorias; Restablecer restaura el diseño ordenado",
         "Generador de números aleatorios con rango ajustable y modo de enfoque en cero",
         "Diálogo de Formas numéricas que muestra las formas Estándar, Palabra, Unidad y Expandida lado a lado",
-        "Guía instructiva con cinco actividades de aula y verificaciones de evaluación",
-        "Temas claro y oscuro, soporte PWA y preferencias guardadas localmente"
+        "Guía instructiva con cinco actividades de aula y verificaciones de evaluación"
       ],
       "imageAlt": "Captura del sitio web Hide Zero Cards",
       "role": "Creador",
@@ -694,7 +662,6 @@
     "patternspell": {
       "description": "Una herramienta de ortografía basada en patrones para maestros de K-3, gratis para aulas. Los maestros gestionan listas de ortografía por estudiante, organizadas por palabras, sonidos y patrones de ortografía, con un modo de pantalla grande y práctica de ortografía con texto a voz.",
       "details": [
-        "PatternSpell es una herramienta de ortografía basada en patrones para maestros de K-3, gratis para aulas. Los maestros inician sesión con Google y gestionan listas de ortografía por estudiante, organizando palabras por sonidos y patrones de ortografía, con listas almacenadas en DynamoDB e importables o exportables como JSON.",
         "El modo de pantalla presenta un gráfico interactivo de patrones en pantalla grande: una columna por patrón de ortografía, dimensionada por frecuencia, construido para proyectar en la pizarra inteligente del aula mientras los estudiantes deletrean. Un modo de práctica permite a los estudiantes trabajar en una lista de palabras con indicaciones de ortografía de texto a voz.",
         "La app mantiene un panel de analíticas que muestra visitas, listas creadas, sesiones de práctica y palabras practicadas, medidas sin cookies ni direcciones IP almacenadas.",
         "PatternSpell comenzó en agosto de 2025 como Shepherd Speller y fue renombrado en octubre de 2026 durante una reactivación, con un nuevo logo PatternMark de tres columnas. Está construido con Next.js 16, React 19, TypeScript y Tailwind CSS v4, alojado en AWS Amplify, y el código es público en GitHub."
@@ -703,14 +670,6 @@
         {
           "answer": "No. Se lanzó como Shepherd Speller en agosto de 2025 y fue renombrado PatternSpell en octubre de 2026, con un nuevo logo PatternMark de tres columnas que reemplaza la marca original del árbol.",
           "question": "¿PatternSpell siempre se llamó así?"
-        },
-        {
-          "answer": "En lugar de un árbol de ortografía, PatternSpell organiza las palabras en una columna por patrón de ortografía, con columnas dimensionadas por frecuencia. El modo de pantalla proyecta este gráfico lo suficientemente grande para que todo el aula lo lea desde la pizarra inteligente.",
-          "question": "¿Qué es el gráfico de patrones?"
-        },
-        {
-          "answer": "Los estudiantes eligen una de las listas de palabras del maestro y practican deletrear cada palabra con indicaciones de texto a voz, avanzando en la lista a su propio ritmo.",
-          "question": "¿Cómo funciona el modo de práctica?"
         },
         {
           "answer": "Sí, es gratis para aulas.",
@@ -724,12 +683,9 @@
       "features": [
         "Panel de maestro para gestionar listas de ortografía por estudiante: palabras, sonidos y patrones de ortografía",
         "Gráfico interactivo de patrones con una columna por patrón de ortografía, dimensionada por frecuencia",
-        "Modo de pantalla grande para proyectar el gráfico en la pizarra inteligente del aula",
         "Modo de práctica de ortografía con indicaciones de texto a voz",
         "Importación y exportación JSON de listas de palabras",
-        "Inicio de sesión con Google OAuth para maestros",
-        "Panel de analíticas con estadísticas de uso",
-        "Temas claro y oscuro"
+        "Inicio de sesión con Google OAuth para maestros"
       ],
       "imageAlt": "Logo de PatternSpell: tres columnas de patrones (PatternMark)",
       "role": "Creador",
@@ -737,10 +693,9 @@
       "title": "PatternSpell"
     },
     "pico-domains": {
-      "description": "Buscador gratis de nombres de dominio ultracortos. Selecciona dominios concisos disponibles en 18 categorías de TLD y deriva a los compradores a mercados confiables.",
+      "description": "Buscador descontinuado de nombres de dominio ultracortos. Seleccionaba dominios concisos disponibles en 18 categorías de TLD y derivaba a los compradores a mercados.",
       "details": [
         "pico.domains es un buscador gratis de nombres de dominio ultracortos, no un registrador. Rastrea cientos de millones de dominios considerados de alto valor y fáciles de recordar, selecciona los disponibles y enlaza a los compradores a mercados. El servicio es gratis, monetizado a través de comisiones de afiliado sobre el tráfico de registradores. Fue construido por un equipo de dos personas, con Donray en desarrollo frontend.",
-        "La búsqueda comienza con un prefijo de hasta cuatro caracteres y se refina por longitud del dominio de segundo nivel, una de 18 categorías de TLD (tecnología, comercio, país y región, y más), longitud del TLD, TLDs específicos, solo palabras del diccionario inglés y disponibilidad. Los resultados se ordenan por dominio, longitud del SLD, precio y duración del registro, con 25 resultados por página y URLs enlazables que llevan etiquetas canónicas y metadatos SEO por búsqueda.",
         "Cada resultado enlaza a Dynadot con un ID de referido, manteniendo el lado comercial con el registrador. Dieciocho páginas de destino por categoría de TLD llevan cada una un titular único, descripción larga e ícono. La app es instalable como PWA con caché en tiempo de ejecución de respuestas de API, e incluye un panel de filtros colapsable con columnas de tabla simplificadas para pantallas pequeñas.",
         "Construido con Nuxt 3, Vue 3 y TypeScript estricto contra una API respaldada por Elasticsearch, con caché del lado del cliente basada en la firma completa de la consulta y librerías internas compartidas de componentes. El servicio ha sido descontinuado."
       ],
@@ -748,10 +703,6 @@
         {
           "answer": "Un buscador gratis de nombres de dominio ultracortos (cuatro caracteres o menos antes del punto). No es un registrador: selecciona dominios cortos disponibles y enlaza a los compradores a mercados.",
           "question": "¿Qué es pico.domains?"
-        },
-        {
-          "answer": "Escribiendo un prefijo de hasta cuatro caracteres, y luego refinando por longitud del dominio de segundo nivel, una de 18 categorías de TLD, longitud del TLD, TLDs específicos, solo palabras del diccionario inglés y disponibilidad. Los resultados se ordenan por dominio, longitud, precio o duración del registro.",
-          "question": "¿Cómo se puede buscar?"
         },
         {
           "answer": "A través de un modelo de afiliado: los enlaces de resultados van a Dynadot con IDs de referido, y el servicio gana una comisión sobre el tráfico de registradores.",
@@ -767,10 +718,7 @@
         "Filtros: prefijo y longitud del SLD, 18 categorías de TLD, longitud del TLD, selector múltiple de TLD, interruptor de solo diccionario inglés, interruptor de disponibilidad",
         "Tabla de resultados ordenable (dominio, longitud del SLD, precio, duración del registro) con paginación",
         "Derivación a mercados enlazando cada resultado a Dynadot con seguimiento de referidos",
-        "18 páginas de destino por categoría de TLD, cada una con titular, descripción e ícono únicos",
-        "Búsquedas enlazables con URLs canónicas y títulos y descripciones SEO por búsqueda",
-        "PWA instalable con caché en tiempo de ejecución de respuestas de API",
-        "Diseño responsivo con panel de filtros colapsable para pantallas pequeñas"
+        "PWA instalable con caché en tiempo de ejecución de respuestas de API"
       ],
       "imageAlt": "Logo de pico.domains",
       "role": "Desarrollador frontend",
@@ -838,7 +786,10 @@
         ]
       }
     ],
-    "title": "Términos de uso"
+    "title": "Términos de uso",
+    "metaTitle": "Términos de uso de donray.dev",
+    "metaDescription": "Términos para usar donray.dev: propiedad del contenido, uso aceptable, descargos y límites de responsabilidad.",
+    "eyebrow": "Legal"
   },
   "uses": {
     "description": "Las herramientas que usa Donray Williams para construir: editores, lenguajes, frameworks e infraestructura.",
@@ -881,7 +832,11 @@
         "items": [
           {
             "name": "Vue",
-            "note": "Framework principal: Justworks y este sitio."
+            "note": "Framework principal en Justworks."
+          },
+          {
+            "name": "Next.js / React",
+            "note": "Impulsa este sitio y mis proyectos secundarios."
           },
           {
             "name": "Vite",
@@ -938,7 +893,10 @@
       }
     ],
     "title": "Herramientas",
-    "intro": "Las herramientas que uso para crear y lanzar software."
+    "intro": "Las herramientas que uso para crear y lanzar software.",
+    "metaTitle": "Herramientas para construir software",
+    "metaDescription": "Editores, lenguajes, frameworks e infraestructura que usa Donray Williams para construir y publicar software.",
+    "eyebrow": "Herramientas"
   },
   "version": {
     "title": "Versión",
@@ -948,7 +906,12 @@
     "offline": "Sin conexión · mostrando las últimas versiones conocidas",
     "thisBuild": "Esta compilación",
     "latest": "Última",
-    "noReleases": "No se encontraron versiones."
+    "noReleases": "No se encontraron versiones.",
+    "releaseNotesLabel": "Notas de la versión v{version} (se abre en una pestaña nueva)",
+    "metaTitle": "Versión: historial de despliegues de donray.dev",
+    "metaDescription": "Historial de versiones de donray.dev, del despliegue más reciente al más antiguo, con la versión en vivo.",
+    "eyebrow": "Historial de despliegues",
+    "retry": "Reintentar cargar las versiones"
   },
   "versionReload": {
     "dismiss": "Descartar",
@@ -956,18 +919,27 @@
     "reload": "Recargar"
   },
   "viewCount": {
-    "label": "{count, plural, one {# vista} other {# vistas}}"
+    "label": "{count, plural, one {# vista} other {# vistas}} desde oct. de 2026",
+    "unavailable": "Conteo de vistas no disponible"
   },
   "errorToast": {
     "dismissNotification": "Descartar notificación",
     "networkError": "No se pudo contactar el servidor. Revisa tu conexión e inténtalo de nuevo.",
-    "badRequest": "Eso no funcionó. Inténtalo de nuevo.",
-    "unauthorized": "Tu sesión expiró. Inicia sesión de nuevo.",
-    "forbidden": "No tienes permiso para hacer eso.",
     "notFound": "No se encontró. Puede que se haya movido o eliminado.",
-    "conflict": "Eso ya existe.",
     "rateLimited": "Demasiadas solicitudes. Espera un momento e inténtalo de nuevo.",
     "serverError": "Algo salió mal de nuestro lado. Lo estamos revisando.",
     "unknownError": "Algo salió mal. Inténtalo de nuevo."
+  },
+  "common": {
+    "skipToMain": "Saltar al contenido principal",
+    "opensInNewTab": "(se abre en una pestaña nueva)",
+    "close": "Cerrar"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "description": "La página que buscas no existe o puede haberse movido.",
+    "home": "Ir a la página principal",
+    "blog": "Leer el blog",
+    "projects": "Ver proyectos"
   }
 }

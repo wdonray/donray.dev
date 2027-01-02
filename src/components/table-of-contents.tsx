@@ -12,19 +12,16 @@ export default async function TableOfContents({
   const t = await getTranslations("tableOfContents");
 
   return (
-    <nav
-      aria-label={t("title")}
-      className="mt-8 rounded-lg border border-border bg-muted/30 p-5"
-    >
-      <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+    <nav aria-label={t("title")} className="mt-10 border-y border-border py-5">
+      <p className="font-mono text-xs font-medium tracking-[0.16em] text-khaki uppercase">
         {t("title")}
       </p>
-      <ul className="mt-3 space-y-2">
+      <ul className="mt-2">
         {headings.map((h) => (
           <li key={h.id} className={h.level === 3 ? "pl-4" : ""}>
             <a
               href={`#${h.id}`}
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+              className="flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               {h.text}
             </a>

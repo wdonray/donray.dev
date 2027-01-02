@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import Hero from "./hero";
 
@@ -11,7 +11,7 @@ describe("Hero", () => {
     expect(screen.getByText("Engineering Manager")).toBeInTheDocument();
     expect(
       screen.getByRole("heading", {
-        name: "Player-coach frontend leadership for onboarding and billing.",
+        name: "Frontend leadership for onboarding and billing, still in the code.",
       }),
     ).toBeInTheDocument();
   });
@@ -25,15 +25,35 @@ describe("Hero", () => {
     ).toBeInTheDocument();
   });
 
-  it("shows years of experience since 2019", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it.each([
+    [new Date(2027, 0, 15), "7+ years"],
+    [new Date(2027, 5, 15), "8+ years"],
+  ])(
+    "counts full years only after the June anniversary (%s)",
+    (date, label) => {
+      vi.useFakeTimers();
+      vi.setSystemTime(date);
+      render(<Hero />);
+      expect(screen.getByText(label)).toBeInTheDocument();
+    },
+  );
+
+  it("shows full years of experience since Jun 2019", () => {
     render(<Hero />);
-    const years = new Date().getFullYear() - 2019;
+    const now = new Date();
+    const years = now.getFullYear() - 2019 - (now.getMonth() < 5 ? 1 : 0);
     expect(screen.getByText(`${years}+ years`)).toBeInTheDocument();
   });
 
   it("links to the hosted resume PDF", () => {
     render(<Hero />);
-    const resume = screen.getByRole("link", { name: "View Resume" });
+    const resume = screen.getByRole("link", {
+      name: "View resume (opens in new tab)",
+    });
     expect(resume).toHaveAttribute(
       "href",
       "https://donray-public.s3.us-east-1.amazonaws.com/Donray+Williams+Frontend+Engineer.pdf",
@@ -44,7 +64,9 @@ describe("Hero", () => {
 
   it("links to contact via email", () => {
     render(<Hero />);
-    const contact = screen.getByRole("link", { name: "Contact via email" });
+    const contact = screen.getByRole("link", {
+      name: /email me about a conversation/i,
+    });
     expect(contact).toHaveAttribute("href", "mailto:donrayxwilliams@gmail.com");
   });
 

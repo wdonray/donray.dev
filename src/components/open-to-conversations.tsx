@@ -26,6 +26,7 @@ export default function OpenToConversations() {
 
   return (
     <motion.section
+      id="conversations"
       aria-labelledby="conversations-heading"
       ref={sectionRef}
       initial="hidden"

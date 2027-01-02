@@ -1,34 +1,38 @@
 # donray.dev
 
-> Personal portfolio of Donray Williams, player-coach Engineering Manager at
-> Justworks leading a 4-person frontend team for onboarding and billing.
-> Based in Hamburg, NJ; works in Lower Manhattan, New York, NY.
+> Personal portfolio of Donray Williams, Engineering Manager at Justworks
+> leading a team of four building frontend for onboarding and billing, and
+> still reviewing and writing code. Based in the NYC Metro area (ET),
+> working hybrid. 7+ years building for the web (career started Jun 2019).
 
 ## Pages
 
 - [Home](https://www.donray.dev): hero, skills, projects, experience, and
   "open to conversations" section.
 - [Analytics](https://www.donray.dev/analytics): public, privacy-respecting
-  traffic stats: real page views and estimated unique visitors, plus
-  historical CDN-request estimates.
+  traffic stats. Page views are counted once per page per browsing session
+  in the browser, with known bots filtered. Unique visitors are estimated
+  from a permanent set of salted SHA-256 hashes of IP address and browser
+  user agent, added only after a visitor scrolls; shared networks can
+  undercount, and a changing IP address or browser can overcount. Tracking
+  started in October 2026. Historical CDN request counts are a separate
+  measurement, not page views.
 - [Version](https://www.donray.dev/version): current build vs latest release.
 - [Resume (PDF)](https://donray-public.s3.us-east-1.amazonaws.com/Donray+Williams+Frontend+Engineer.pdf):
   two-page resume.
 
 ## Background
 
-- Engineering Manager at Justworks (Jun 2026 to present), player-coach
-  leading frontend for member onboarding, company onboarding, and billing.
-  Team of 4: one senior, one mid-level, and two associate engineers.
-- People management: weekly 1:1s, development plans, performance
-  calibration, 5+ hiring loops, and a promotion nomination submitted for
-  one report in Dec 2026.
-- Member onboarding scale, trailing 30 days in Dec 2026: 18.2k people
-  entered the flow and 80.5% of them reached the review step.
-- Set up AI-assisted pull request review governance for the frontend org
-  in Sep 2026, with a two-approver, test-backed review bar.
-- Built shared frontend libraries now used across dozens of internal
-  repositories.
+- Engineering Manager at Justworks (Jun 2026 to present), leading frontend
+  for member onboarding, company onboarding, and billing. Team of 4: one
+  senior, one mid-level, and two associate engineers.
+- People management: weekly 1:1s, development plans, and a promotion
+  nomination submitted for one report in Dec 2026.
+- Member onboarding scale, trailing 30 days in Dec 2026: 18.2k entry-page
+  users, with 80.5% reaching the review step.
+- Rolled out Claude PR review across the frontend org.
+- Built the shared frontend config library used in 38 internal repositories
+  and the typed fetch library used by 12 other repositories.
 - Previously at Justworks: Senior Software Engineer (Dec 2023 to Jun 2026)
   and Software Engineer (Mar 2023 to Dec 2023).
 - Founding Frontend Engineer (freelance) at Cyclei, Jul 2023 to Aug 2025:
@@ -36,6 +40,11 @@
 - Side projects: PatternSpell (patternspell.org), a pattern-based spelling
   toolkit for K-3 teachers, free for classrooms, and Hide Zero Cards
   (hidezerocards.org), a place-value teaching tool.
+- Core stack: Vue and TypeScript at Justworks; Next.js and React on this
+  site and side projects. Ruby on Rails, Go, Node.js, Vitest, Playwright,
+  and GitHub Actions in regular rotation.
+- Accessibility: core English pages are axe-core scanned against WCAG 2.2 AA
+  in CI on every pull request. Not every page or locale is covered yet.
 
 ## Contact
 
@@ -45,7 +54,8 @@
 
 ## Notes
 
-- Not currently looking for a new role; open to EM coffee chats, frontend
-  mentorship, conference speaking, and podcast guesting.
+- Not currently looking for a new role; open to peer conversations, EM
+  coffee chats, frontend mentorship, conference speaking, and podcast
+  guesting.
 - The `/llms.txt` file is provided for agentic browsing convenience. It is
   not a ranking signal.

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import Experience from "./experience";
@@ -93,6 +93,7 @@ describe("Experience", () => {
       name: /view earlier experience/i,
     });
     expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(toggle).toHaveAttribute("aria-controls", "older-experiences");
 
     await user.click(toggle);
 
@@ -121,16 +122,22 @@ describe("Experience", () => {
 });
 
 describe("Experience toggle edge cases", () => {
-  it("handles missing scroll target gracefully", async () => {
+  it("does not force a scroll or move focus on expand", async () => {
     const { default: userEvent } = await import("@testing-library/user-event");
     const user = userEvent.setup();
-    const { unmount } = render(<Experience />);
+    const scrollSpy = vi.fn();
+    window.HTMLElement.prototype.scrollIntoView = scrollSpy;
+    render(<Experience />);
 
-    await user.click(
-      screen.getByRole("button", { name: /view earlier experience/i }),
+    const toggle = screen.getByRole("button", {
+      name: /view earlier experience/i,
+    });
+    await user.click(toggle);
+
+    expect(scrollSpy).not.toHaveBeenCalled();
+    expect(document.activeElement).toBe(
+      screen.getByRole("button", { name: /hide earlier experience/i }),
     );
-    // Unmount before the scroll timeout fires; getElementById returns null.
-    unmount();
-    await new Promise((r) => setTimeout(r, 350));
+    window.HTMLElement.prototype.scrollIntoView = () => {};
   });
 });

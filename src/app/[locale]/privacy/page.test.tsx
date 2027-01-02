@@ -20,7 +20,7 @@ describe("PrivacyPage", () => {
 
   it("has the expected metadata", async () => {
     const metadata = await generateMetadata({ params });
-    expect(metadata.title).toBe("Privacy Policy");
+    expect(metadata.title).toBe("Privacy Policy for donray.dev");
     expect(metadata.alternates?.canonical).toBe("/privacy");
   });
 
@@ -30,6 +30,11 @@ describe("PrivacyPage", () => {
       screen.getByRole("heading", { name: "Privacy Policy", level: 1 }),
     ).toBeInTheDocument();
     expect(screen.getByText(/Effective October 10, 2026/)).toBeInTheDocument();
+  });
+
+  it("states the English version prevails over translations", async () => {
+    render(await PrivacyPage({ params }));
+    expect(screen.getByText(/English version prevails/)).toBeInTheDocument();
   });
 
   it("discloses the analytics methodology", async () => {

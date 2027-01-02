@@ -24,10 +24,15 @@ describe("SectionHeader", () => {
   });
 
   it("renders the title before it scrolls into view", () => {
-    render(<SectionHeader id="work" title="Work" isInView={false} />);
+    const { container } = render(
+      <SectionHeader id="work" title="Work" eyebrow="02" isInView={false} />,
+    );
     expect(screen.getByRole("heading", { name: "Work" })).toHaveAttribute(
       "id",
       "work",
     );
+    // Visibility never depends on animation opacity (print, no-JS,
+    // reduced motion, full-page screenshots before scrolling).
+    expect(container.innerHTML).not.toContain("opacity");
   });
 });

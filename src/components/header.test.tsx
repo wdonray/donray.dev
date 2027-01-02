@@ -1,36 +1,88 @@
+import React from "react";
 import { describe, expect, it, vi, afterEach } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import Header from "./header";
 
+let mockPathname = "/";
+vi.mock("@/i18n/navigation", () => ({
+  Link: ({
+    href,
+    children,
+    ...rest
+  }: {
+    href: string;
+    children: React.ReactNode;
+  }) => React.createElement("a", { href, ...rest }, children),
+  usePathname: () => mockPathname,
+  useRouter: () => ({ replace: vi.fn(), push: vi.fn(), refresh: vi.fn() }),
+  redirect: vi.fn(),
+  getPathname: () => "/",
+}));
+
 describe("Header", () => {
   it("renders the brand link to the hero", () => {
     render(<Header />);
-    const brand = screen.getByRole("link", { name: "Go to homepage" });
+    const brand = screen.getByRole("link", { name: "donray.dev home" });
     expect(brand).toHaveAttribute("href", "/#hero");
     expect(brand).toHaveTextContent("donray.dev");
   });
 
-  it("renders section navigation links", () => {
+  it("renders section navigation links in homepage order", () => {
     render(<Header />);
-    expect(
-      screen.getByRole("link", { name: "View skills section" }),
-    ).toHaveAttribute("href", "/#skills");
-    expect(
-      screen.getByRole("link", { name: "View projects section" }),
-    ).toHaveAttribute("href", "/#projects");
-    expect(
-      screen.getByRole("link", { name: "View experience section" }),
-    ).toHaveAttribute("href", "/#experience");
+    const nav = screen.getByRole("navigation", { name: "Main navigation" });
+    const labels = Array.from(nav.querySelectorAll("a"))
+      .map((a) => a.textContent?.trim())
+      .filter(Boolean);
+    expect(labels).toEqual([
+      "Projects",
+      "Experience",
+      "Principles",
+      "Skills",
+      "Blog",
+    ]);
+    expect(screen.getByRole("link", { name: "Skills" })).toHaveAttribute(
+      "href",
+      "/#skills",
+    );
+    expect(screen.getByRole("link", { name: "Projects" })).toHaveAttribute(
+      "href",
+      "/#projects",
+    );
+  });
+
+  it.each([
+    ["/principles", "Principles"],
+    ["/blog", "Blog"],
+    ["/blog/some-post", "Blog"],
+    ["/projects/patternspell", "Projects"],
+  ])("marks %s current on the %s nav link", (pathname, label) => {
+    mockPathname = pathname;
+    render(<Header />);
+    expect(screen.getByRole("link", { name: label })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    mockPathname = "/";
+  });
+
+  it("marks nothing current on the homepage", () => {
+    mockPathname = "/";
+    render(<Header />);
+    expect(screen.getByRole("link", { name: "Blog" })).not.toHaveAttribute(
+      "aria-current",
+    );
   });
 
   it("renders external contact links", () => {
     render(<Header />);
-    const github = screen.getByRole("link", { name: "Visit GitHub profile" });
+    const github = screen.getByRole("link", {
+      name: "Visit GitHub profile (opens in new tab)",
+    });
     expect(github).toHaveAttribute("href", "https://github.com/wdonray");
     expect(github).toHaveAttribute("target", "_blank");
 
     const linkedin = screen.getByRole("link", {
-      name: "Visit LinkedIn profile",
+      name: "Visit LinkedIn profile (opens in new tab)",
     });
     expect(linkedin).toHaveAttribute(
       "href",
@@ -46,7 +98,9 @@ describe("Header", () => {
   it("renders theme toggles for desktop and mobile", () => {
     render(<Header />);
     expect(
-      screen.getAllByRole("button", { name: "Toggle theme" }),
+      screen.getAllByRole("button", {
+        name: /toggle theme|switch to (dark|light) theme/i,
+      }),
     ).toHaveLength(2);
   });
 
@@ -157,6 +211,65 @@ describe("Header hide-on-scroll (mobile)", () => {
   });
 });
 
+describe("Header focus safety", () => {
+  it("reveals and stays visible while focus is inside", async () => {
+    const realMatchMedia = window.matchMedia;
+    window.matchMedia = vi.fn().mockReturnValue({
+      matches: true,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }) as unknown as typeof window.matchMedia;
+    try {
+      render(<Header />);
+      const header = screen.getByRole("banner");
+      Object.defineProperty(window, "scrollY", {
+        value: 200,
+        writable: true,
+      });
+      window.dispatchEvent(new Event("scroll"));
+      await waitFor(() => expect(header.style.transform).toContain("-100%"));
+
+      screen.getByRole("link", { name: "donray.dev home" }).focus();
+      await waitFor(() =>
+        expect(header.style.transform).not.toContain("-100%"),
+      );
+
+      Object.defineProperty(window, "scrollY", {
+        value: 400,
+        writable: true,
+      });
+      window.dispatchEvent(new Event("scroll"));
+      await new Promise((r) => setTimeout(r, 50));
+      expect(header.style.transform).not.toContain("-100%");
+
+      // Focus moving to another header link stays "within": still visible
+      // on further scroll down.
+      screen.getByRole("link", { name: "Blog" }).focus();
+      Object.defineProperty(window, "scrollY", {
+        value: 600,
+        writable: true,
+      });
+      window.dispatchEvent(new Event("scroll"));
+      await new Promise((r) => setTimeout(r, 50));
+      expect(header.style.transform).not.toContain("-100%");
+
+      // Focus leaving the header re-arms hide-on-scroll.
+      const outside = document.createElement("button");
+      document.body.appendChild(outside);
+      outside.focus();
+      Object.defineProperty(window, "scrollY", {
+        value: 800,
+        writable: true,
+      });
+      window.dispatchEvent(new Event("scroll"));
+      await waitFor(() => expect(header.style.transform).toContain("-100%"));
+      outside.remove();
+    } finally {
+      window.matchMedia = realMatchMedia;
+    }
+  });
+});
+
 describe("Header mobile sheet", () => {
   it("opens the sheet with navigation links", async () => {
     const { default: userEvent } = await import("@testing-library/user-event");
@@ -170,8 +283,9 @@ describe("Header mobile sheet", () => {
     expect(dialog).toBeInTheDocument();
     expect(dialog.querySelector('a[href="/#skills"]')).not.toBeNull();
 
-    // Close via the close button.
-    const close = dialog.querySelector('button[aria-label="Close"]');
-    if (close) await user.click(close as HTMLElement);
+    // Close via the localized close button.
+    const close = screen.getByRole("button", { name: "Close menu" });
+    expect(close.className).toContain("size-11");
+    await user.click(close);
   });
 });

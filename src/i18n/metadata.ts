@@ -26,3 +26,16 @@ export function absoluteLocaleUrls(path: string, baseUrl: string) {
     }`,
   }));
 }
+
+/**
+ * Alternates for content that only exists in English (blog post bodies).
+ * Localized routes render the same English article inside a localized
+ * shell, so the English URL is canonical and no hreflang claims a
+ * translated article exists.
+ */
+export function englishAlternates(path: string) {
+  return {
+    canonical: path,
+    languages: { "x-default": path, en: path },
+  };
+}

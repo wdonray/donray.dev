@@ -31,8 +31,14 @@ export function subscribeToToasts(listener: ToastListener): () => void {
   };
 }
 
-/** Show an error toast. Newest appears on top; at most 3 are visible. */
+/**
+ * Show an error toast. Newest appears on top; at most 3 are visible.
+ * An identical message already on screen is not stacked again: the
+ * existing toast id is returned and the stack is left untouched.
+ */
 export function toastError(message: string): number {
+  const existing = toasts.find((toast) => toast.message === message);
+  if (existing) return existing.id;
   const id = nextId++;
   toasts = [{ id, message }, ...toasts].slice(0, MAX_TOASTS);
   emit();
@@ -51,13 +57,12 @@ export function dismissToast(id: number): void {
  * copy names the failure without jargon or raw status codes. Callers
  * translate the key with the active locale's messages.
  */
+// Only failures this site can actually produce: it has no accounts,
+// sessions, or write forms, so there is no session/permission/conflict
+// copy. Those statuses fall through to the generic message.
 export type ErrorMessageKey =
   | "networkError"
-  | "badRequest"
-  | "unauthorized"
-  | "forbidden"
   | "notFound"
-  | "conflict"
   | "rateLimited"
   | "serverError"
   | "unknownError";
@@ -68,16 +73,8 @@ export function getErrorMessageKey(error: unknown): ErrorMessageKey {
   }
   const status = getHttpStatus(error);
   switch (status) {
-    case 400:
-      return "badRequest";
-    case 401:
-      return "unauthorized";
-    case 403:
-      return "forbidden";
     case 404:
       return "notFound";
-    case 409:
-      return "conflict";
     case 429:
       return "rateLimited";
     default:

@@ -39,6 +39,7 @@ export function ProjectCard({
   featured?: boolean;
 }) {
   const t = useTranslations("home.projects");
+  const tc = useTranslations("common");
   // Each action is an explicit visible link. No stretched invisible overlay:
   // a full-card link plus inner links creates redundant tab stops and
   // confusing screen-reader output.
@@ -66,6 +67,7 @@ export function ProjectCard({
           href={primaryUrl}
           target="_blank"
           rel="noopener noreferrer"
+          aria-label={`${primaryKind === "site" ? t("visitSite") : primaryKind === "archived" ? t("archivedSite") : t("viewOnGitHub")}: ${project.title} ${tc("opensInNewTab")}`}
           className="inline-flex min-h-11 items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
         >
           {primaryKind === "github" ? (
@@ -85,7 +87,7 @@ export function ProjectCard({
           href={project.github}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={t("viewOnGitHubLabel", { title: project.title })}
+          aria-label={`${t("viewOnGitHub")}: ${project.title} ${tc("opensInNewTab")}`}
           className="inline-flex min-h-11 items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
         >
           <Github className="size-4" aria-hidden="true" />
@@ -114,6 +116,15 @@ export function ProjectCard({
       {featured && project.subtitle && (
         <p className="mt-3 text-lg font-medium">{project.subtitle}</p>
       )}
+      {project.status && (
+        <p className="mt-3">
+          <span className="inline-flex items-center rounded-full border border-border bg-muted px-3 py-1 font-mono text-xs font-medium tracking-[0.12em] text-muted-foreground uppercase">
+            {project.status === "discontinued"
+              ? t("discontinued")
+              : t("maintenance")}
+          </span>
+        </p>
+      )}
       <p
         className={`mt-4 leading-7 text-muted-foreground ${
           featured ? "max-w-xl text-lg leading-8" : ""
@@ -121,10 +132,10 @@ export function ProjectCard({
       >
         {project.description}
       </p>
-      <p
-        className="mt-6 font-mono text-xs leading-6 tracking-wide text-muted-foreground"
-        aria-label={t("technologies", { title: project.title })}
-      >
+      <p className="mt-6 font-mono text-xs leading-6 tracking-wide text-muted-foreground">
+        <span className="sr-only">
+          {t("technologies", { title: project.title })}:{" "}
+        </span>
         {project.technologies.join(" · ")}
       </p>
       {actions}
@@ -137,7 +148,6 @@ export function ProjectCard({
         .toLowerCase()
         .replace(/\s+/g, "-")}`}
       variants={itemVariants}
-      role="listitem"
       className={
         featured
           ? "grid gap-10 lg:grid-cols-2 lg:gap-14"
@@ -151,14 +161,6 @@ export function ProjectCard({
               className="absolute inset-0 opacity-50 [background-image:radial-gradient(circle,var(--border)_1px,transparent_1px)] [background-size:24px_24px]"
               aria-hidden="true"
             />
-            <div
-              className="absolute right-10 bottom-0 left-10 flex h-48 items-end gap-4 opacity-25 sm:right-16 sm:left-16"
-              aria-hidden="true"
-            >
-              <span className="h-[52%] flex-1 rounded-t-3xl bg-[#4d7c0f]" />
-              <span className="h-full flex-1 rounded-t-3xl bg-[#eab308]" />
-              <span className="h-[68%] flex-1 rounded-t-3xl bg-[#0284c7]" />
-            </div>
             {project.image && (
               <div className="relative h-44 w-44 sm:h-56 sm:w-56">
                 <Image
@@ -177,19 +179,19 @@ export function ProjectCard({
       ) : (
         <>
           {project.image ? (
-            <div className="relative mb-8 h-20 w-20 overflow-hidden rounded-2xl bg-card">
+            <div className="relative mb-8 flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl border border-border bg-muted">
               <Image
                 src={project.image}
                 alt={project.imageAlt || project.title}
                 fill
-                className="object-contain p-2"
+                className="object-contain p-3"
                 quality={100}
                 sizes="80px"
               />
             </div>
           ) : (
             <div
-              className="mb-8 flex h-20 w-20 items-center justify-center rounded-2xl bg-muted font-display text-4xl font-medium"
+              className="mb-8 flex h-20 w-20 items-center justify-center rounded-2xl border border-border bg-muted font-display text-4xl font-medium text-khaki"
               aria-hidden="true"
             >
               {project.title.charAt(0).toLowerCase()}.
@@ -241,38 +243,37 @@ export default function Projects() {
           eyebrow={t("eyebrow")}
           isInView={isInView}
         />
-        <div role="list" aria-label={t("active")} className="space-y-14">
+        <ul aria-label={t("active")} className="space-y-14">
           {featuredProject && (
-            <ProjectCard project={featuredProject} index={0} featured />
+            <li>
+              <ProjectCard project={featuredProject} index={0} featured />
+            </li>
           )}
-          <div className="grid gap-x-12 gap-y-12 md:grid-cols-2">
-            {remainingActiveProjects.map((project, index) => (
-              <ProjectCard
-                key={project.slug}
-                project={project}
-                index={index + 1}
-              />
-            ))}
-          </div>
-        </div>
+          <li>
+            <ul className="grid gap-x-12 gap-y-12 md:grid-cols-2">
+              {remainingActiveProjects.map((project, index) => (
+                <li key={project.slug} className="h-full">
+                  <ProjectCard project={project} index={index + 1} />
+                </li>
+              ))}
+            </ul>
+          </li>
+        </ul>
         {pastProjects.length > 0 && (
           <div className="space-y-8 pt-4">
             <h3 className="font-display text-3xl font-medium tracking-[-0.02em]">
               {t("past")}
             </h3>
-            <div
+            <ul
               className="grid gap-x-12 gap-y-12 md:grid-cols-2"
-              role="list"
               aria-label={t("past")}
             >
               {pastProjects.map((project, index) => (
-                <ProjectCard
-                  key={project.slug}
-                  project={project}
-                  index={index}
-                />
+                <li key={project.slug} className="h-full">
+                  <ProjectCard project={project} index={index} />
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         )}
       </div>

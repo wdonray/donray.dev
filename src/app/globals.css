@@ -144,6 +144,16 @@
     scroll-behavior: smooth;
     scroll-padding-top: 5rem; /* Adjust this value based on your header height */
   }
+  /* One visible focus system for every interactive element. Component
+     rings (buttons) layer on top of this outline. */
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+  /* Skip-link target receives programmatic focus only; no outline. */
+  main:focus {
+    outline: none;
+  }
 }
 
 @keyframes wave {
@@ -179,5 +189,101 @@
   }
   .wave-emoji {
     animation: none;
+  }
+  /* Global reduced-motion floor: CSS animations (sheet, dropdown,
+     tooltip, ping, pulse) and transitions settle immediately.
+     Framer Motion transforms are handled by MotionConfig. */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Color scheme follows the active theme so scrollbars, form controls,
+   and other UA surfaces match instead of flashing light in dark mode. */
+:root {
+  color-scheme: light;
+}
+.dark {
+  color-scheme: dark;
+}
+
+/* Dual Shiki themes: rehype-pretty-code emits --shiki-light and
+   --shiki-dark variables per token; pick by theme class. */
+code[data-theme],
+code[data-theme] span {
+  color: var(--shiki-light);
+  background-color: var(--shiki-light-bg);
+}
+.dark code[data-theme],
+.dark code[data-theme] span {
+  color: var(--shiki-dark);
+  background-color: var(--shiki-dark-bg);
+}
+
+/* Print basics: paper is light, content is fully visible, chrome and
+   toasts do not print, and links keep their destination readable. */
+@media print {
+  :root {
+    color-scheme: light;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+  [data-print="hide"] {
+    display: none !important;
+  }
+  main,
+  main * {
+    color: #000 !important;
+    background: transparent !important;
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+  }
+  main,
+  main > div {
+    padding-top: 0 !important;
+  }
+  a {
+    color: #000;
+    text-decoration: underline;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  pre,
+  table,
+  figure {
+    break-inside: avoid;
+  }
+}
+
+/* Forced-colors (Windows High Contrast) basics: let the OS palette
+   own surfaces, keep borders and focus visible, and stop decorative
+   backgrounds from hiding text. */
+@media (forced-colors: active) {
+  * {
+    forced-color-adjust: auto;
+  }
+  :focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 3px;
+  }
+  a,
+  button {
+    forced-color-adjust: auto;
+  }
+  [aria-hidden="true"] {
+    forced-color-adjust: none;
   }
 }

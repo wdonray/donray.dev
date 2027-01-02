@@ -3,8 +3,13 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
-import { routing, isAppLocale } from "@/i18n/routing";
+import { routing, isAppLocale, LOCALE_LANG } from "@/i18n/routing";
 import { localeAlternates } from "@/i18n/metadata";
+import {
+  PageHeader,
+  PageSectionHeading,
+  PageShell,
+} from "@/components/page-header";
 
 export async function generateMetadata({
   params,
@@ -14,15 +19,32 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isAppLocale(locale)) return {};
   const t = await getTranslations({ locale, namespace: "principles" });
+  const tm = await getTranslations({ locale, namespace: "metadata" });
   const alternates = localeAlternates("/principles", locale);
   return {
-    title: t("title"),
-    description: t("description"),
+    title: t("metaTitle"),
+    description: t("metaDescription"),
     alternates,
     openGraph: {
-      title: t("title"),
-      description: t("description"),
+      title: t("metaTitle"),
+      description: t("metaDescription"),
       url: alternates.canonical,
+      siteName: tm("siteName"),
+      locale: LOCALE_LANG[locale],
+      images: [
+        {
+          url: "/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: tm("ogImageAlt"),
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("metaTitle"),
+      description: t("metaDescription"),
+      images: ["/og-image.png"],
     },
   };
 }
@@ -40,21 +62,25 @@ export default async function PrinciplesPage({
   const items = t.raw("items") as { title: string; body: string[] }[];
 
   return (
-    <div className="max-w-3xl mx-auto px-6 lg:px-8 pt-24 pb-16">
-      <div className="space-y-2">
-        <div className="h-1 w-10 rounded-full bg-primary" aria-hidden="true" />
-        <h1 className="text-3xl font-bold tracking-tight">{t("title")}</h1>
-        <p className="text-muted-foreground">{t("intro")}</p>
-      </div>
-      <div className="mt-10 space-y-10">
-        {items.map((principle) => (
-          <section key={principle.title} aria-labelledby={principle.title}>
-            <h2
-              id={principle.title}
-              className="text-xl font-bold tracking-tight mb-4"
+    <PageShell>
+      <PageHeader
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        description={t("intro")}
+      />
+      <div className="mt-12 space-y-12">
+        {items.map((principle, index) => (
+          <section
+            key={principle.title}
+            aria-labelledby={`principle-${index + 1}-heading`}
+            className="border-t border-border pt-10"
+          >
+            <PageSectionHeading
+              id={`principle-${index + 1}-heading`}
+              className="mb-5"
             >
               {principle.title}
-            </h2>
+            </PageSectionHeading>
             <div className="space-y-3">
               {principle.body.map((paragraph, index) => (
                 <p
@@ -67,13 +93,13 @@ export default async function PrinciplesPage({
             </div>
           </section>
         ))}
-        <section aria-labelledby="what-i-am-looking-for">
-          <h2
-            id="what-i-am-looking-for"
-            className="text-xl font-bold tracking-tight mb-4"
-          >
+        <section
+          aria-labelledby="what-i-am-looking-for"
+          className="border-t border-border pt-10"
+        >
+          <PageSectionHeading id="what-i-am-looking-for" className="mb-5">
             {t("lookingFor")}
-          </h2>
+          </PageSectionHeading>
           <p className="text-muted-foreground leading-relaxed">
             {t.rich("lookingForBody", {
               link: (chunks) => (
@@ -88,6 +114,6 @@ export default async function PrinciplesPage({
           </p>
         </section>
       </div>
-    </div>
+    </PageShell>
   );
 }

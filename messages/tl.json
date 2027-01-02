@@ -1,42 +1,50 @@
 {
   "analytics": {
-    "allTimeBotsFiltered": "Buong panahon · tinanggal ang mga bot",
+    "allTimeBotsFiltered": "Lahat ng panahon · na-filter ang mga kilalang bot",
     "chartLabel": "Bar chart ng page views bawat araw sa huling {days} araw",
     "chartPoint": "{date}: {views} na view",
-    "description": "Pampubliko, privacy-respecting na estadistika ng trapiko para sa donray.dev.",
+    "description": "Pampublikong stats ng trapiko ng donray.dev na gumagalang sa privacy, may tinantyang mga natatanging bisita at nakasaad na mga limitasyon.",
     "historical": "Bago pa nagsimula ang tracking",
     "historicalDescription": "Tantiyang CDN-request mula bago pa nagkaroon ng page-view tracking: ibang sukat, hindi page views, at hindi maihahambing sa tracked numbers sa itaas.",
     "historicalFootnote": "* Ang Okt 2026 ay Okt 1–2 lamang. Pinagmulan: AWS CloudWatch (Amplify Hosting requests), kinuha Okt 2, 2026. Nagsimula ang page-view tracking noong Okt 2026.",
     "historicalTraffic": "Makalumang trapiko (tantiya)",
     "historicalTrafficDescription": "CDN requests bawat buwan: kasama ang page loads, images, scripts, stylesheets, at bots. Hindi page views; tinataya lamang, para sa pangkalahatang sukatan.",
-    "intro": "Pampubliko, privacy-respecting na traffic stats para sa donray.dev. Walang cookies, walang raw IP addresses na iniimbak. Kailanman.",
+    "intro": "Pampublikong stats ng trapiko ng donray.dev na gumagalang sa privacy. Walang cookies, at walang raw na IP address na iniimbak ang application. Tinatantya ang mga natatanging bisita; nakasaad ang mga limitasyon katabi ng mga numero.",
     "last30Days": "Huling 30 araw",
     "lastUpdated": "Huling na-update {datetime} · Nagsimula ang tracking Oktubre 2026",
     "learned": "Mga natutunan ko",
     "learnedCdn": "Hindi page views ang CDN requests.",
-    "learnedCdnBody": "Bago pa nagkaroon ng tunay na tracking, nagpakita ang CloudWatch ng ~560K requests sa anim na buwan. Pero binibilang nito ang bawat image, script, stylesheet, at bot. Maliit na bahagi lamang nito ang tunay na page loads ng tao. Hiwalay na hiwalay ang dalawang sukat sa dashboard dahil hindi magiging tapat ang paghahalo sa kanila.",
+    "learnedCdnBody": "Bago pa ang page-view tracking, nagpakita ang CloudWatch ng humigit-kumulang 560K na request sa loob ng anim na buwan. Pero binibilang niyon ang bawat larawan, script, stylesheet, at bot. Bahagi lamang niyon ang page load ng tao. Pinaghihiwalay ng dashboard ang dalawang sukat dahil hindi tapat na paghaluin ang mga ito.",
     "learnedDescription": "Mga tala mula sa pagpapatakbo ng sarili kong analytics",
     "learnedHomepage": "Halos lahat ng trapiko ay sa homepage.",
     "learnedHomepageBody": "Malinaw iyan sa per-page table sa itaas. Ang trabaho ng site ay mahahanap, mabasa, at mapag-ugnayan mula sa isang pahina.",
-    "learnedPrivacy": "Lutas na problema ang privacy-respecting analytics.",
-    "learnedPrivacyBody": "Isang DynamoDB table, salted daily hashes, walang cookies, walang raw IPs. At sinasagot pa rin ng dashboard ang bawat tanong ko tungkol sa trapiko ko.",
+    "learnedPrivacy": "Maaari pa ring maging kapaki-pakinabang ang analytics na gumagalang sa privacy.",
+    "learnedPrivacyBody": "Isang DynamoDB table, permanenteng salted hash, walang cookies, at walang raw na IP address na iniimbak ang application. Sinasagot ng dashboard ang mga tanong sa trapiko na madalas kong tinitingnan, at nakasaad ang mga limitasyon katabi ng mga numero.",
     "methodology": "Paano ito sinusukat",
     "methodologyDescription": "Kung ano ang mga numerong ito (at hindi)",
     "methodologyHistorical": "Makalumang tantiya",
     "methodologyHistoricalBody": "ay hiwalay, mas lumang sukat: tinatayang buwanang bilang ng CDN request mula sa AWS CloudWatch, mula bago pa nagkaroon ng page-view tracking. Kasama nito ang images, scripts, stylesheets, at bots, kaya hindi ito page views at hindi maihahambing sa tracked numbers.",
-    "methodologyNoCookies": "Walang cookies na inilalagay at walang raw IP addresses na iniimbak. Lahat ng tala ay pinananatili nang permanente.",
+    "methodologyNoCookies": "Walang cookies na itinatakda at hindi iniimbak ng application ang raw na IP address. Permanenteng iniimbak ang lahat ng record.",
     "methodologyTracked": "Mga naitalang page view",
-    "methodologyTrackedBody": "ay tunay na page loads sa browser, naitala mula Oktubre 2026. Hindi binibilang ang images, scripts, at stylesheets. Ang pahina lang. Tinatanggal ang kilalang bots at crawlers bago bilangin.",
-    "methodologyUniques": "Mga natatanging bisita",
-    "methodologyUniquesBody": "ay tunay na mga tao, binibilang nang isang beses lang: ang bawat pagbisita ay hina-hash (IP + browser, salted at hindi mababaligtad) at ang hash ay pinananatili sa permanenteng set. Ang bisitang babalik makalipas ang isang taon ay binibilang pa ring isang beses, at ang bisitang nagbasa ng maraming pahina ay binibilang nang isang beses. Maaaring kulangin ang bilang sa shared networks; maaaring sumobra sa nagbabagong IPs. Nagsimula ang tunay na unique counting noong Oktubre 2026; ang mas maagang pagbisita ay gumamit ng day-bound hashes na hindi na mababago.",
+    "methodologyTrackedBody": "binibilang nang isang beses bawat page bawat browsing session sa browser, naitala mula Oktubre 2026. Hindi binibilang ang mga larawan, script, at stylesheet, ang page lang mismo. Sinasala ang mga kilalang bot at crawler bago bilangin.",
+    "methodologyUniques": "Tinantyang mga natatanging bisita",
+    "methodologyUniquesBody": "tinatantya mula sa permanenteng set ng salted SHA-256 hash ng IP address at browser user agent, idinaragdag lang pagkatapos mag-scroll ang bisita. Ang parehong hash na bumalik ay isang beses pa rin binibilang. Maaaring kulang ang bilang sa shared network dahil maraming tao ang nagiging isa; maaaring sumobra kapag nagbago ang IP address o browser dahil isang tao ang nagiging ilan. Nagsimula ang pagbilang noong Oktubre 2026.",
     "noViews": "Wala pang naitalang page views. Lalabas dito ang stats kapag may bumisita na.",
     "notConfigured": "Hindi pa naka-configure ang analytics sa build na ito. Bumalik ka na lang.",
     "pageViews": "Mga page view",
     "perDay": "Page views bawat araw",
     "title": "Analitika",
     "tracked": "Mga naitalang page view",
-    "trackedDescription": "Tunay na page loads, sinusukat mula Oktubre 2026.",
-    "uniqueVisitors": "Mga natatanging bisita"
+    "trackedDescription": "Binibilang nang isang beses bawat page bawat browsing session, na-filter ang mga kilalang bot, mula Oktubre 2026.",
+    "uniqueVisitors": "Tinantyang mga natatanging bisita",
+    "metaTitle": "Analitika: pampublikong stats ng trapiko ng donray.dev",
+    "metaDescription": "Pampublikong page views at tinantyang mga natatanging bisita ng donray.dev na gumagalang sa privacy, kasama ang methodology at mga limitasyon.",
+    "chartSummary": "Sa panahong ito: {total} page views. Ang pinaka-abalang araw ay {peakDate} na may {peakViews} views. {zeroDays} araw ang walang views.",
+    "chartTable": "Pang-araw-araw na page views bilang talahanayan",
+    "chartDate": "Petsa",
+    "goHome": "Pumunta sa homepage",
+    "readBlog": "Basahin ang blog",
+    "eyebrow": "Pampublikong stats"
   },
   "blog": {
     "backToBlog": "Bumalik sa blog",
@@ -47,7 +55,13 @@
     "tableOfContents": "Sa pahinang ito",
     "title": "Blog",
     "readPost": "Basahin ang post",
-    "postNotFound": "Hindi nahanap ang post"
+    "metaTitle": "Blog: mga tala sa engineering management at frontend",
+    "metaDescription": "Mga tala ni Donray Williams tungkol sa engineering management, frontend architecture, code review, at pagbuo para sa web. Nasa Ingles ang mga post.",
+    "keepReading": "Ipagpatuloy ang pagbabasa",
+    "viewProjects": "Tingnan ang mga proyekto",
+    "eyebrow": "Mga sulatin",
+    "scrollableTable": "Table na maaaring i-scroll",
+    "scrollableCode": "Code block na maaaring i-scroll"
   },
   "footer": {
     "buyMeACoffee": "Bilhan mo ako ng kape",
@@ -61,11 +75,13 @@
     },
     "pathQuote": "Ako ang nagtatakda ng landas; sila ang may-ari ng pagpapatupad.",
     "socialLinks": "Mga social link",
-    "visitProfile": "Bisitahin ang {name} profile"
+    "visitProfile": "Bisitahin ang {name} profile",
+    "footerNav": "Nabigasyon sa footer",
+    "contactViaEmail": "Makipag-ugnayan sa pamamagitan ng email"
   },
   "header": {
     "contactVia": "Makipag-ugnayan sa pamamagitan ng {name}",
-    "homeLabel": "Pumunta sa homepage",
+    "homeLabel": "donray.dev, home",
     "mainNav": "Pangunahing nabigasyon",
     "mobileNav": "Mobile nabigasyon",
     "nav": {
@@ -76,9 +92,8 @@
       "skills": "Mga Kasanayan"
     },
     "openMenu": "Buksan ang menu",
-    "toggleMenu": "I-toggle ang menu",
-    "viewSection": "Tingnan ang seksyong {label}",
-    "visitProfile": "Bisitahin ang {name} profile"
+    "visitProfile": "Bisitahin ang {name} profile",
+    "closeMenu": "Isara ang menu"
   },
   "home": {
     "conversations": {
@@ -86,24 +101,16 @@
       "intro": "Masaya ako sa Justworks. Hindi ako naghahanap ng bagong role, pero lagi akong bukas sa magagandang usapan kasama ang mga kapwa ko, mentees, at conference organizers. Nasa NYC metro area (ET), hybrid ang trabaho.",
       "items": [
         {
-          "description": "Pakikipagkuwentuhan sa ibang engineering managers: player-coach life, frontend leadership, pagpapalago ng engineers.",
-          "title": "EM coffee chats"
+          "title": "Mga usapan sa kapwa manager",
+          "description": "Pakikipag-usap sa ibang engineering managers: frontend leadership, hiring, kalusugan ng team, at pananatiling technical."
         },
         {
-          "description": "Pagtulong sa developers na umangat sa Vue, TypeScript, at pagbuo para sa scale.",
-          "title": "Frontend mentorship"
+          "title": "Frontend mentorship",
+          "description": "Pagtulong sa mga developer na umangat sa Vue, TypeScript, at pagbuo para sa scale."
         },
         {
-          "description": "Mga talk tungkol sa pamumuno sa frontend teams bilang player-coach.",
-          "title": "Conference speaking"
-        },
-        {
-          "description": "Mga usapan tungkol sa engineering management, frontend architecture, at pag-ship ng tunay na produkto.",
-          "title": "Podcast guesting"
-        },
-        {
-          "description": "Paghahambing ng notes kasama ang ibang EMs tungkol sa hiring, team health, at pananatiling technical habang nagma-manage.",
-          "title": "Peer conversations"
+          "title": "Pagsasalita at mga podcast",
+          "description": "Mga talk at usapan tungkol sa pamumuno ng frontend teams habang nasa code pa rin."
         }
       ],
       "sayHello": "Kumusta ka",
@@ -114,11 +121,11 @@
       "companyDetails": "Mga detalye ng {company}",
       "current": "Kasalukuyan",
       "earlierLabel": "Mas maagang propesyonal na karanasan",
-      "hideEarlier": "Itago ang Mas Maagang Experience",
+      "hideEarlier": "Itago ang mas maagang karanasan",
       "jobs": [
         {
           "company": "Justworks",
-          "location": "Manhattan, New York, United States",
+          "location": "Manhattan, New York, Estados Unidos",
           "positions": [
             {
               "description": "Player-coach na namumuno sa team ng 4 (dalawang associate, isang mid-level, isang senior) na may-ari ng frontend para sa onboarding at billing. Pinalaki ko ang team mula 2 hanggang 4 sa loob ng anim na buwan, nagsasagawa ng lingguhang 1:1 at development plans, at nagsumite ng promotion nomination noong Disyembre 2026. Umabot sa 18.2 libong entry-page users ang member onboarding sa nakaraang 30 araw (Disyembre 2026), at 80.5% ang nakarating sa review step.",
@@ -144,7 +151,7 @@
             "Team Leadership",
             "Vue.js",
             "JavaScript",
-            "Internal Library Engineering",
+            "Engineering ng Internal na Library",
             "Unit Testing",
             "E2E Testing",
             "Responsive Design",
@@ -158,7 +165,7 @@
           "positions": [
             {
               "period": "Hul 2023 – Ago 2025",
-              "title": "Founding Frontend Engineer (freelance)"
+              "title": "Nagtatag na Frontend Engineer (freelance)"
             }
           ],
           "skills": [
@@ -173,7 +180,7 @@
         },
         {
           "company": "Leaflink",
-          "location": "New York, United States",
+          "location": "New York, Estados Unidos",
           "positions": [
             {
               "period": "Abr 2022 – Dis 2022",
@@ -185,7 +192,7 @@
         },
         {
           "company": "Stuller, Inc.",
-          "location": "Lafayette, Louisiana, United States",
+          "location": "Lafayette, Louisiana, Estados Unidos",
           "positions": [
             {
               "period": "Ene 2021 – Abr 2022",
@@ -253,7 +260,7 @@
           "positions": [
             {
               "period": "Hun 2017 – Hul 2017",
-              "title": "Game Programmer Summer Camp Instructor"
+              "title": "Instructor sa Summer Camp para sa Game Programming"
             }
           ],
           "skills": ["Unity Game Engine", "C#", "Teaching"],
@@ -265,25 +272,25 @@
       "technologiesAt": "Mga teknolohiyang ginamit sa {company}",
       "timelineLabel": "Timeline ng propesyonal na karanasan",
       "title": "Karanasan",
-      "viewEarlier": "Tingnan ang Mas Maagang Experience"
+      "viewEarlier": "Tingnan ang mas maagang karanasan"
     },
     "faq": {
       "eyebrow": "05 · Mga tanong",
       "items": [
         {
-          "answer": "Isa akong player-coach Engineering Manager na namumuno sa team ng 4. Nagsasagawa ako ng lingguhang 1:1 at development plans para sa team. Ako ang nagtatakda ng technical direction, nagre-review ng code ng team, at nagsusulat pa rin ng production code.",
+          "answer": "Engineering Manager ako sa Justworks. Nagpapatakbo ako ng lingguhang 1:1 at development plans, nagtatakda ng technical direction, nagre-review ng code ng team, at nagsusulat pa rin ng production code.",
           "question": "Ano ang ginagawa mo sa Justworks?"
         },
         {
-          "answer": "Hindi. Masaya ako sa Justworks at hindi naghahanap ng bagong role. Bukas ako sa mga usapan: EM coffee chats, frontend mentorship, conference speaking, at podcast guesting.",
+          "answer": "Hindi. Masaya ako sa Justworks at hindi naghahanap ng bagong role. Bukas ako sa mga usapan sa kapwa manager, frontend mentorship, at mga imbitasyong magsalita.",
           "question": "Bukas ka ba sa mga bagong role?"
         },
         {
-          "answer": "7+ taon sa pagbuo para sa web, nagsimula sa Stuller sa Louisiana bago lumipat pahilaga: Leaflink, Cyclei (founding frontend engineer), at Justworks, kung saan lumaki ako mula Software Engineer hanggang Senior hanggang Engineering Manager. Bilang senior, binuo ko ang org-wide typed fetch library at shared frontend config libraries, at tumulong akong ilipat ang customer traffic mula halos kalahati hanggang halos tatlong-kapat sa bagong app. Pangunahing stack ay Vue, TypeScript, at Ruby on Rails, kasama ang Go, Node.js, Vitest, Playwright, at GitHub Actions sa regular na paggamit. Komportableng-komportable sa AI tooling: daily drivers ang Cursor at Claude Code, at ako ang nag-rollout ng Claude PR review sa buong frontend org namin.",
+          "answer": "7+ taon na gumagawa para sa web, nagsimula sa Louisiana (Gemvision, pagkatapos Stuller) bago lumipat sa hilaga: Leaflink, Cyclei (founding frontend engineer), at Justworks, kung saan lumago ako mula Software Engineer hanggang Senior hanggang Engineering Manager. Bilang senior, ginawa ko ang org-wide typed fetch library at shared frontend config libraries, at tumulong na ilipat ang customer traffic mula humigit-kumulang kalahati hanggang tatlong-kapat patungo sa bagong app. Core stack ang Vue, TypeScript, at Ruby on Rails, kasama ang Go, Node.js, Vitest, Playwright, at GitHub Actions sa regular na rotation. Komportable sa AI tooling: araw-araw kong gamit ang Cursor at Claude Code, at inilunsad ko ang Claude PR review sa aming frontend org.",
           "question": "Ano ang technical background mo?"
         },
         {
-          "answer": "Nakatira ako sa New Jersey at nagtatrabaho sa New York City (Eastern Time), hybrid.",
+          "answer": "Nasa NYC Metro area ako (Eastern Time), hybrid ang trabaho.",
           "question": "Saan ka nakabase?"
         },
         {
@@ -294,12 +301,11 @@
       "title": "Mga madalas itanong"
     },
     "hero": {
-      "contactMe": "Makipag-ugnayan",
-      "contactViaEmail": "Makipag-ugnayan sa pamamagitan ng email",
+      "contactMe": "Mag-email tungkol sa pag-uusap",
       "eyebrow": "Donray Williams · NYC Metro",
       "greeting": "Hi, ako si Donray",
       "headshotAlt": "Si Donray Williams na karga ang kanyang anak",
-      "intro": "Pinamumunuan ko ang frontend para sa onboarding at billing sa Justworks, isang player-coach para sa team ng 4 na ginagabayan ng mga <principles>principles</principles> na pinino ko sa loob ng <years>{count}+ taon</years> ng paghubog ng mga ideya tungo sa pulidong produkto.",
+      "intro": "Pinamumunuan ko ang frontend para sa onboarding at billing sa Justworks, ginagabayan ng mga <principles>prinsipyo</principles> na pinino ko sa loob ng <years>{count}+ taon</years> ng paghubog ng mga ideya tungo sa pulidong produkto.",
       "proof": [
         {
           "label": "engineers sa aking team",
@@ -320,8 +326,8 @@
       ],
       "proofLabel": "Piling patunay",
       "role": "Engineering Manager",
-      "valueProposition": "Player-coach na pamumuno sa frontend para sa onboarding at billing.",
-      "viewResume": "Tingnan ang Resume"
+      "valueProposition": "Pamumuno sa frontend para sa onboarding at billing, habang nasa code pa rin.",
+      "viewResume": "Tingnan ang resume"
     },
     "principlesTeaser": {
       "description": "Binibigyan ko ang team ng konkretong goals, maayos na docs, at well-formed tickets. Pagkatapos, kanila na ang trabaho. Nire-review ko pa rin ang code, nagshi-ship ng maliliit na fix, at ginagawang visible ang trabaho nila para maipagtanggol ko ito.",
@@ -331,22 +337,23 @@
     },
     "projects": {
       "active": "Aktibong projects",
-      "archivedSite": "Naka-archive na Site",
-      "details": "Mga detalye →",
-      "detailsLabel": "Tingnan ang mga detalye tungkol sa {title}",
+      "archivedSite": "Tingnan ang archived site",
+      "details": "Mga detalye ng proyekto",
+      "detailsLabel": "Mga detalye ng proyekto: {title}",
       "eyebrow": "01 · Piling trabaho",
       "featured": "Tampok na proyekto",
       "past": "Mga nakaraang projects",
       "technologies": "Mga teknolohiyang ginamit sa {title}",
       "title": "Mga Proyekto",
       "viewOnGitHub": "Tingnan sa GitHub",
-      "viewOnGitHubLabel": "Tingnan ang {title} sa GitHub",
-      "visitSite": "Bisitahin ang Site"
+      "visitSite": "Bisitahin ang site",
+      "discontinued": "Itinigil na",
+      "maintenance": "Naka-maintenance mode"
     },
     "skills": {
       "groups": [
         {
-          "category": "Frontend Development",
+          "category": "Pagbuo ng Frontend",
           "items": [
             "Vue 3",
             "TypeScript",
@@ -358,7 +365,7 @@
           ]
         },
         {
-          "category": "Backend & APIs",
+          "category": "Backend at mga API",
           "items": [
             "Go",
             "REST APIs",
@@ -370,47 +377,20 @@
           ]
         },
         {
-          "category": "Testing & Quality",
-          "items": [
-            "Vitest",
-            "Playwright",
-            "Testing Library",
-            "Unit Testing",
-            "E2E Testing",
-            "Test Automation"
-          ]
+          "category": "Pagsubok at Kalidad",
+          "items": ["Vitest", "Playwright", "Testing Library"]
         },
         {
-          "category": "Platform & DevOps",
-          "items": [
-            "GitHub Actions",
-            "Datadog",
-            "AWS S3",
-            "CI/CD",
-            "Git",
-            "Package Management"
-          ]
+          "category": "Platform at DevOps",
+          "items": ["GitHub Actions", "Datadog", "AWS S3", "CI/CD", "Git"]
         },
         {
-          "category": "UI & Web Standards",
-          "items": [
-            "Tailwind CSS",
-            "CSS/SASS",
-            "HTML5",
-            "Responsive Design",
-            "Accessibility",
-            "Component Libraries"
-          ]
+          "category": "UI at mga Pamantayan sa Web",
+          "items": ["Tailwind CSS", "Accessibility", "Component Libraries"]
         },
         {
-          "category": "Leadership & Craft",
-          "items": [
-            "Team Leadership",
-            "Mentorship",
-            "Architecture Design",
-            "Code Review",
-            "Technical Writing"
-          ]
+          "category": "Pamumuno at Kasanayan",
+          "items": ["Mentorship", "Code Review", "Technical Writing"]
         }
       ],
       "eyebrow": "04 · Mga kakayahan",
@@ -420,36 +400,43 @@
   },
   "languageSwitcher": {
     "chooseLanguage": "Pumili ng wika",
-    "label": "Wika"
+    "label": "Wika",
+    "current": "(kasalukuyang wika)"
   },
   "liveStats": {
-    "caption": "Buong panahon, mula sa {source}.",
-    "captionWithLink": "Buong panahon, mula sa <link>pampublikong analytics</link> ng {source}.",
+    "caption": "Lahat ng panahon. Tinatantya ang mga natatanging bisita; tingnan ang mga limitasyon sa analytics page.",
+    "captionWithLink": "Lahat ng panahon, mula sa <link>pampublikong analytics</link> ng {source}. Tinatantya ang mga natatanging bisita.",
     "pageViews": "Mga page view",
     "title": "Live na stats",
-    "uniqueVisitors": "Mga natatanging bisita",
-    "signups": "Mga nag-sign up"
+    "uniqueVisitors": "Tinantyang mga natatanging bisita",
+    "signups": "Mga nag-sign up",
+    "loading": "Nilo-load ang live na stats",
+    "unavailable": "Hindi available ang live na stats ngayon."
   },
   "metadata": {
-    "description": "Si Donray Williams ay Engineering Manager sa Justworks. Pinamumunuan niya ang apat na engineer na bumubuo ng frontend para sa onboarding at billing, at patuloy siyang nagre-review at nagsusulat ng code.",
-    "ogDescription": "Si Donray Williams ay Engineering Manager sa Justworks. Pinamumunuan niya ang apat na engineer na bumubuo ng frontend para sa onboarding at billing, at patuloy siyang nagre-review at nagsusulat ng code.",
+    "description": "Si Donray Williams ay Engineering Manager sa Justworks. Pinamumunuan niya ang frontend para sa onboarding at billing, at patuloy siyang nagre-review at nagsusulat ng code.",
+    "ogDescription": "Si Donray Williams ay Engineering Manager sa Justworks. Pinamumunuan niya ang frontend para sa onboarding at billing, at patuloy siyang nagre-review at nagsusulat ng code.",
     "siteName": "donray.dev",
-    "title": "Donray Williams | Frontend Engineering Manager"
+    "title": "Donray Williams | Manager ng Frontend Engineering",
+    "ogImageAlt": "Si Donray Williams, Frontend Engineering Manager sa Justworks",
+    "portraitAlt": "Larawan ni Donray Williams, Frontend Engineering Manager"
   },
   "modeToggle": {
-    "label": "I-toggle ang theme"
+    "label": "I-toggle ang theme",
+    "switchToDark": "Lumipat sa madilim na tema",
+    "switchToLight": "Lumipat sa maliwanag na tema"
   },
   "pageViewsByPage": {
-    "description": "Buong panahon, pinakamaraming views muna",
+    "description": "Lahat ng panahon, pinakamaraming views muna. Tinatantya ang mga natatanging bisita.",
     "path": "Pahina",
     "title": "Page views bawat page",
     "views": "Mga page view",
-    "visitors": "Mga natatanging bisita",
-    "caption": "Page views at unique visitors bawat page path, pinakamaraming views muna"
+    "visitors": "Tinantyang mga natatanging bisita",
+    "caption": "Page views at tinantyang mga natatanging bisita ayon sa page path, pinakamaraming views muna"
   },
   "principles": {
-    "description": "Ang management principles ni Donray Williams: ang mga patakarang sinusunod niya bilang engineering manager, na pinanday mula sa pamumuno sa team bilang player-coach.",
-    "intro": "Isa akong engineering manager sa Justworks. Namumuno ako sa team ng apat bilang player-coach: ako ang may-ari ng frontend para sa onboarding at billing, nagsusulat pa rin ako ng code, at nagre-review pa rin ako ng code ng team. Ito ang mga patakarang talagang sinusunod ko. Bawat isa ay pinaghirapan kong matutunan.",
+    "description": "Mga prinsipyo sa pamamahala ni Donray Williams: ang mga patakarang sinusunod niya bilang engineering manager na namumuno sa frontend team.",
+    "intro": "Engineering manager ako sa Justworks. Ako ang may hawak ng frontend para sa onboarding at billing, nagsusulat pa rin ako ng code, at nire-review ko pa rin ang code ng team. Ito ang mga patakarang tunay kong sinusunod. Bawat isa ay pinaghirapan.",
     "items": [
       {
         "body": [
@@ -494,9 +481,12 @@
         "title": "Lumalaki ang mga tao sa mas malaking trabaho, hindi sa mas maraming payo"
       }
     ],
-    "lookingFor": "Ang hinahanap ko",
-    "lookingForBody": "Gusto ko ng teams kung saan totoo ang ownership, mahalaga sa negosyo ang trabaho, at pinagkakatiwalaan ang engineers sa mahihirap na problema. Kung ganyan ang team mo, <link>mag-usap tayo</link>.",
-    "title": "Paano Ako Namumuno"
+    "lookingFor": "Bukas sa mga pag-uusap",
+    "lookingForBody": "Masaya ako sa Justworks at hindi naghahanap ng bagong role. Bukas ako sa peer conversations, mentorship, at speaking invitations. Kung akma ang isa sa mga iyon, <link>mag-usap tayo</link>.",
+    "title": "Paano Ako Namumuno",
+    "metaTitle": "Paano Ako Namumuno: mga prinsipyo sa pamamahala",
+    "metaDescription": "Ang mga prinsipyo sa pamamahala na sinusunod ni Donray Williams habang pinamumunuan ang frontend para sa onboarding at billing sa Justworks.",
+    "eyebrow": "Pamumuno"
   },
   "privacy": {
     "description": "Paano hinahawakan ng donray.dev ang data mo: ano ang kinokolekta, ano ang hindi, at ang mga karapatan mo.",
@@ -505,7 +495,7 @@
     "sections": [
       {
         "body": [
-          "Nagpapatakbo ang donray.dev ng sarili nitong first-party analytics. Kapag nag-load ka ng pahina, itinatala ng site ang page path, ang oras ng pagbisita, at isang salted SHA-256 hash ng IP address mo kasama ang user agent string ng browser mo. Ganito binibilang ang unique visitors: nakikilala nito ang bumabalik na bisita nang hindi kailanman iniimbak kung sino sila.",
+          "May sariling first-party analytics ang donray.dev, nagsimula noong Oktubre 2026. Binibilang ang page views nang isang beses bawat page bawat browsing session sa iyong browser, at sinasala ang mga kilalang bot. Kapag nag-scroll ka, itinatala rin ng site ang salted SHA-256 hash ng iyong IP address kasama ang user agent string ng browser mo. Ang hash na iyon, na nasa permanenteng set, ang batayan ng pagtantya sa mga natatanging bisita: isang beses binibilang ang parehong hash na bumalik, pero maaaring kulang ang bilang sa shared network at sumobra kapag nagbago ang IP address o browser. Hiwalay na sukat ang historical na bilang ng CDN request bago ang tracking, hindi ito page views.",
           "Iyan ang buong saklaw nito. Walang user accounts, walang login, walang comments, walang newsletter, walang contact forms, at walang e-commerce. Ang pag-click sa email link ay nagbubukas ng sarili mong mail client; walang kinokolekta ang site mula sa interaksyong iyon."
         ],
         "title": "Ano ang kinokolekta ng site na ito"
@@ -518,13 +508,13 @@
       },
       {
         "body": [
-          "Ang analytics ay umiiral para sa isang dahilan: maunawaan ang readership. Ang mga bilang ang nagpapagana sa pampublikong dashboard sa /analytics, na nagpapakita ng kabuuang page views at unique visitors bawat page. Walang kinokolekta para sa advertising, at walang ibinebenta o ibinabahagi sa data brokers."
+          "Iisa ang dahilan ng analytics: maunawaan ang mga mambabasa. Pinapagana ng mga bilang ang pampublikong dashboard sa /analytics, na nagpapakita ng kabuuang page views at tinantyang mga natatanging bisita bawat page, at nakasaad ang mga limitasyon katabi ng mga numero. Walang kinokolekta para sa advertising, at walang ibinebenta o ibinabahagi sa data brokers."
         ],
         "title": "Bakit ito kinokolekta"
       },
       {
         "body": [
-          "Ang visitor hashes ay pinananatili nang permanente. Iyan ang nagpapakatotoo sa unique count: ang bisitang babalik makalipas ang isang taon ay binibilang pa ring isang beses, dahil nasa set pa rin ang hash nila. Ang kabuuang page views ay pinananatili rin nang permanente. Kung gusto mong tanggalin ang hash mo sa set, makipag-ugnayan sa akin sa email sa ibaba at tatanggalin ko ang matutukoy; tandaan na dahil hindi mababaligtad ang hashes, pinakamabisang gumagana ang pagtanggal kapag mailalarawan mo ang tinatayang oras at mga pahinang binisita mo."
+          "Permanenteng iniimbak ang visitor hash sa isang set, at iyon ang batayan ng tinantyang bilang ng mga natatanging bisita: isang beses pa rin binibilang ang parehong hash na bumalik pagkalipas ng isang taon. Permanenteng iniimbak din ang kabuuang page views. Kung gusto mong alisin ang hash mo sa set, mag-email sa akin sa ibaba at aalisin ko ang makikilala; tandaan na dahil hindi nababaligtad ang hash, pinakamainam ang pag-alis kung mailalarawan mo ang tinantyang oras at mga page ng pagbisita mo."
         ],
         "title": "Gaano katagal ito itinatago"
       },
@@ -553,7 +543,11 @@
         "title": "Mga pagbabago sa patakarang ito"
       }
     ],
-    "title": "Patakaran sa Pagkapribado"
+    "title": "Patakaran sa Pagkapribado",
+    "metaTitle": "Patakaran sa Pagkapribado ng donray.dev",
+    "metaDescription": "Ano ang kinokolekta ng donray.dev para sa pampublikong analytics nito, ano ang hindi, gaano katagal iniingatan ang mga record, at ang mga karapatan mo.",
+    "languageNote": "Inilalathala ang patakarang ito sa Ingles, Espanyol, Simplified Chinese, at Tagalog. Kung naiiba ang isang salin sa bersyong Ingles, ang bersyong Ingles ang mananaig.",
+    "eyebrow": "Legal"
   },
   "projectPage": {
     "discontinued": "Itinigil na",
@@ -566,11 +560,14 @@
     "technologies": "Mga teknolohiyang ginamit sa {title}",
     "viewArchivedSite": "Tingnan ang archived site",
     "viewOnGitHub": "Tingnan sa GitHub",
-    "visitLiveSite": "Bisitahin ang live site"
+    "visitLiveSite": "Bisitahin ang live site",
+    "backToProjects": "Bumalik sa mga proyekto",
+    "nextProject": "Susunod na proyekto",
+    "projectNav": "Nabigasyon ng proyekto"
   },
   "projects": {
     "cyclei": {
-      "description": "Customer web app para sa curbside reusable-packaging pickup service. Sakop ang buong lifecycle: onboarding at activation, bag tracking, impact dashboard, rewards wallet na may payouts, at account management.",
+      "description": "Itinigil nang customer web app para sa curbside reusable-packaging pickup service, sakop ang onboarding, bag tracking, impact, rewards payouts, at account management.",
       "details": [
         "Ipinapares ng Cyclei ang curbside collection ng reusable containers sa regular na waste pickup. Nag-sign up ang customers, nagbayad ng one-time activation fee, bumili mula sa partner businesses na nag-aalok ng reusable packaging, pinuno ang Cyclei bag, at ikinabit ito sa handle ng recycling bin sa trash day. Isang bagong return bag ang ihahatid sa pintuan nila, at ipinapakita ng account ang naibalik na reusables kasama ang deposits o rewards.",
         "Bilang founding frontend engineer, binuo ni Donray ang customer-facing web app: multi-step onboarding na may address validation at Stripe setup intents, dashboard na may impact tracker na nagbibilang ng single-use containers saved at wallet balance card, bag tracking sa collected, sorted, at lost states, cart checkout na may coupons at invoices, wallet payouts na may pending, paid, at failed statuses, at account management na may pickup pause at resume.",
@@ -586,29 +583,18 @@
           "question": "Paano sinusubaybayan ng customers ang environmental impact nila?"
         },
         {
-          "answer": "Oo. Hinayaan ng payout section ang users na mag-request ng payouts ng wallet balance nila sa napiling destinasyon, na may request statuses na pending, paid, o failed.",
-          "question": "Nakaka-cash out ba ang customers ng rewards nila?"
-        },
-        {
-          "answer": "Vue 3 at Vite na may TypeScript, GraphQL sa pamamagitan ng Apollo Client, Stripe para sa payments, vee-validate forms, at published Vue component library, na may Vitest unit tests at ESLint/Stylelint gates.",
-          "question": "Saan binuo ang app?"
-        },
-        {
           "answer": "Hindi, discontinued na ang serbisyo.",
           "question": "Gumagana pa ba ang Cyclei?"
         }
       ],
       "features": [
-        "Multi-step onboarding: email, address validation, confirmation, Stripe payment",
-        "Dashboard na may impact tracker (single-use containers saved) at wallet balance",
+        "Multi-step na onboarding: email, pag-validate ng address, kumpirmasyon, bayad sa Stripe",
         "Bag tracking sa collected, sorted, lost, assigned, at delivered states",
-        "Cart checkout na may activation fees, coupon codes, at invoices",
         "Wallet payouts na may pending, paid, at failed statuses",
-        "Account management: settings, addresses, pickup pause at resume",
         "Staff admin section na may route management at QR-code bag scanning"
       ],
       "imageAlt": "Logo ng Cyclei",
-      "role": "Founding Frontend Engineer",
+      "role": "Nagtatag na Frontend Engineer",
       "screenshotAlt": "Screenshot ng Cyclei customer dashboard na nagpapakita ng impact tracker, wallet balance card, at bag tracking tabs",
       "subtitle": "Serbisyo sa Pagkuha ng Magagamit-muling Packaging",
       "title": "Cyclei"
@@ -617,29 +603,23 @@
       "description": "Personal portfolio site at blog. Static-first Next.js na may pampubliko, privacy-respecting analytics dashboard, accessibility na ipinatutupad bilang CI gate, at buong discovery layer para sa human visitors at AI engines.",
       "details": [
         "Ang site na ito. Static-first Next.js 16 sa App Router na may React 19 at TypeScript, naka-style sa Tailwind CSS v4 at shadcn/ui, animated sa Framer Motion, naka-host sa AWS Amplify. Ang project, experience, at blog sections ay naka-render mula sa MDX na may syntax highlighting, heading anchor links, automatic table of contents, at reading-time estimates.",
-        "Pampubliko at privacy-respecting ang analytics: isang rate-limited /api/track endpoint at /analytics dashboard na sinusuportahan ng DynamoDB ay nagbibilang ng isang page load bawat page bawat browsing session, nagfi-filter ng bots, at nagtatantiya ng daily uniques gamit ang salted SHA-256 hash ng IP, user agent, at day. Hindi kailanman iniimbak ang raw IPs, walang cookies, at idinidisklos ng dashboard ang methodology nito sa halip na ipakita ang mga tantiya bilang eksaktong numero.",
-        "Ang accessibility ay isang CI gate sa halip na pangarap: bawat page ay naka-axe-core scan laban sa WCAG 2.2 AA sa bawat pull request, at naka-block ang merging hanggang pumasa ang scan. Ang release pipeline ay awtomatikong nagba-bump ng versions at nagde-deploy sa pamamagitan ng Amplify sa bawat release, at ang discovery layer ng sitemap, robots.txt, Person at FAQPage JSON-LD, Open Graph cards, at llms.txt ay nagsisilbi sa search engines at AI crawlers."
+        "Pampubliko ang analytics at gumagalang sa privacy: isang rate-limited na /api/track endpoint at /analytics dashboard na suportado ng DynamoDB. Isinasaad ng dashboard, katabi ng mga numero, kung paano binibilang ang page views at tinantyang mga natatanging bisita, at ang mga limitasyon ng dalawa.",
+        "CI gate ang accessibility, hindi lang aspirasyon: ang core English pages (home, blog, analytics, uses, principles, privacy, terms, version, at dalawang project page) ay ini-scan ng axe-core laban sa WCAG 2.2 AA sa CI sa bawat pull request, at hinaharang ang merge hanggang pumasa ang scan. Hindi pa saklaw niyon ang bawat page o locale. Awtomatikong nagba-bump ng version ang release pipeline at nagde-deploy sa Amplify sa bawat release, at ang discovery layer ng sitemap, robots.txt, Person at FAQPage JSON-LD, Open Graph cards, at llms.txt ay para sa search engines at AI crawlers."
       ],
       "faq": [
         {
-          "answer": "Next.js 16 (App Router, static-first), React 19, TypeScript, Tailwind CSS v4, shadcn/ui, at Framer Motion, naka-host sa AWS Amplify.",
-          "question": "Saan binuo ang donray.dev?"
-        },
-        {
-          "answer": "Ang rate-limited /api/track endpoint ay nagtatala ng isang page load bawat page bawat browsing session, nagfi-filter ng bots, at nag-iimbak ng counts sa DynamoDB. Ang daily unique visitors ay tinatantiya gamit ang salted SHA-256 hash ng IP, user agent, at day. Hindi kailanman iniimbak ang raw IPs at walang cookies.",
+          "answer": "Isang rate-limited na /api/track endpoint ang nagtatala ng page views na binibilang nang isang beses bawat page bawat browsing session sa browser, sinasala ang mga kilalang bot, at iniimbak ang mga bilang sa DynamoDB. Tinatantya ang mga natatanging bisita mula sa permanenteng set ng salted SHA-256 hash ng IP address at browser user agent, idinaragdag lang pagkatapos mag-scroll ang bisita; maaaring kulang ang bilang sa shared network, at sumobra kapag nagbago ang IP address o browser. Hindi iniimbak ng application ang raw na IP address at walang cookies. Nagsimula ang tracking noong Oktubre 2026; hiwalay na ipinapakita ang historical na CDN request.",
           "question": "Paano gumagana ang pampublikong analytics?"
         },
         {
-          "answer": "Bawat page ay naka-scan sa axe-core laban sa WCAG 2.2 AA sa bawat pull request, at naka-block ang merging hanggang pumasa ang scan.",
+          "answer": "Ang core English pages (home, blog, analytics, uses, principles, privacy, terms, version, at dalawang project page) ay ini-scan ng axe-core laban sa WCAG 2.2 AA sa CI sa bawat pull request, at hinaharang ang merge hanggang pumasa ang scan. Hindi pa saklaw ang bawat page o locale.",
           "question": "Ano ang tinitsek ng accessibility CI gate?"
         }
       ],
       "features": [
-        "Project, experience, at blog sections na naka-render mula sa MDX na may code highlighting at reading time",
-        "Pampublikong analytics dashboard na may disclosed methodology at privacy-preserving unique counting",
-        "axe-core WCAG 2.2 AA accessibility scans bilang required CI check sa bawat pull request",
+        "Pampublikong analytics dashboard na may inilalahad na methodology at tinantyang mga natatanging bisita",
+        "axe-core WCAG 2.2 AA scan ng core English pages bilang required CI check sa bawat pull request",
         "Discovery layer: sitemap, robots.txt, Person at FAQPage JSON-LD, Open Graph cards, llms.txt",
-        "Automated version bumps na may Amplify deploys sa bawat release",
         "Rate-limited tracking endpoint na may abuse protection"
       ],
       "role": "Builder",
@@ -651,7 +631,6 @@
       "details": [
         "Ginagawang set ng draggable cards ng Hide Zero Cards ang anumang whole number mula 1 hanggang isang bilyon, isa bawat digit, bawat isa ay may label ng tunay na value ng digit. Mag-type ng 5,432 at makakakuha ka ng cards na nagsasabing 5,000, 400, 30, at 2, color-coded ayon sa place group: reds para sa ones hanggang hundreds, yellow para sa thousands, green para sa millions, blue para sa billions. Ang pag-drag sa cards ay pisikal na naghihiwalay ng numero sa place-value components nito.",
         "Ang namesake interaction ay ang zero toggle. Ang zero digit ay nagiging placeholder card na nagsasabing 0,000 sa halip na value card, at ang Zero toolbar button ay nagtatago o nagpapakita ng mga placeholder na iyon, na naglalarawan ng pagkakaiba sa pagitan ng walang digit at may zero digit. Ang dice button ay nagro-roll ng random numbers na may adjustable range at Zero-focus mode na patuloy na nagro-roll hanggang ang numero ay may zero, para ang practice ay sadyang nagsasanay sa konsepto.",
-        "Ang Number Forms dialog ay nire-render ang parehong numero sa apat na paraan: Standard, Word (sa pamamagitan ng hand-rolled number-to-words converter), Unit (5 thousands, 4 hundreds, 3 tens, 2 ones), at Expanded (5,000 + 400 + 30 + 2). Ang in-app guide ay nagdaragdag ng limang classroom activities at assessment checks, na may first-visit welcome dialog at celebratory toast kapag ang estudyante ay nakabuo ng unang numero niya.",
         "Binuo sa Next.js 15, React 19, TypeScript, at shadcn/ui. Ang dragging ay isang hand-rolled hook sa Pointer Events na may pointer capture sa halip na drag-and-drop library, para ang cards ay tumutugon nang pareho sa mouse, touch, at stylus. Pampubliko ang buong source sa GitHub."
       ],
       "faq": [
@@ -664,27 +643,16 @@
           "question": "Gaano kalaking numero ang kayang gamitin ng students?"
         },
         {
-          "answer": "Ipinapakita ng Number Forms dialog ang parehong numero sa apat na paraan: Standard form (5,432), Word form (five thousand four hundred thirty-two, galing sa built-in converter), Unit form (5 thousands, 4 hundreds, 3 tens, 2 ones), at Expanded form (5,000 + 400 + 30 + 2).",
-          "question": "Ano ang apat na number forms?"
-        },
-        {
-          "answer": "Ang dragging ay binuo sa Pointer Events na may pointer capture sa halip na drag-and-drop library, para ang cards ay tumutugon sa mouse, touch, at stylus nang pareho. Gumagalaw ang cards gamit ang CSS transforms at computed stacking order.",
-          "question": "Paano gumagana ang drag interaction?"
-        },
-        {
           "answer": "Oo, live ang site sa hidezerocards.org, at pampubliko ang buong source code sa GitHub.",
           "question": "Available pa ba ang Hide Zero Cards?"
         }
       ],
       "features": [
-        "Number input mula 1 hanggang 1,000,000,000 na may mobile numeric keyboard at thousands separators",
         "Isang draggable card bawat digit, may label ng tunay na value ng digit at color-coded ayon sa place group",
         "Zero placeholder cards na may show/hide toggle para siyasatin ang zero digits",
-        "Mix button na nagkakalat ng cards sa random positions; Reset na nagbabalik sa ordered layout",
         "Random number roller na may adjustable range at Zero-focus mode",
         "Number Forms dialog na nagpapakita ng Standard, Word, Unit, at Expanded forms nang magkakatabi",
-        "Instructional guide na may limang classroom activities at assessment checks",
-        "Light at dark themes, PWA support, at preferences na naka-save locally"
+        "Instructional guide na may limang classroom activities at assessment checks"
       ],
       "imageAlt": "Screenshot ng Hide Zero Cards website",
       "role": "Builder",
@@ -694,7 +662,6 @@
     "patternspell": {
       "description": "Pattern-based spelling toolkit para sa K-3 teachers, libre para sa classrooms. Pinamamahalaan ng teachers ang spelling lists bawat student, na nakaayos ayon sa words, sounds, at spelling patterns, na may big-screen display mode at spelling practice na may text-to-speech.",
       "details": [
-        "Ang PatternSpell ay isang pattern-based spelling toolkit para sa K-3 teachers, libre para sa classrooms. Nag-sign in ang teachers gamit ang Google at pinamamahalaan ang spelling lists bawat student, na inaayos ang words ayon sa sounds at spelling patterns, na ang lists ay naka-store sa DynamoDB at mai-import o mai-export bilang JSON.",
         "Ang display mode ay nagpapakita ng interactive pattern chart sa big screen: isang column bawat spelling pattern, na naka-size ayon sa frequency, na ginawa para i-project sa classroom smartboard habang nag-spell ang students. Ang practice mode ay hinahayaan ang students na dumaan sa word list na may text-to-speech spelling prompts.",
         "Nagpapanatili ang app ng analytics dashboard na nagpapakita ng page views, lists created, practice sessions, at words practiced, na sinusukat nang walang cookies o stored IP addresses.",
         "Nagsimula ang PatternSpell noong Agosto 2025 bilang Shepherd Speller at pinalitan ng pangalan noong Oktubre 2026 sa panahon ng aktibong revival, na may bagong three-column PatternMark logo. Binuo ito sa Next.js 16, React 19, TypeScript, at Tailwind CSS v4, naka-host sa AWS Amplify, at pampubliko ang source sa GitHub."
@@ -703,14 +670,6 @@
         {
           "answer": "Hindi. Inilunsad ito bilang Shepherd Speller noong Agosto 2025 at pinalitan ng pangalang PatternSpell noong Oktubre 2026, na may bagong three-column PatternMark logo na pumalit sa orihinal na tree mark.",
           "question": "Laging PatternSpell ba ang tawag dito?"
-        },
-        {
-          "answer": "Sa halip na spelling tree, inaayos ng PatternSpell ang words sa isang column bawat spelling pattern, na ang columns ay naka-size ayon sa frequency. Ang display mode ay nagpo-project ng chart na ito nang sapat kalaki para mabasa ng buong classroom mula sa smartboard.",
-          "question": "Ano ang pattern chart?"
-        },
-        {
-          "answer": "Pumipili ang students ng isa sa word lists ng teacher at nagsasanay sa pag-spell ng bawat word na may text-to-speech prompts, na dumadaan sa list sa sarili nilang pace.",
-          "question": "Paano gumagana ang practice mode?"
         },
         {
           "answer": "Oo, libre ito para sa classrooms.",
@@ -724,12 +683,9 @@
       "features": [
         "Teacher dashboard para sa pamamahala ng spelling lists bawat student: words, sounds, at spelling patterns",
         "Interactive pattern chart na may isang column bawat spelling pattern, naka-size ayon sa frequency",
-        "Big-screen display mode para i-project ang chart sa classroom smartboard",
         "Spelling practice mode na may text-to-speech prompts",
         "JSON import at export para sa word lists",
-        "Google OAuth sign-in para sa teachers",
-        "Analytics dashboard na may usage statistics",
-        "Light at dark themes"
+        "Google OAuth sign-in para sa teachers"
       ],
       "imageAlt": "Logo ng PatternSpell: tatlong hanay ng pattern (PatternMark)",
       "role": "Builder",
@@ -737,10 +693,9 @@
       "title": "PatternSpell"
     },
     "pico-domains": {
-      "description": "Libreng search engine para sa ultra-short domain names. Nagku-curate ng available na concise domains sa 18 TLD categories at inihahatid ang buyers sa trusted marketplaces.",
+      "description": "Itinigil nang search engine para sa ultra-short domain names. Nag-curate ito ng available na maiikling domain sa 18 TLD categories at inihatid ang buyers sa mga marketplace.",
       "details": [
         "Ang pico.domains ay isang libreng search engine para sa ultra-short domain names, hindi isang registrar. Sinusubaybayan nito ang daan-daang milyong domains na itinuturing na high-value at madaling tandaan, kinu-curate ang available, at ini-link ang buyers sa marketplaces. Libre ang serbisyo, na kumikita sa pamamagitan ng affiliate commissions sa registrar traffic. Binuo ito ng two-person team, na si Donray ang nasa frontend development.",
-        "Nagsisimula ang search sa prefix na hanggang apat na characters at lumiliit ayon sa second-level-domain length, isa sa 18 TLD categories (tech, commerce, country at region, at iba pa), TLD length, tiyak na TLDs, English-dictionary words lamang, at availability. Ang results ay naka-sort ayon sa domain, SLD length, price, at registration duration, na may 25 results bawat page at deep-linkable URLs na may canonical tags at per-search SEO metadata.",
         "Ang bawat result ay nagli-link palabas sa Dynadot na may referral ID, na iniiwan ang commercial side sa registrar. Ang labing-walong TLD category landing pages ay bawat isa ay may natatanging headline, long description, at icon. Ang app ay installable bilang PWA na may runtime caching ng API responses, at nagshi-ship ng collapsible filter panel na may simplified table columns para sa maliliit na screens.",
         "Binuo sa Nuxt 3, Vue 3, at strict TypeScript laban sa Elasticsearch-backed API, na may client-side caching na naka-key sa full query signature at shared internal component libraries. Ang serbisyo ay discontinued na."
       ],
@@ -748,10 +703,6 @@
         {
           "answer": "Isang libreng search engine para sa ultra-short domain names (apat na characters o mas kaunti bago ang dot). Hindi ito registrar: kinu-curate nito ang available na short domains at ini-link ang buyers sa marketplaces.",
           "question": "Ano ang pico.domains?"
-        },
-        {
-          "answer": "Sa pamamagitan ng pag-type ng prefix na hanggang apat na characters, pagkatapos ay paliitin ayon sa second-level-domain length, isa sa 18 TLD categories, TLD length, tiyak na TLDs, English-dictionary words lamang, at availability. Ang results ay naka-sort ayon sa domain, length, price, o registration duration.",
-          "question": "Paano ka makakapag-search?"
         },
         {
           "answer": "Sa pamamagitan ng affiliate model: ang result links ay papunta sa Dynadot na may referral IDs, at kumikita ang serbisyo ng commission sa registrar traffic.",
@@ -767,10 +718,7 @@
         "Filters: SLD prefix at length, 18 TLD categories, TLD length, multi-select TLD picker, English-dictionary-only toggle, availability toggle",
         "Sortable results table (domain, SLD length, price, registration duration) na may pagination",
         "Marketplace handoff na nagli-link sa bawat result sa Dynadot na may referral tracking",
-        "18 TLD category landing pages, bawat isa ay may natatanging headline, description, at icon",
-        "Deep-linkable searches na may canonical URLs at per-search SEO titles at descriptions",
-        "Installable PWA na may runtime caching ng API responses",
-        "Responsive layout na may collapsible filter panel para sa maliliit na screens"
+        "Installable PWA na may runtime caching ng API responses"
       ],
       "imageAlt": "Logo ng pico.domains",
       "role": "Frontend Developer",
@@ -791,45 +739,45 @@
         "body": [
           "Lahat ng nasa donray.dev (text, code samples, images) ay isinulat o nilikha ni Donray Williams maliban kung nakasaad. Maaari kang mag-quote ng maiikling excerpts na may attribution at link pabalik; para sa anumang mas malaki, magtanong muna."
         ],
-        "title": "Content ownership"
+        "title": "Pagmamay-ari ng content"
       },
       {
         "body": [
           "Gamitin nang normal ang site at magkakasundo tayo. Partikular, huwag abusuhin ang pampublikong analytics endpoint (/api/track) o anumang bahagi ng site: walang pagpapalaki ng page view o visitor counts, walang scraping sa bilis na nakakasira sa serbisyo, walang pagtatangkang guluhin, reverse engineer, o makakuha ng unauthorized access sa site o sa infrastructure nito. Ang automated access na gumagalang sa rate limits ng site at hindi nagdidistorbo sa pampublikong statistics ay ayos lang; ang anumang idinisenyo para dayain ang mga numero ay hindi.",
           "Kung makakita ka ng security issue, mas gusto kong marinig ito sa iyo kaysa matuklasan ito mula sa isang insidente. Makipag-ugnayan sa akin sa email sa ibaba."
         ],
-        "title": "Acceptable use"
+        "title": "Katanggap-tanggap na paggamit"
       },
       {
         "body": [
           "Ang content dito ay personal na opinyon at karanasan, isinulat para maging kapaki-pakinabang, hindi para maging payo. Ang blog posts tungkol sa engineering, management, at careers ay sumasalamin sa kung ano ang gumana para sa akin sa konteksto ko; iba ang konteksto mo. Walang anumang nasa site na ito ay professional, legal, financial, o medical advice.",
           "Ang site ay ibinibigay nang as is, nang walang anumang warranties. Nagsisikap akong panatilihing tumpak ang content at available ang site, pero wala akong garantiya tungkol sa correctness, completeness, o uptime."
         ],
-        "title": "Disclaimers"
+        "title": "Mga disclaimer"
       },
       {
         "body": [
           "Sa pinakamataas na saklaw na pinahihintulutan ng batas, hindi mananagot si Donray Williams sa anumang damages na nagmumula sa paggamit mo ng site na ito o pag-asa sa content nito, diretso man, indirect, incidental, o consequential. Kung hindi ka sumasang-ayon sa mga terms na ito, ang remedyo mo ay ihinto ang paggamit ng site."
         ],
-        "title": "Limitation of liability"
+        "title": "Limitasyon ng pananagutan"
       },
       {
         "body": [
           "Ang site ay nagli-link sa external sites (GitHub, LinkedIn, project demos, at iba pa). Hindi ako responsable sa content, privacy practices, o availability ng external sites."
         ],
-        "title": "Third-party links"
+        "title": "Mga link ng third party"
       },
       {
         "body": [
           "Ang mga terms na ito ay pinamamahalaan ng mga batas ng State of New Jersey, nang walang pagsasaalang-alang sa conflict-of-law principles nito."
         ],
-        "title": "Governing law"
+        "title": "Namamahalang batas"
       },
       {
         "body": [
           "Maaaring magbago ang mga terms na ito habang umuunlad ang site. Kapag nangyari iyon, ia-update ang effective date sa itaas ng pahinang ito. Ang patuloy na paggamit ng site matapos magkabisa ang mga pagbabago ay nangangahulugang pagtanggap sa na-update na terms."
         ],
-        "title": "Changes to these terms"
+        "title": "Mga pagbabago sa mga tuntuning ito"
       },
       {
         "title": "Wika",
@@ -838,7 +786,10 @@
         ]
       }
     ],
-    "title": "Mga Tuntunin sa Paggamit"
+    "title": "Mga Tuntunin sa Paggamit",
+    "metaTitle": "Mga Tuntunin sa Paggamit ng donray.dev",
+    "metaDescription": "Mga tuntunin sa paggamit ng donray.dev: pagmamay-ari ng content, katanggap-tanggap na paggamit, mga disclaimer, at limitasyon ng pananagutan.",
+    "eyebrow": "Legal"
   },
   "uses": {
     "description": "Ang mga tools na ginagamit ni Donray Williams sa pagbuo: editors, languages, frameworks, at infrastructure.",
@@ -854,7 +805,7 @@
             "note": "Agentic coding para sa mas malalaking refactors at multi-file work."
           }
         ],
-        "title": "Editors & AI"
+        "title": "Mga Editor at AI"
       },
       {
         "items": [
@@ -875,13 +826,17 @@
             "note": "Tooling at services."
           }
         ],
-        "title": "Languages"
+        "title": "Mga Language"
       },
       {
         "items": [
           {
             "name": "Vue",
-            "note": "Primary framework: Justworks at ang site na ito."
+            "note": "Primary framework sa Justworks."
+          },
+          {
+            "name": "Next.js / React",
+            "note": "Pinapagana ang site na ito at ang mga side project ko."
           },
           {
             "name": "Vite",
@@ -921,7 +876,7 @@
             "note": "Nagpapagana sa pampublikong analytics ng site na ito."
           }
         ],
-        "title": "Backend & data"
+        "title": "Backend at data"
       },
       {
         "items": [
@@ -934,11 +889,14 @@
             "note": "CI para sa site na ito at side projects."
           }
         ],
-        "title": "Infrastructure"
+        "title": "Imprastraktura"
       }
     ],
     "title": "Mga Ginagamit",
-    "intro": "Ang mga tools na inaabot ko para bumuo at mag-ship ng software."
+    "intro": "Ang mga tools na inaabot ko para bumuo at mag-ship ng software.",
+    "metaTitle": "Mga Ginagamit: mga tool sa pagbuo ng software",
+    "metaDescription": "Mga editor, language, framework, at infrastructure na ginagamit ni Donray Williams sa pagbuo at pag-ship ng software.",
+    "eyebrow": "Mga gamit"
   },
   "version": {
     "title": "Bersyon",
@@ -948,7 +906,12 @@
     "offline": "Offline · ipinapakita ang huling kilalang releases",
     "thisBuild": "Ang build na ito",
     "latest": "Latest",
-    "noReleases": "Walang nahanap na releases."
+    "noReleases": "Walang nahanap na releases.",
+    "releaseNotesLabel": "Mga tala ng release na v{version} (magbubukas sa bagong tab)",
+    "metaTitle": "Bersyon: kasaysayan ng deploy ng donray.dev",
+    "metaDescription": "Kasaysayan ng mga release ng donray.dev, pinakabagong deploy muna, kasama ang bersyong live ngayon.",
+    "eyebrow": "Kasaysayan ng deploy",
+    "retry": "Subukang i-load ulit ang mga release"
   },
   "versionReload": {
     "dismiss": "I-dismiss",
@@ -956,18 +919,27 @@
     "reload": "Mag-reload"
   },
   "viewCount": {
-    "label": "{count} na view"
+    "label": "{count} na view mula Okt 2026",
+    "unavailable": "Hindi available ang bilang ng views"
   },
   "errorToast": {
     "dismissNotification": "I-dismiss ang notification",
     "networkError": "Hindi maabot ang server. Suriin ang connection mo at subukang muli.",
-    "badRequest": "Hindi iyon gumana. Pakisubukang muli.",
-    "unauthorized": "Nag-expire ang session mo. Mag-sign in muli.",
-    "forbidden": "Wala kang pahintulot na gawin iyon.",
     "notFound": "Hindi iyon nahanap. Maaaring inilipat o binura na ito.",
-    "conflict": "Umiiral na iyan.",
     "rateLimited": "Masyadong maraming requests. Maghintay sandali at subukang muli.",
     "serverError": "May nangyaring mali sa panig namin. Tinitingnan na namin ito.",
     "unknownError": "May nangyaring mali. Pakisubukang muli."
+  },
+  "common": {
+    "skipToMain": "Lumaktaw sa pangunahing nilalaman",
+    "opensInNewTab": "(magbubukas sa bagong tab)",
+    "close": "Isara"
+  },
+  "notFound": {
+    "title": "Hindi nakita ang pahina",
+    "description": "Ang pahinang hinahanap mo ay wala o maaaring nailipat na.",
+    "home": "Pumunta sa homepage",
+    "blog": "Basahin ang blog",
+    "projects": "Tingnan ang mga proyekto"
   }
 }
